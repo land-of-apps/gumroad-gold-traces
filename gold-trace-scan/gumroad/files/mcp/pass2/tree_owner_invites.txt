@@ -1,0 +1,173 @@
+#1 HTTP→ POST /settings/team/invitations.:format → HTTP 200 [137ms]
+  #2 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v33>
+    #3 CALL  actionpack/ActionDispatch::Cookies::CookieJar#update (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:361) [0ms]  → <v36>
+  #6 CALL  app/modules/user/User::DeviseInternal#active_for_authentication? (app/modules/user/devise_internal.rb:9) [0ms]  → true
+  #8 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v35>
+  #10 CALL  app/models/User#save_external_id (app/models/user.rb:709) [0ms]
+  #12 SQL   SAVEPOINT active_record_1 [0ms]
+  #14 SQL   UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users… [0ms]
+  #16 CALL  app/models/User#tiktok_pixel_id_changed_in_json_data? (app/models/user.rb:996) [0ms]
+  #18 CALL  app/models/User#seller_profile (app/models/user.rb:937) [1ms]  → <v39>
+    #19 SQL   SELECT `seller_profiles`.* FROM `seller_profiles` WHERE `seller_profiles`.`seller_id` = ? LIMIT ? [0ms]
+  #22 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+  #24 CALL  app/models/User#seller_profile (app/models/user.rb:937) [0ms]  → <v39>
+  #26 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #28 CALL  app/services/UserCustomDomainRequestService.valid? (app/services/user_custom_domain_request_service.rb:5) [0ms]
+    #29 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #32 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+    #33 CALL  actionpack/ActionDispatch::Cookies::CookieJar#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:404) [0ms]
+    #35 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+      #36 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+        #37 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+          #38 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #44 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #45 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #46 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #47 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #52 CALL  app/models/concerns/user/User::Team#member_of? (app/models/concerns/user/team.rb:14) [0ms]  → true
+    #53 CALL  app/models/concerns/user/User::Team#role_owner_for? (app/models/concerns/user/team.rb:19) [0ms]  → true
+  #56 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v49>
+  #58 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v51>
+  #60 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v53>
+  #62 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v55>
+  #64 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v55>
+  #66 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+  #68 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+  #70 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+  #72 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #73 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #74 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #75 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #80 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #81 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #82 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #83 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #88 CALL  app/controllers/ApplicationController#set_is_mobile (app/controllers/application_controller.rb:77) [0ms]
+    #89 CALL  app/controllers/ApplicationController#is_mobile? (app/controllers/application_controller.rb:81) [0ms]
+  #92 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #93 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #94 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #95 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #100 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #101 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #102 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #103 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #108 CALL  app/services/SubdomainRedirectorService#redirect_url_for (app/services/subdomain_redirector_service.rb:37) [0ms]
+    #109 CALL  app/services/SubdomainRedirectorService#redirects (app/services/subdomain_redirector_service.rb:18) [0ms]  → <v35>
+  #112 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #113 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #114 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #115 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #120 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #121 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #122 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #123 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #128 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #129 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #130 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #131 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #136 CALL  app/modules/user/User::Risk#suspended? (app/modules/user/risk.rb:271) [0ms]
+  #138 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <uuid:v59>
+  #140 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v61>
+  #142 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #143 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #144 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #145 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #150 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+    #151 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #152 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #153 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #158 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+  #160 CALL  app/models/User#account_active? (app/models/user.rb:812) [0ms]  → true
+    #161 CALL  app/modules/Deletable#alive? (app/modules/deletable.rb:34) [0ms]  → true
+    #163 CALL  app/modules/user/User::Risk#suspended? (app/modules/user/risk.rb:271) [0ms]
+  #166 CALL  app/controllers/settings/team/Settings::Team::InvitationsController#create (app/controllers/settings/team/invitations_controller.rb:13) [110ms]  → <v83>
+    #167 SQL   SHOW FULL FIELDS FROM `team_invitations` [0ms]
+    #169 CALL  app/controllers/concerns/PunditAuthorization#pundit_user (app/controllers/concerns/pundit_authorization.rb:13) [0ms]  → <v62>
+      #170 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v37>
+        #171 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+          #172 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+            #173 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+      #178 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+    #181 CALL  app/policies/settings/team/Settings::Team::TeamInvitationPolicy#create? (app/policies/settings/team/team_invitation_policy.rb:4) [0ms]  → true
+      #182 CALL  app/models/User#account_active? (app/models/user.rb:812) [0ms]  → true
+        #183 CALL  app/modules/Deletable#alive? (app/modules/deletable.rb:34) [0ms]  → true
+        #185 CALL  app/modules/user/User::Risk#suspended? (app/modules/user/risk.rb:271) [0ms]
+      #188 CALL  app/policies/settings/team/Settings::Team::TeamInvitationPolicy#update? (app/policies/settings/team/team_invitation_policy.rb:8) [0ms]  → true
+        #189 CALL  app/models/concerns/user/User::Team#role_admin_for? (app/models/concerns/user/team.rb:28) [0ms]  → true
+          #190 CALL  app/models/concerns/user/User::Team#role_owner_for? (app/models/concerns/user/team.rb:19) [0ms]  → true
+    #195 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+    #197 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+    #199 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v68>
+    #201 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+    #203 CALL  app/validators/EmailFormatValidator#validate_each (app/validators/email_format_validator.rb:22) [0ms]
+      #204 CALL  app/validators/EmailFormatValidator.valid? (app/validators/email_format_validator.rb:16) [0ms]  → true
+    #207 CALL  app/models/concerns/TeamInvitation#not_deleted? (app/models/concerns/timestamp_state_fields.rb:44) [0ms]  → true
+    #209 CALL  app/models/TeamInvitation#single_mailbox_email? (app/models/team_invitation.rb:48) [0ms]  → true
+      #210 CALL  app/validators/EmailFormatValidator.valid? (app/validators/email_format_validator.rb:16) [0ms]  → true
+    #213 CALL  app/models/concerns/TeamInvitation#not_deleted? (app/models/concerns/timestamp_state_fields.rb:44) [0ms]  → true
+    #215 SQL   SELECT ? AS one FROM `team_invitations` WHERE `team_invitations`.`email` = ? AND `team_invitations`.`seller_id` = ? AND… [0ms]
+    #217 CALL  app/models/concerns/TeamInvitation#not_deleted? (app/models/concerns/timestamp_state_fields.rb:44) [0ms]  → true
+    #219 CALL  app/models/concerns/TeamInvitation.not_deleted (app/models/concerns/timestamp_state_fields.rb:41) [0ms]  → <v72>
+    #221 SQL   SELECT ? AS one FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`user_id` WHERE `team_m… [0ms]
+    #223 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+    #225 CALL  app/models/concerns/AttributeBlockable#reload (app/models/concerns/attribute_blockable.rb:84) [3ms]  → <v37>
+      #226 CALL  app/models/concerns/user/User::DashboardNavItems#reload (app/models/concerns/user/dashboard_nav_items.rb:22) [3ms]  → <v37>
+        #227 SQL   SAVEPOINT active_record_1 [0ms]
+        #229 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? FOR UPDATE [0ms]
+    #233 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+    #235 CALL  app/models/User#account_active? (app/models/user.rb:812) [0ms]  → true
+      #236 CALL  app/modules/Deletable#alive? (app/modules/deletable.rb:34) [0ms]  → true
+      #238 CALL  app/modules/user/User::Risk#suspended? (app/modules/user/risk.rb:271) [0ms]
+    #241 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+    #243 CALL  app/services/TeamInvitationThrottle.unreviewed_limit_reached? (app/services/team_invitation_throttle.rb:56) [1ms]
+      #244 CALL  app/services/TeamInvitationThrottle.trusted_sender? (app/services/team_invitation_throttle.rb:50) [0ms]
+      #246 SQL   SELECT COUNT(*) FROM `team_invitations` WHERE `team_invitations`.`seller_id` = ? [0ms]
+    #249 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v37>
+    #251 CALL  app/services/TeamInvitationThrottle.check (app/services/team_invitation_throttle.rb:38) [1ms]
+      #252 CALL  app/services/RedisKey.team_invitation_send_throttle (app/services/redis_key.rb:30) [0ms]  → <v77>
+    #255 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v68>
+    #257 CALL  app/validators/EmailFormatValidator#validate_each (app/validators/email_format_validator.rb:22) [0ms]
+      #258 CALL  app/validators/EmailFormatValidator.valid? (app/validators/email_format_validator.rb:16) [0ms]  → true
+    #261 CALL  app/models/concerns/TeamInvitation#not_deleted? (app/models/concerns/timestamp_state_fields.rb:44) [0ms]  → true
+    #263 CALL  app/models/TeamInvitation#single_mailbox_email? (app/models/team_invitation.rb:48) [0ms]  → true
+      #264 CALL  app/validators/EmailFormatValidator.valid? (app/validators/email_format_validator.rb:16) [0ms]  → true
+    #267 CALL  app/models/concerns/TeamInvitation#not_deleted? (app/models/concerns/timestamp_state_fields.rb:44) [0ms]  → true
+    #269 SQL   SELECT ? AS one FROM `team_invitations` WHERE `team_invitations`.`email` = ? AND `team_invitations`.`seller_id` = ? AND… [0ms]
+    #271 CALL  app/models/concerns/TeamInvitation#not_deleted? (app/models/concerns/timestamp_state_fields.rb:44) [0ms]  → true
+    #273 CALL  app/models/concerns/TeamInvitation.not_deleted (app/models/concerns/timestamp_state_fields.rb:41) [0ms]  → <v78>
+    #275 SQL   SELECT ? AS one FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`user_id` WHERE `team_m… [0ms]
+    #277 SQL   INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_at`, `updated_at`, `expires_at`, `accepted_at`, … [0ms]
+    #279 CALL  activejob/ActiveJob::Enqueuing#enqueue (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activejob-8.1.3.1/lib/active_job/enqueuing.rb:112) [0ms]  → <v79>
+    #281 CALL  actionpack/ActionController::Renderers#render_to_body (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_controller/metal/renderers.rb:154) [0ms]  → <v83>
+      #282 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v83>
+    #285 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+  #288 CALL  app/controllers/concerns/CsrfTokenInjector#inject_csrf_token (app/controllers/concerns/csrf_token_injector.rb:19) [0ms]
+    #289 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v85>
+  #292 CALL  app/modules/LogrageHelper#append_info_to_payload (app/modules/lograge_helper.rb:6) [0ms]
+  #294 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #296 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #298 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v90>
+  #300 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v92>
+  #302 CALL  activesupport/ActiveSupport::MessageEncryptor#encrypt_and_sign (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/message_encryptor.rb:220) [0ms]  → <v113>
+    #303 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v96>
+    #305 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v98>
+    #307 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v100>
+    #309 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v101>
+    #311 CALL  openssl/OpenSSL::Cipher#random_iv (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/cipher.rb:55) [0ms]  → <v104>
+      #312 CALL  OpenSSL::Random.random_bytes (OpenSSL::Random.random_bytes) [0ms]  → <v104>
+      #314 CALL  OpenSSL::Cipher#iv= (OpenSSL::Cipher#iv=) [0ms]  → <v104>
+    #317 CALL  OpenSSL::Cipher#auth_data= (OpenSSL::Cipher#auth_data=) [0ms]  →
+    #319 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  → <v106>
+    #321 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  →
+    #323 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v108>
+    #325 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v110>
+    #327 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v112>
+  #330 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <v113>
+#333 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v116>
+#335 CALL  app/models/concerns/TeamInvitation.not_deleted (app/models/concerns/timestamp_state_fields.rb:41) [0ms]  → <v127>
+#337 SQL   SELECT COUNT(*) FROM `team_invitations` WHERE `team_invitations`.`seller_id` = ? AND `team_invitations`.`deleted_at` IS… [0ms]

@@ -1,0 +1,17 @@
+Archiving base (5 gold trace(s))...
+Archiving head (7 gold trace(s))...
+Comparing...
+Base: appmap-8192-head = eb181dbc8 review: PR 8192 sections, product editor sibling destroys own sections on unvalidated ids (5 gold traces)
+Head: appmap-fix = 91939f735 goldtrace: fix traces (7 gold traces)
+
+Traces: 1 changed, 2 new, 0 removed.
+  changed  rspec/Gold_trace_product_sections_from_the_product_editor_reorders_the_product_s_own_sections  (diff/rspec/Gold_trace_product_sections_from_the_product_editor_reorders_the_product_s_own_sections.diff.sequence.json)
+  new      rspec/Gold_trace_product_sections_from_the_product_editor_does_not_take_another_seller_s_section_id_and_does_not_drop_the_product_s_own_sections
+  new      rspec/Gold_trace_product_sections_from_the_product_editor_ignores_a_section_id_that_does_not_decode_instead_of_deleting_every_section
+SQL: 2 new queries, 0 removed.
+API: no breaking change, 1 other difference(s).
+Scanner findings: 1 new, 0 resolved.
+
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   git diff eb181dbc8..91939f735

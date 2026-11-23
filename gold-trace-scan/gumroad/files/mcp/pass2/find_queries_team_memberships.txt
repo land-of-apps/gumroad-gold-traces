@@ -1,0 +1,264 @@
+appmap mcp listening on stdio
+{
+  "rows": [
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 249,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT ? AS one FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`user_id` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`deleted_at` IS ? AND (users.email = ?) LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 718,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` WHERE `team_memberships`.`user_id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 724,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 732,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "INSERT INTO `team_memberships` (`seller_id`, `user_id`, `role`, `last_accessed_at`, `deleted_at`, `created_at`, `updated_at`) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 751,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "accept",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 759,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "accept",
+      "sql_text": "INSERT INTO `team_memberships` (`seller_id`, `user_id`, `role`, `last_accessed_at`, `deleted_at`, `created_at`, `updated_at`) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 770,
+      "elapsed_ms": 0,
+      "caller_class": "CurrentSeller",
+      "caller_method": "switch_seller_account",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`id` != ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 778,
+      "elapsed_ms": 0,
+      "caller_class": "CurrentSeller",
+      "caller_method": "switch_seller_account",
+      "sql_text": "UPDATE `team_memberships` SET `team_memberships`.`last_accessed_at` = ? WHERE `team_memberships`.`id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 881,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT COUNT(*) FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`role` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 228,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` WHERE `team_memberships`.`user_id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 236,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 244,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "INSERT INTO `team_memberships` (`seller_id`, `user_id`, `role`, `last_accessed_at`, `deleted_at`, `created_at`, `updated_at`) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 253,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 261,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "INSERT INTO `team_memberships` (`seller_id`, `user_id`, `role`, `last_accessed_at`, `deleted_at`, `created_at`, `updated_at`) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 463,
+      "elapsed_ms": 0,
+      "caller_class": "Sellers::SwitchController",
+      "caller_method": "create",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`seller_id` WHERE `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? AND `users`.`deleted_at` IS ? AND `team_memberships`.`id` = ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 474,
+      "elapsed_ms": 0,
+      "caller_class": "CurrentSeller",
+      "caller_method": "switch_seller_account",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`id` != ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 478,
+      "elapsed_ms": 0,
+      "caller_class": "CurrentSeller",
+      "caller_method": "switch_seller_account",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` WHERE `team_memberships`.`user_id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 486,
+      "elapsed_ms": 0,
+      "caller_class": "CurrentSeller",
+      "caller_method": "switch_seller_account",
+      "sql_text": "UPDATE `team_memberships` SET `team_memberships`.`last_accessed_at` = ? WHERE `team_memberships`.`id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 643,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "user_memberships_not_deleted_and_ordered",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`seller_id` WHERE `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? AND `users`.`deleted_at` IS ? ORDER BY `team_memberships`.`last_accessed_at` DESC, `team_memberships`.`created_at` DESC"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 227,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SHOW FULL FIELDS FROM `team_memberships`"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 232,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` WHERE `team_memberships`.`user_id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 240,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 248,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "create_owner_membership_if_needed!",
+      "sql_text": "INSERT INTO `team_memberships` (`seller_id`, `user_id`, `role`, `last_accessed_at`, `deleted_at`, `created_at`, `updated_at`) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 257,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 265,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "INSERT INTO `team_memberships` (`seller_id`, `user_id`, `role`, `last_accessed_at`, `deleted_at`, `created_at`, `updated_at`) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 471,
+      "elapsed_ms": 0,
+      "caller_class": "Sellers::SwitchController",
+      "caller_method": "create",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`seller_id` WHERE `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? AND `users`.`deleted_at` IS ? AND `team_memberships`.`id` = ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 482,
+      "elapsed_ms": 0,
+      "caller_class": "CurrentSeller",
+      "caller_method": "switch_seller_account",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`id` != ? AND `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 486,
+      "elapsed_ms": 0,
+      "caller_class": "CurrentSeller",
+      "caller_method": "switch_seller_account",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` WHERE `team_memberships`.`user_id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 494,
+      "elapsed_ms": 0,
+      "caller_class": "CurrentSeller",
+      "caller_method": "switch_seller_account",
+      "sql_text": "UPDATE `team_memberships` SET `team_memberships`.`last_accessed_at` = ? WHERE `team_memberships`.`id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 653,
+      "elapsed_ms": 0,
+      "caller_class": "User::Team",
+      "caller_method": "user_memberships_not_deleted_and_ordered",
+      "sql_text": "SELECT `team_memberships`.* FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`seller_id` WHERE `team_memberships`.`user_id` = ? AND `team_memberships`.`deleted_at` IS ? AND `users`.`deleted_at` IS ? ORDER BY `team_memberships`.`last_accessed_at` DESC, `team_memberships`.`created_at` DESC"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations lets the owner invite a new team member",
+      "event_id": 221,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "create",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`user_id` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`deleted_at` IS ? AND (users.email = ?) LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations lets the owner invite a new team member",
+      "event_id": 275,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "create",
+      "sql_text": "SELECT ? AS one FROM `team_memberships` INNER JOIN `users` ON `users`.`id` = `team_memberships`.`user_id` WHERE `team_memberships`.`seller_id` = ? AND `team_memberships`.`deleted_at` IS ? AND (users.email = ?) LIMIT ?"
+    }
+  ],
+  "total": 32,
+  "limit": 50,
+  "offset": 0
+}

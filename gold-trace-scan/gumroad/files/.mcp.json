@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "appmap": {
+      "type": "stdio",
+      "command": "appmap",
+      "args": ["query", "mcp"]
+    },
+    "appmap-gold-traces": {
+      "type": "stdio",
+      "command": "appmap",
+      "args": [
+        "query", "mcp",
+        "--appmap-dir", "gold_traces/baseline/appmaps",
+        "--query-db", "tmp/gold_traces_query.db"
+      ]
+    }
+  }
+}

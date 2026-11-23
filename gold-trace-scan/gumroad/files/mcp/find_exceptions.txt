@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "appmap_id": 8,
+      "appmap_name": "Gold trace: refund refunds a successful purchase and moves the seller balance",
+      "event_id": 634,
+      "return_event_id": 635,
+      "exception_class": "JSON::ParserError",
+      "message": "<v130>",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/appmap-1.1.1/lib/appmap/hook/method/ruby3.rb",
+      "lineno": 44
+    },
+    {
+      "appmap_id": 7,
+      "appmap_name": "Probe: API v2 sale access revocation revokes access to the seller's own sale with the edit_sales scope",
+      "event_id": 306,
+      "return_event_id": 307,
+      "exception_class": "JSON::ParserError",
+      "message": "<v124>",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/appmap-1.1.1/lib/appmap/hook/method/ruby3.rb",
+      "lineno": 44
+    },
+    {
+      "appmap_id": 7,
+      "appmap_name": "Probe: API v2 sale access revocation revokes access to the seller's own sale with the edit_sales scope",
+      "event_id": 316,
+      "return_event_id": 317,
+      "exception_class": "JSON::ParserError",
+      "message": "<v124>",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/appmap-1.1.1/lib/appmap/hook/method/ruby3.rb",
+      "lineno": 44
+    },
+    {
+      "appmap_id": 10,
+      "appmap_name": "Probe: admin token and discount ownership does not let another seller rename a discount",
+      "event_id": 1214,
+      "return_event_id": 1251,
+      "exception_class": "Pundit::NotAuthorizedError",
+      "message": "<v253>",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/pundit-2.3.2/lib/pundit/context.rb",
+      "lineno": 33
+    },
+    {
+      "appmap_id": 17,
+      "appmap_name": "Probe: purchase ownership on write routes lets the buyer archive a purchase in the mobile library",
+      "event_id": 300,
+      "return_event_id": 301,
+      "exception_class": "JSON::ParserError",
+      "message": "<v129>",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/appmap-1.1.1/lib/appmap/hook/method/ruby3.rb",
+      "lineno": 44
+    },
+    {
+      "appmap_id": 17,
+      "appmap_name": "Probe: purchase ownership on write routes lets the buyer archive a purchase in the mobile library",
+      "event_id": 310,
+      "return_event_id": 311,
+      "exception_class": "JSON::ParserError",
+      "message": "<v129>",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/appmap-1.1.1/lib/appmap/hook/method/ruby3.rb",
+      "lineno": 44
+    }
+  ],
+  "total": 6,
+  "limit": 50,
+  "offset": 0
+}

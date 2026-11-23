@@ -1,0 +1,44 @@
+== Gold_trace_product_sections_from_the_product_editor_does_not_take_another_seller_s_section_id_and_does_not_drop_the_product_s_own_sections.appmap.json
+  -> 302
+HTTP PUT <v113>
+  SQL SELECT `links`.* FROM `links` WHERE (? = ?) AND `links`.`deleted_at` IS ? AND `links`.`unique_permalink` = ? LIMIT ?
+  LinksController#update_sections
+    SQL SELECT ? AS one FROM `links` INNER JOIN `affiliates_links` ON `links`.`id` = `affiliates_links`.`link_id` INNER JOIN `affiliates` ON `affili
+    ObfuscateIds.decrypt
+      <- Integer <int:v2>
+    SQL SELECT `links`.* FROM `links` WHERE `links`.`id` = ? LIMIT ? FOR UPDATE
+    SQL SELECT `seller_profile_sections`.`id` FROM `seller_profile_sections` WHERE `seller_profile_sections`.`product_id` = ?
+    <- TrueClass true
+  -> 422
+SQL SELECT `seller_profile_sections`.* FROM `seller_profile_sections` WHERE `seller_profile_sections`.`type` = ? AND `seller_profile_sections`.`
+== Gold_trace_product_sections_from_the_product_editor_ignores_a_section_id_that_does_not_decode_instead_of_deleting_every_section.appmap.json
+  -> 302
+HTTP PUT <v98>
+  SQL SELECT `links`.* FROM `links` WHERE (? = ?) AND `links`.`deleted_at` IS ? AND `links`.`unique_permalink` = ? LIMIT ?
+  LinksController#update_sections
+    SQL SELECT ? AS one FROM `links` INNER JOIN `affiliates_links` ON `links`.`id` = `affiliates_links`.`link_id` INNER JOIN `affiliates` ON `affili
+    ObfuscateIds.decrypt
+    <- TrueClass true
+  -> 422
+== Gold_trace_product_sections_from_the_product_editor_reorders_the_product_s_own_sections.appmap.json
+  -> 302
+HTTP PUT <v137>
+  SQL SELECT `links`.* FROM `links` WHERE (? = ?) AND `links`.`deleted_at` IS ? AND `links`.`unique_permalink` = ? LIMIT ?
+  LinksController#update_sections
+    SQL SELECT ? AS one FROM `links` INNER JOIN `affiliates_links` ON `links`.`id` = `affiliates_links`.`link_id` INNER JOIN `affiliates` ON `affili
+    ObfuscateIds.decrypt
+      <- Integer <int:v6>
+    ObfuscateIds.decrypt
+      <- Integer <int:v18>
+    SQL SELECT `links`.* FROM `links` WHERE `links`.`id` = ? LIMIT ? FOR UPDATE
+    SQL SELECT `seller_profile_sections`.`id` FROM `seller_profile_sections` WHERE `seller_profile_sections`.`product_id` = ?
+    Link#sections=
+      <- Array <v178>
+    SQL SELECT  ? AS one FROM `links` WHERE `links`.`user_id` = ? AND `links`.`id` != ? AND `links`.`deleted_at` IS ? AND `links`.`unique_permalink`
+    SQL SELECT ? AS one FROM `variant_categories` LEFT OUTER JOIN `base_variants` ON `base_variants`.`deleted_at` IS ? AND `base_variants`.`variant_
+    SQL SELECT `product_installment_plans`.* FROM `product_installment_plans` WHERE `product_installment_plans`.`link_id` = ? AND `product_installme
+    SQL SELECT `links`.`json_data` FROM `links` WHERE `links`.`id` = ? LIMIT ? FOR UPDATE
+    SQL UPDATE `links` SET `links`.`json_data` = ? WHERE `links`.`id` = ?
+    SQL SELECT `seller_profile_sections`.* FROM `seller_profile_sections` WHERE `seller_profile_sections`.`product_id` = ? AND `seller_profile_secti
+    <- Array <v9>
+  -> 204

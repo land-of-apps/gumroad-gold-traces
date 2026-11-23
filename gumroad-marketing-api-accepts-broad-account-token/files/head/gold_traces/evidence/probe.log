@@ -1,0 +1,4 @@
+probe account token recommendations: {status: 403, channels: nil}
+probe account token approve+execute: {approve: 403, execute: 403, action: "recommended", tweets: 0}
+probe controls: {edit_emails: {approve: 200, execute: 200, action: "posted", tweets: 1}, edit_products: 403, no_token: 401}
+3 examples, 0 failures

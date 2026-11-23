@@ -1,0 +1,184 @@
+{
+  "testFailures": [],
+  "newAppMaps": [],
+  "removedAppMaps": [],
+  "changedAppMaps": [],
+  "sequenceDiagramDiff": {},
+  "appMapMetadata": {
+    "base": {
+      "rspec/Gold_trace_refund_refunds_a_successful_purchase_and_moves_the_seller_balance": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/base-7749",
+          "commit": "9ac453023dbe6228e170b1d7160ffb60d52d81b1"
+        },
+        "name": "Gold trace: refund refunds a successful purchase and moves the seller balance",
+        "source_location": "spec/gold_traces/refund_gold_trace_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/License_key_lookup_emails_only_the_queried_product_s_license_key_when_the_product_name_is_given": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/base-7749",
+          "commit": "9ac453023dbe6228e170b1d7160ffb60d52d81b1"
+        },
+        "name": "License key lookup emails only the queried product's license key when the product name is given",
+        "source_location": "spec/requests/license_key_lookup_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    },
+    "head": {
+      "rspec/Gold_trace_refund_refunds_a_successful_purchase_and_moves_the_seller_balance": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/head-7749",
+          "commit": "13ad83341fe17a03c4b6bbb60b9c55521905d063"
+        },
+        "name": "Gold trace: refund refunds a successful purchase and moves the seller balance",
+        "source_location": "spec/gold_traces/refund_gold_trace_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/License_key_lookup_emails_only_the_queried_product_s_license_key_when_the_product_name_is_given": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/head-7749",
+          "commit": "13ad83341fe17a03c4b6bbb60b9c55521905d063"
+        },
+        "name": "License key lookup emails only the queried product's license key when the product name is given",
+        "source_location": "spec/requests/license_key_lookup_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    }
+  },
+  "findingDiff": {
+    "new": [],
+    "resolved": []
+  },
+  "sqlDiff": {
+    "newQueries": [],
+    "removedQueries": [],
+    "newTables": [],
+    "removedTables": []
+  },
+  "apiDiff": {
+    "breakingDifferencesFound": false,
+    "nonBreakingDifferences": [],
+    "unclassifiedDifferences": []
+  }
+}

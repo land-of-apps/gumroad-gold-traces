@@ -1,0 +1,20 @@
+base exit=0
+Blessed 0, seeded 2, unchanged 2 (of 4).
+  covers deactivate!                      2
+  covers mark_deleted!                    4
+  covers Link#delete!                     4
+  covers soft_delete_owned_records!       0
+  covers invalidate_active_sessions!      2
+  covers SellerProfileProductsSection     2
+  covers BankAccount                      2
+  covers CustomDomain                     6
+head exit=0
+Blessed 0, seeded 2, unchanged 2 (of 4).
+  covers deactivate!                      2
+  covers mark_deleted!                    4
+  covers Link#delete!                     4
+  covers soft_delete_owned_records!       2
+  covers invalidate_active_sessions!      2
+  covers SellerProfileProductsSection     2
+  covers BankAccount                      2
+  covers CustomDomain                     6

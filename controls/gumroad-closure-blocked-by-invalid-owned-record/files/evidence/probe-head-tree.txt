@@ -1,0 +1,143 @@
+== Account_closure_and_owned_records_A_closing_a_seller_with_every_kind_of_owned_record_then_the_public_pages.appmap.json
+HTTP POST /users/deactivate
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users`.`current_sign_in_ip` = ?, `us
+  UsersController#deactivate
+    UserPolicy#deactivate?
+    User#deactivate!
+      SQL UPDATE `users` SET `users`.`deleted_at` = ?, `users`.`username` = ?, `users`.`flags` = ? WHERE `users`.`id` = ?
+      User#soft_delete_owned_records!
+        Link#delete!
+          Deletable#mark_deleted!
+            SQL UPDATE `links` SET `links`.`updated_at` = ?, `links`.`deleted_at` = ? WHERE `links`.`id` = ?
+            <- mark_deleted! = true
+            SellerProfileProductsSection#shown_products=
+            SQL UPDATE `seller_profile_sections` SET `seller_profile_sections`.`updated_at` = ?, `seller_profile_sections`.`json_data` = ? WHERE `seller_profile_secti
+          <- delete! = <hex:v238>
+        Link#delete!
+          Deletable#mark_deleted!
+            <- mark_deleted! = true
+          <- delete! = <hex:v265>
+        Link#delete!
+          Deletable#mark_deleted!
+            <- mark_deleted! = true
+          <- delete! = <hex:v291>
+        Link#delete!
+          Deletable#mark_deleted!
+            <- mark_deleted! = true
+          SQL UPDATE `seller_profile_sections` SET `seller_profile_sections`.`updated_at` = ?, `seller_profile_sections`.`json_data` = ? WHERE `seller_profile_secti
+            SellerProfileProductsSection#shown_products=
+          <- delete! = <hex:v321>
+        Deletable#mark_deleted!
+          SQL UPDATE `installments` SET `installments`.`updated_at` = ?, `installments`.`deleted_at` = ? WHERE `installments`.`id` = ?
+          <- mark_deleted! = true
+        BankAccount#mark_deleted!
+          SQL UPDATE `bank_accounts` SET `bank_accounts`.`updated_at` = ?, `bank_accounts`.`deleted_at` = ? WHERE `bank_accounts`.`id` = ?
+          <- mark_deleted! = true
+        Deletable#mark_deleted!
+          SQL UPDATE `custom_domains` SET `custom_domains`.`updated_at` = ?, `custom_domains`.`deleted_at` = ? WHERE `custom_domains`.`id` = ?
+          <- mark_deleted! = true
+      User#invalidate_active_sessions!
+        SQL UPDATE `users` SET `users`.`updated_at` = ?, `users`.`last_active_sessions_invalidated_at` = ? WHERE `users`.`id` = ?
+      <- deactivate! = true
+  -> 200
+HTTP GET /l/{id}
+  -> 404
+HTTP GET /{username}
+  -> 404
+HTTP GET /(*path)
+  -> 404
+HTTP GET /l/{id}
+  -> 404
+HTTP POST /purchases
+  -> 404
+
+== Account_closure_and_owned_records_B_a_third-party_OAuth_token_issued_before_closure_used_after_closure.appmap.json
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL SELECT ... FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = CAST(? AS BINARY) LIMIT ?
+HTTP POST /users/deactivate
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users`.`current_sign_in_ip` = ?, `us
+  UsersController#deactivate
+    UserPolicy#deactivate?
+    User#deactivate!
+      SQL UPDATE `users` SET `users`.`deleted_at` = ?, `users`.`username` = ?, `users`.`flags` = ? WHERE `users`.`id` = ?
+      User#soft_delete_owned_records!
+        Link#delete!
+          Deletable#mark_deleted!
+            SQL UPDATE `links` SET `links`.`updated_at` = ?, `links`.`deleted_at` = ? WHERE `links`.`id` = ?
+            <- mark_deleted! = true
+            SellerProfileProductsSection#shown_products=
+            SQL UPDATE `seller_profile_sections` SET `seller_profile_sections`.`updated_at` = ?, `seller_profile_sections`.`json_data` = ? WHERE `seller_profile_secti
+          <- delete! = <hex:v219>
+        Link#delete!
+          Deletable#mark_deleted!
+            <- mark_deleted! = true
+          <- delete! = <hex:v246>
+        Link#delete!
+          Deletable#mark_deleted!
+            <- mark_deleted! = true
+          <- delete! = <hex:v272>
+        Link#delete!
+          Deletable#mark_deleted!
+            <- mark_deleted! = true
+          SQL UPDATE `seller_profile_sections` SET `seller_profile_sections`.`updated_at` = ?, `seller_profile_sections`.`json_data` = ? WHERE `seller_profile_secti
+            SellerProfileProductsSection#shown_products=
+          <- delete! = <hex:v304>
+        Deletable#mark_deleted!
+          SQL UPDATE `installments` SET `installments`.`deleted_at` = ? WHERE `installments`.`id` = ?
+          <- mark_deleted! = true
+        BankAccount#mark_deleted!
+          SQL UPDATE `bank_accounts` SET `bank_accounts`.`deleted_at` = ? WHERE `bank_accounts`.`id` = ?
+          <- mark_deleted! = true
+        Deletable#mark_deleted!
+          SQL UPDATE `custom_domains` SET `custom_domains`.`deleted_at` = ? WHERE `custom_domains`.`id` = ?
+          <- mark_deleted! = true
+      User#invalidate_active_sessions!
+        SQL UPDATE `users` SET `users`.`last_active_sessions_invalidated_at` = ? WHERE `users`.`id` = ?
+      <- deactivate! = true
+  -> 200
+HTTP GET /api/v2/user
+        SQL SELECT ... FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = ? LIMIT ?
+  Api::V2::UsersController#show
+  -> 200
+HTTP GET /api/v2/products
+  Api::V2::LinksController#index
+  -> 200
+HTTP GET /api/v2/sales
+  Api::V2::SalesController#index
+  -> 200
+HTTP POST /api/v2/products
+  Api::V2::LinksController#create
+    SQL INSERT INTO `links` (`user_id`, `name`, `unique_permalink`, `preview_url`, `description`, `purchase_type`, `created_at`, `updated_at`, `purchase_disab
+      SellerProfileProductsSection#add_new_products
+      SellerProfileProductsSection#shown_products=
+      !! ActiveRecord::RecordInvalid: <v665>
+  -> 200
+SQL SELECT ... FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`id` = ? LIMIT ?
+
+== Account_closure_and_owned_records_C_a_seller_who_has_not_closed_with_the_same_invalid_profile_section_creates_a_product.appmap.json
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL SELECT ... FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = CAST(? AS BINARY) LIMIT ?
+HTTP POST /api/v2/products
+        SQL SELECT ... FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = ? LIMIT ?
+  Api::V2::LinksController#create
+    SQL INSERT INTO `links` (`user_id`, `name`, `unique_permalink`, `preview_url`, `description`, `purchase_type`, `created_at`, `updated_at`, `purchase_disab
+      SellerProfileProductsSection#add_new_products
+      SellerProfileProductsSection#shown_products=
+      !! ActiveRecord::RecordInvalid: <v150>
+  -> 200
+HTTP POST /links
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users`.`current_sign_in_ip` = ?, `us
+  LinksController#create
+      SellerProfileProductsSection#add_new_products
+      SellerProfileProductsSection#shown_products=
+  -> 302
+SQL UPDATE `seller_profile_sections` SET `seller_profile_sections`.`json_data` = ? WHERE `seller_profile_sections`.`id` = ?
+HTTP POST /api/v2/products
+  Api::V2::LinksController#create
+      SellerProfileProductsSection#add_new_products
+      SellerProfileProductsSection#shown_products=
+      SQL UPDATE `seller_profile_sections` SET `seller_profile_sections`.`updated_at` = ?, `seller_profile_sections`.`json_data` = ? WHERE `seller_profile_secti
+    SQL UPDATE `links` SET `links`.`updated_at` = ? WHERE `links`.`id` = ?
+      SQL UPDATE `links` SET `links`.`updated_at` = ?, `links`.`purchase_disabled_at` = ?, `links`.`draft` = ?, `links`.`flags` = ? WHERE `links`.`id` = ?
+  -> 200
+

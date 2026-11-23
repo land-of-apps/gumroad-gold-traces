@@ -1,0 +1,1 @@
+probe persisted state: {processor_refund_calls: 1, stripe_refunded: false, refund_rows: 0, balance_transactions: 0, balance_amount_cents: 200}

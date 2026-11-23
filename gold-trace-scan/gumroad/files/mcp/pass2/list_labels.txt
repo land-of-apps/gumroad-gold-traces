@@ -1,0 +1,143 @@
+appmap mcp listening on stdio
+[
+  {
+    "label": "http.session.write",
+    "count": 7,
+    "sample_fqid": "actionpack/ActionDispatch::Cookies::CookieJar#[]="
+  },
+  {
+    "label": "mvc.template",
+    "count": 6,
+    "sample_fqid": "app/views/home_ubuntu_local_share_mise_installs_ruby_3_4_3_lib_ruby_gems_3_4_0_gems_actionpack_8_1_3_1_lib_action_dispatch_middleware_templates_rescues__copy_button_html_erb.render"
+  },
+  {
+    "label": "deserialize.safe",
+    "count": 3,
+    "sample_fqid": "activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks"
+  },
+  {
+    "label": "format.yaml.parse",
+    "count": 2,
+    "sample_fqid": "psych/Psych.parse"
+  },
+  {
+    "label": "job.create",
+    "count": 2,
+    "sample_fqid": "activejob/ActiveJob::Enqueuing#enqueue"
+  },
+  {
+    "label": "lang.eval",
+    "count": 2,
+    "sample_fqid": "ruby/Kernel#eval"
+  },
+  {
+    "label": "array.pack",
+    "count": 1,
+    "sample_fqid": "ruby/Array#pack"
+  },
+  {
+    "label": "crypto.decrypt",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::Cipher#decrypt"
+  },
+  {
+    "label": "crypto.encrypt",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::Cipher#encrypt"
+  },
+  {
+    "label": "crypto.final",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::Cipher#final"
+  },
+  {
+    "label": "crypto.pkcs5",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::PKCS5.pbkdf2_hmac"
+  },
+  {
+    "label": "crypto.pkey",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::PKey::PKey#sign"
+  },
+  {
+    "label": "crypto.secure_compare",
+    "count": 1,
+    "sample_fqid": "activesupport/ActiveSupport::SecurityUtils.secure_compare"
+  },
+  {
+    "label": "crypto.set_auth_data",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::Cipher#auth_data="
+  },
+  {
+    "label": "crypto.set_auth_tag",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::Cipher#auth_tag="
+  },
+  {
+    "label": "crypto.set_iv",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::Cipher#iv="
+  },
+  {
+    "label": "crypto.set_key",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::Cipher#key="
+  },
+  {
+    "label": "format.json.generate",
+    "count": 1,
+    "sample_fqid": "json/JSON::Ext::Generator::State.generate"
+  },
+  {
+    "label": "format.json.parse",
+    "count": 1,
+    "sample_fqid": "json/JSON::Ext::Parser.parse"
+  },
+  {
+    "label": "http.session.clear",
+    "count": 1,
+    "sample_fqid": "actionpack/ActionDispatch::Request::Session#clear"
+  },
+  {
+    "label": "lang.eval.safe",
+    "count": 1,
+    "sample_fqid": "activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks"
+  },
+  {
+    "label": "mvc.controller",
+    "count": 1,
+    "sample_fqid": "actionpack/ActionController::Instrumentation#redirect_to"
+  },
+  {
+    "label": "mvc.render",
+    "count": 1,
+    "sample_fqid": "actionpack/ActionController::Renderers#render_to_body"
+  },
+  {
+    "label": "mvc.template.resolver",
+    "count": 1,
+    "sample_fqid": "actionview/ActionView::Resolver#find_all"
+  },
+  {
+    "label": "random.secure",
+    "count": 1,
+    "sample_fqid": "openssl/OpenSSL::Random.random_bytes"
+  },
+  {
+    "label": "security.secure_compare",
+    "count": 1,
+    "sample_fqid": "devise/Devise.secure_compare"
+  },
+  {
+    "label": "serialize",
+    "count": 1,
+    "sample_fqid": "json/JSON::Ext::Generator::State.generate"
+  },
+  {
+    "label": "string.html_safe",
+    "count": 1,
+    "sample_fqid": "actionview/ActionView::Helpers::SanitizeHelper#sanitize"
+  }
+]

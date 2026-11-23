@@ -1,0 +1,80 @@
+appmap mcp listening on stdio
+{
+  "rows": [
+    {
+      "appmap_name": "Probe: API v2 user, admin payouts, and two-factor login internal admin payouts pauses payouts with a valid admin token and records the reason",
+      "event_id": 341,
+      "fqid": "activesupport/ActiveSupport::SecurityUtils.secure_compare",
+      "defined_class": "ActiveSupport::SecurityUtils",
+      "method_id": "secure_compare",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/security_utils.rb",
+      "lineno": 33,
+      "elapsed_ms": 0.007611999990331242,
+      "parameters_json": "[{\"name\":\"a\",\"class\":\"String\",\"value\":\"<hex:v72>\"},{\"name\":\"b\",\"class\":\"String\",\"value\":\"<hex:v72>\"}]",
+      "return_value": "true"
+    },
+    {
+      "appmap_name": "Probe: API v2 user, admin payouts, and two-factor login two-factor login does not sign in with a wrong token",
+      "event_id": 58,
+      "fqid": "devise/Devise.secure_compare",
+      "defined_class": "Devise",
+      "method_id": "secure_compare",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/devise-4.9.4/lib/devise.rb",
+      "lineno": 515,
+      "elapsed_ms": 0.011594000170589425,
+      "parameters_json": "[{\"name\":\"a\",\"class\":\"String\",\"value\":\"<v57>\"},{\"name\":\"b\",\"class\":\"String\",\"value\":\"<v57>\"}]",
+      "return_value": "true"
+    },
+    {
+      "appmap_name": "Probe: API v2 user, admin payouts, and two-factor login two-factor login signs in after the password step with a valid token",
+      "event_id": 58,
+      "fqid": "devise/Devise.secure_compare",
+      "defined_class": "Devise",
+      "method_id": "secure_compare",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/devise-4.9.4/lib/devise.rb",
+      "lineno": 515,
+      "elapsed_ms": 0.010444000054121716,
+      "parameters_json": "[{\"name\":\"a\",\"class\":\"String\",\"value\":\"<v57>\"},{\"name\":\"b\",\"class\":\"String\",\"value\":\"<v57>\"}]",
+      "return_value": "true"
+    },
+    {
+      "appmap_name": "Probe: admin token and discount ownership suspends a user for fraud with a valid admin token",
+      "event_id": 609,
+      "fqid": "activesupport/ActiveSupport::SecurityUtils.secure_compare",
+      "defined_class": "ActiveSupport::SecurityUtils",
+      "method_id": "secure_compare",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/security_utils.rb",
+      "lineno": 33,
+      "elapsed_ms": 0.007621000008839474,
+      "parameters_json": "[{\"name\":\"a\",\"class\":\"String\",\"value\":\"<hex:v78>\"},{\"name\":\"b\",\"class\":\"String\",\"value\":\"<hex:v78>\"}]",
+      "return_value": "true"
+    },
+    {
+      "appmap_name": "Probe: purchase ownership on write routes does not let another buyer delete the purchase from the mobile library",
+      "event_id": 102,
+      "fqid": "activesupport/ActiveSupport::SecurityUtils.secure_compare",
+      "defined_class": "ActiveSupport::SecurityUtils",
+      "method_id": "secure_compare",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/security_utils.rb",
+      "lineno": 33,
+      "elapsed_ms": 0.0032510000664842664,
+      "parameters_json": "[{\"name\":\"a\",\"class\":\"String\",\"value\":\"<v73>\"},{\"name\":\"b\",\"class\":\"String\",\"value\":\"<v73>\"}]",
+      "return_value": "true"
+    },
+    {
+      "appmap_name": "Probe: purchase ownership on write routes lets the buyer archive a purchase in the mobile library",
+      "event_id": 128,
+      "fqid": "activesupport/ActiveSupport::SecurityUtils.secure_compare",
+      "defined_class": "ActiveSupport::SecurityUtils",
+      "method_id": "secure_compare",
+      "path": "/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/security_utils.rb",
+      "lineno": 33,
+      "elapsed_ms": 0.006195999958436005,
+      "parameters_json": "[{\"name\":\"a\",\"class\":\"String\",\"value\":\"<v19>\"},{\"name\":\"b\",\"class\":\"String\",\"value\":\"<v19>\"}]",
+      "return_value": "true"
+    }
+  ],
+  "total": 6,
+  "limit": 50,
+  "offset": 0
+}

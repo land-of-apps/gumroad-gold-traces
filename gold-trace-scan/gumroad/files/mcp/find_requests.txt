@@ -1,0 +1,16 @@
+200 POST /users/deactivate | Gold trace: account closure soft-deletes the seller and the owned records and frees the us
+200 POST /consumption_analytics | Gold trace: download page writes records a consumption event for the download page
+204 POST /purchase_custom_fields | Gold trace: download page writes stores the buyer's answer to a post-purchase custom field
+200 DELETE /links/{id} | Gold trace: product deletion soft-deletes the product and leaves the sibling alive
+200 PUT /api/v2/sales/{id}/revoke_access | Probe: API v2 sale access revocation does not revoke access to another seller's sale
+403 PUT /api/v2/sales/{id}/revoke_access | Probe: API v2 sale access revocation does not revoke access with a token that only carries
+200 PUT /api/v2/sales/{id}/revoke_access | Probe: API v2 sale access revocation revokes access to the seller's own sale with the edit
+401 PUT /checkout/discounts/{id} | Probe: admin token and discount ownership does not let another seller rename a discount
+401 POST /internal/admin/users/suspend_for_fraud | Probe: admin token and discount ownership does not suspend a user without an admin token
+200 POST  | Probe: admin token and discount ownership suspends a user for fraud with a valid admin tok
+404 GET /r/{id} | Probe: content delivery after refund refuses the file download page for a refunded purchas
+200 GET /media_urls/{id} | Probe: content delivery after refund refuses the media urls for a refunded purchase
+200 GET /r/{id}/{product_file_id}/stream.smil | Probe: content delivery after refund refuses the streaming manifest for a refunded purchas
+404 DELETE /mobile/purchases/{id} | Probe: purchase ownership on write routes does not let another buyer delete the purchase f
+404 PUT /purchases/{id}/revoke_access | Probe: purchase ownership on write routes does not let another seller revoke access to the
+200 POST /mobile/purchases/{id}/archive | Probe: purchase ownership on write routes lets the buyer archive a purchase in the mobile 

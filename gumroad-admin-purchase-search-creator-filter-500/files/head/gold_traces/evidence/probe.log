@@ -1,0 +1,5 @@
+probe creator_email+charge_amount: {status: 200, count: 1, ids: ["788529152"]}
+probe creator_email+purchase_date: {status: 200, count: 1, ids: ["1056964608"]}
+probe controls: {creator_email: {status: 200, count: 1}, charge_amount: {status: 200, count: 1}, purchase_date: {status: 200, count: 1}, no_token: 401}
+3 examples, 0 failures
+recordings: 3

@@ -1,0 +1,65 @@
+== Probe_refund_of_a_purchase_never_marked_successful_refunds_and_debits_the_seller_s_unpaid_balance.appmap.json
+Purchase::Refundable#refund_and_save!
+  Purchase#amount_refundable_cents
+    ChargeProcessor.charge_processor_ids
+    Purchase#amount_refunded_cents
+  Purchase#chargedback_not_reversed?
+    Purchase#chargedback?
+      StripeChargeProcessor.charge_processor_id
+    PaypalChargeProcessor.charge_processor_id
+  Purchase#amount_refundable_cents
+    ChargeProcessor.charge_processor_ids
+    Purchase#amount_refunded_cents
+  Purchase#amount_refundable_cents
+    ChargeProcessor.charge_processor_ids
+    Purchase#amount_refunded_cents
+  Purchase#buyer_presentment?
+  Purchase#chargedback?
+  ChargeProcessor.refund!
+    ChargeProcessor.get_charge_processor
+    StripeChargeProcessor#refund!
+      StripeChargeProcessor#merchant_migrated?
+            StripeChargeProcessor.charge_processor_id
+      StripeChargeProcessor#merchant_migrated?
+            StripeChargeProcessor.charge_processor_id
+      StripeChargeProcessor#get_refund
+        StripeChargeProcessor#merchant_migrated?
+              StripeChargeProcessor.charge_processor_id
+        StripeChargeProcessor.charge_processor_id
+  Purchase#refund_purchase!
+    Purchase#buyer_presentment?
+      SQL SAVEPOINT active_record_1
+    Purchase#gross_amount_refunded_cents
+      Purchase#amount_refunded_cents
+      Purchase#gumroad_tax_refunded_cents
+    Purchase::Refundable#build_refund
+      Purchase::Refundable#build_full_refund
+        Purchase#gumroad_tax_refundable_cents
+          Purchase#gumroad_tax_refunded_cents
+    Refund#fee_retention_written_off_at
+    Refund#fee_retention_pending
+    SQL INSERT INTO `refunds` (`amount_cents`, `purchase_id`, `created_at`, `upd
+    Purchase#charged_using_gumroad_merchant_account?
+    Purchase#chargedback_not_reversed?
+      Purchase#chargedback?
+    Purchase#decrement_balance_for_refund_or_chargeback!
+      Purchase#seller_balance_update_eligible?
+      Purchase#payment_cents
+      Purchase#process_refund_or_chargeback_for_affiliate_credit_balance
+      Purchase#process_refund_or_chargeback_for_purchase_balance
+        Purchase#charged_using_gumroad_merchant_account?
+        BalanceTransaction::Amount.create_issued_amount_for_seller
+        BalanceTransaction::Amount.create_holding_amount_for_seller
+        Purchase#charged_using_gumroad_merchant_account?
+        BalanceTransaction.create!
+          SQL INSERT INTO `balance_transactions` (`created_at`, `updated_at`, `user_id
+          BalanceTransaction#update_balance!
+            BalanceTransaction#find_or_create_balance
+              !! NoMethodError
+            !! NoMethodError
+          !! NoMethodError
+        !! NoMethodError
+      !! NoMethodError
+    SQL ROLLBACK TO SAVEPOINT active_record_1
+    !! NoMethodError
+  !! NoMethodError

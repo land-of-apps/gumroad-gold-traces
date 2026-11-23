@@ -1,0 +1,76 @@
+== Pending_email_change_re-submitted_Settings_re-saving_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it.appmap.json
+HTTP GET <v7>
+  User::DeviseInternal#active_for_authentication?
+    <- TrueClass true
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users`.`current_sign_in_ip
+  -> 200
+HTTP PUT <v7>
+  User::DeviseInternal#active_for_authentication?
+    <- TrueClass true
+  Settings::MainController#update
+    <- Integer <int:v405>
+  -> 303
+HTTP GET <v439>
+  ConfirmationsController#show
+    SQL SELECT `users`.* FROM `users` WHERE `users`.`confirmation_token` = ? ORDER BY `users`.`id` ASC LIMIT ?
+    SQL UPDATE `users` SET `users`.`email` = ?, `users`.`updated_at` = ?, `users`.`confirmed_at` = ?, `users`.`unconfirmed_email` = ? WHERE `users`.
+    User::DeviseInternal#active_for_authentication?
+      <- TrueClass true
+    SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_ip` = ? WHERE `users`.`id` = ?
+    SQL UPDATE `users` SET `users`.`last_active_sessions_invalidated_at` = ? WHERE `users`.`id` = ?
+    ConfirmationsController#after_confirmation_path_for
+      <- String <v486>
+    <- Integer <int:v488>
+  -> 302
+== Pending_email_change_re-submitted_admin_API_a_different_address_still_rotates_the_token_and_retires_the_mailed_link.appmap.json
+User::DeviseInternal#confirmation_required?
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_token`, `reset_password_sent_at`, `remember_created_at`, `sign_in_count`
+User::DeviseInternal#confirmation_required?
+User::DeviseInternal#confirmation_required?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP POST <v82>
+  -> 200
+HTTP POST <v195>
+  Api::Internal::Admin::UsersController#update_email
+    Devise.friendly_token
+      <- String <v224>
+    SQL UPDATE `users` SET `users`.`confirmation_token` = ?, `users`.`confirmation_sent_at` = ?, `users`.`unconfirmed_email` = ? WHERE `users`.`id` 
+    User::AsyncDeviseNotification#send_devise_notification
+      <- MailDeliveryJob <v228>
+    User::AsyncDeviseNotification#send_devise_notification
+      <- MailDeliveryJob <v237>
+    <- String <v240>
+  -> 200
+HTTP GET <v270>
+  ConfirmationsController#show
+    SQL SELECT `users`.* FROM `users` WHERE `users`.`confirmation_token` = ? ORDER BY `users`.`id` ASC LIMIT ?
+    <- Integer <int:v294>
+  -> 302
+== Pending_email_change_re-submitted_admin_API_re-submitting_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it.appmap.json
+User::DeviseInternal#confirmation_required?
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_token`, `reset_password_sent_at`, `remember_created_at`, `sign_in_count`
+User::DeviseInternal#confirmation_required?
+User::DeviseInternal#confirmation_required?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP POST <v82>
+  -> 200
+HTTP POST <v195>
+  Api::Internal::Admin::UsersController#update_email
+    <- String <v226>
+  -> 200
+HTTP GET <v257>
+  ConfirmationsController#show
+    SQL SELECT `users`.* FROM `users` WHERE `users`.`confirmation_token` = ? ORDER BY `users`.`id` ASC LIMIT ?
+    SQL UPDATE `users` SET `users`.`email` = ?, `users`.`unconfirmed_email` = ? WHERE `users`.`id` = ?
+    User::DeviseInternal#active_for_authentication?
+      <- TrueClass true
+    SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users`.`current_sign_in_ip
+    SQL UPDATE `users` SET `users`.`last_active_sessions_invalidated_at` = ? WHERE `users`.`id` = ?
+    ConfirmationsController#after_confirmation_path_for
+      <- String <v309>
+    <- Integer <int:v311>
+  -> 302

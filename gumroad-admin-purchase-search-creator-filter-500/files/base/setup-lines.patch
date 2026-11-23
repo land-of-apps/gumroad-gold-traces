@@ -1,0 +1,45 @@
+diff --git a/.gitattributes b/.gitattributes
+index a1352f422..2670c5642 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -11,3 +11,4 @@ spec/support/fixtures/vcr_cassettes/** linguist-generated
+ 
+ config/credentials/*.yml.enc diff=rails_credentials
+ config/credentials.yml.enc diff=rails_credentials
++gold_traces/baseline/appmaps/**/*.appmap.json binary
+diff --git a/.gitignore b/.gitignore
+index 311e159ff..671129db4 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -78,3 +78,7 @@ autoresearch.*
+ # Baked CI test-database dump (created inside the test image at build time;
+ # never committed — see docker/ci/dump_test_db.sh)
+ db/prepared_test_db.sql.gz
++
++# AppMap recordings
++/tmp/appmap
++/.appmap
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 102df0227..d45b91bc3 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -16,3 +16,7 @@ through to. If a comment runs past about three lines, ask what you would delete.
+ 
+ A good test: would a maintainer who knows this file find this line worth reading? If not, it
+ is noise — and noise is what teaches people to skip the comments that matter.
++
++## AppMap
++
++Recording is configured in `appmap.yml`; how tests are recorded and which traces form the baseline is in `gold_traces/manifest.yaml` (appmap-gold-traces skill).
+diff --git a/Gemfile b/Gemfile
+index 3ece35469..1179367a7 100644
+--- a/Gemfile
++++ b/Gemfile
+@@ -16,6 +16,7 @@ install_if -> { ENV["BUNDLE_GEMS__CONTRIBSYS__COM"] } do
+ end
+ 
+ group :development, :test do
++  gem "appmap"
+   gem "bundler"
+   gem "dotenv-rails", "~> 2.8"
+   gem "knapsack_pro", "~> 10.0"

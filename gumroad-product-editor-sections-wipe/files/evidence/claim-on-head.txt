@@ -1,0 +1,9 @@
+     1.1) Failure/Error: expect(@product.reload.sections).not_to include(@foreign.id)
+            Expected [157] not to include 157.
+     1.2) Failure/Error: expect(@product.seller_profile_sections.count).to eq(2)
+            Expected 0 to eq 2.
+     2.1) Failure/Error: expect(@product.reload.sections).not_to include(nil)
+            Expected [nil] not to include nil.
+     2.2) Failure/Error: expect(@product.seller_profile_sections.count).to eq(2)
+            Expected 0 to eq 2.
+3 examples, 2 failures

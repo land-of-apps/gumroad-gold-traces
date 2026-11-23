@@ -1,0 +1,22 @@
+Run options: exclude {benchmark: true}
+Probe: download-page POSTs keyed by a purchase id: 2026-09-24T13:10:53.002Z pid=6448 tid=2i8 INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+no token: 404 stored=[]
+stranger's token: 404 stored=[]
+buyer's token: 204 stored=["buyer text"]
+.before: events=0 log=nil
+stranger's own url_redirect, victim's purchase_id: 200 {"success" => true}
+victim's url_redirect id (from a receipt link), no login, no token: 200 {"success" => true}
+events on the victim's purchase: [["download", "web", "2026-09-01T09:00:00Z", "127.0.0.1", "foreign url_redirect"], ["watch", "iphone", "2026-09-02T10:00:00Z", "127.0.0.1", "own url_redirect"]]
+dispute access log:
+The customer accessed the product 2 times.
+consumed_at,event_type,platform,ip_address
+2026-09-01 09:00:00 UTC,download,web,127.0.0.1
+2026-09-02 10:00:00 UTC,watch,iphone,127.0.0.1
+. [7.53s]
+Top 2 slowest examples (7.53 seconds, 97.1% of total time):
+  Probe: download-page POSTs keyed by a purchase id A (the PR's path): a stranger writes a post-purchase custom field knowing only the purchase id
+    6.94 seconds 
+  Probe: download-page POSTs keyed by a purchase id B (neighbour): a stranger logs consumption events against another buyer's purchase and they reach the dispute evidence
+    0.59724 seconds 
+Finished in 7.76 seconds (files took 8.27 seconds to load)
+2 examples, 0 failures

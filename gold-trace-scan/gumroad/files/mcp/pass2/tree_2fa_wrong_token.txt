@@ -1,0 +1,189 @@
+#1 HTTP→ POST /login → HTTP 302 [24ms]
+  #2 CALL  actionpack/ActionDispatch::Cookies::CookieJar#update (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:361) [0ms]  → <v33>
+  #4 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #6 CALL  app/services/UserCustomDomainRequestService.valid? (app/services/user_custom_domain_request_service.rb:5) [0ms]
+    #7 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #10 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #12 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #14 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #16 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #17 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #18 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #19 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #24 CALL  app/controllers/ApplicationController#set_is_mobile (app/controllers/application_controller.rb:77) [0ms]
+    #25 CALL  app/controllers/ApplicationController#is_mobile? (app/controllers/application_controller.rb:81) [0ms]
+  #28 CALL  app/services/SubdomainRedirectorService#redirect_url_for (app/services/subdomain_redirector_service.rb:37) [1ms]
+    #29 CALL  app/services/SubdomainRedirectorService#redirects (app/services/subdomain_redirector_service.rb:18) [1ms]  → <v32>
+  #32 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #33 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #34 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #35 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #40 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <uuid:v42>
+  #42 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v44>
+  #44 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v48>
+  #46 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v50>
+  #48 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v52>
+  #50 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v54>
+  #52 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v54>
+  #54 CALL  app/controllers/LoginsController#create (app/controllers/logins_controller.rb:33) [10ms]  → <int:v90>
+    #55 SQL   SELECT `users`.* FROM `users` WHERE `users`.`email` = ? ORDER BY `users`.`id` ASC LIMIT ? [0ms]
+    #57 CALL  app/models/User#valid_password? (app/models/user.rb:797) [2ms]  → true
+      #58 CALL  devise/Devise.secure_compare (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/devise-4.9.4/lib/devise.rb:515) [0ms]  → true
+    #61 CALL  app/modules/Deletable#deleted? (app/modules/deletable.rb:39) [0ms]
+    #63 CALL  app/controllers/concerns/TwoFactorAuthenticationValidator#skip_two_factor_authentication? (app/controllers/concerns/two_factor_authentication_validator.rb:13) [1ms]
+      #64 CALL  app/models/concerns/TwoFactorAuthentication#two_factor_authentication_cookie_key (app/models/concerns/two_factor_authentication.rb:25) [0ms]  → <v68>
+        #65 CALL  app/models/concerns/TwoFactorAuthentication#encrypted_external_id (app/models/concerns/two_factor_authentication.rb:21) [0ms]  → <v67>
+          #66 CALL  app/modules/ObfuscateIds.encrypt (app/modules/obfuscate_ids.rb:11) [0ms]  → <v67>
+            #67 CALL  app/modules/ObfuscateIds.cipher (app/modules/obfuscate_ids.rb:17) [0ms]  → <v61>
+            #69 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v61>
+            #71 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v63>
+            #73 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  →
+            #75 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  → <v65>
+            #77 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v67>
+      #82 CALL  app/models/concerns/TwoFactorAuthentication#has_logged_in_from_ip_before? (app/models/concerns/two_factor_authentication.rb:65) [0ms]
+        #83 CALL  app/models/concerns/TwoFactorAuthentication#two_factor_auth_redis_namespace (app/models/concerns/two_factor_authentication.rb:69) [0ms]  → <v69>
+    #87 CALL  app/controllers/concerns/TwoFactorAuthenticationValidator#prepare_for_two_factor_authentication (app/controllers/concerns/two_factor_authentication_validator.rb:30) [2ms]  → <int:v80>
+      #88 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <int:v71>
+      #90 CALL  app/models/concerns/TwoFactorAuthentication#totp_enabled? (app/models/concerns/two_factor_authentication.rb:53) [1ms]
+        #91 SQL   SELECT `totp_credentials`.* FROM `totp_credentials` WHERE `totp_credentials`.`user_id` = ? LIMIT ? [0ms]
+      #94 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v73>
+      #96 CALL  app/models/concerns/TwoFactorAuthentication#send_authentication_token! (app/models/concerns/two_factor_authentication.rb:37) [1ms]  → <v78>
+        #97 CALL  app/services/EmailRouterFallbackService.email_provider_for_two_factor (app/services/email_router_fallback_service.rb:7) [1ms]
+          #98 CALL  lib/utilities/Feature.active? (lib/utilities/feature.rb:38) [1ms]
+        #101 CALL  activejob/ActiveJob::Enqueuing#enqueue (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activejob-8.1.3.1/lib/active_job/enqueuing.rb:112) [0ms]  → <v78>
+      #104 CALL  app/controllers/concerns/TwoFactorAuthenticationValidator#mark_authentication_token_sent (app/controllers/concerns/two_factor_authentication_validator.rb:46) [0ms]  → <int:v80>
+        #105 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <int:v80>
+    #109 CALL  app/controllers/ApplicationController#request_referrer_is_a_valid_after_login_path? (app/controllers/application_controller.rb:146) [0ms]
+    #111 CALL  app/helpers/UsersHelper#signed_in_user_home (app/helpers/users_helper.rb:8) [2ms]  → <v86>
+      #112 CALL  app/services/UrlService.domain_with_protocol (app/services/url_service.rb:5) [0ms]  → <v83>
+      #114 CALL  app/models/User#is_buyer? (app/models/user.rb:804) [2ms]
+        #115 SQL   SELECT ? AS one FROM `links` WHERE `links`.`user_id` = ? LIMIT ? [0ms]
+        #117 SQL   SELECT ? AS one FROM `purchases` WHERE `purchases`.`purchaser_id` = ? AND `purchases`.`purchase_state` = ? LIMIT ? [0ms]
+      #120 CALL  app/controllers/ApplicationController#default_url_options (app/controllers/application_controller.rb:62) [0ms]  → <v85>
+        #121 CALL  lib/DiscoverDomainConstraint.matches? (lib/discover_domain_constraint.rb:4) [0ms]
+    #125 CALL  app/controllers/ApplicationController#safe_redirect_path (app/controllers/application_controller.rb:54) [0ms]  → <v86>
+      #126 CALL  app/services/SafeRedirectPathService#process (app/services/safe_redirect_path_service.rb:10) [0ms]  → <v86>
+    #129 CALL  app/controllers/concerns/TwoFactorAuthenticationValidator#user_for_two_factor_authentication (app/controllers/concerns/two_factor_authentication_validator.rb:69) [1ms]  → <v88>
+      #130 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+    #133 CALL  actionpack/ActionController::Instrumentation#redirect_to (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_controller/metal/instrumentation.rb:49) [0ms]  → <int:v90>
+  #136 CALL  app/controllers/concerns/CsrfTokenInjector#inject_csrf_token (app/controllers/concerns/csrf_token_injector.rb:19) [0ms]
+    #137 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v92>
+  #140 CALL  app/modules/LogrageHelper#append_info_to_payload (app/modules/lograge_helper.rb:6) [0ms]
+  #142 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v95>
+  #144 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v98>
+  #146 CALL  activesupport/ActiveSupport::MessageEncryptor#encrypt_and_sign (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/message_encryptor.rb:220) [0ms]  → <v118>
+    #147 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v102>
+    #149 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v104>
+    #151 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v105>
+    #153 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v106>
+    #155 CALL  openssl/OpenSSL::Cipher#random_iv (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/cipher.rb:55) [0ms]  → <v109>
+      #156 CALL  OpenSSL::Random.random_bytes (OpenSSL::Random.random_bytes) [0ms]  → <v109>
+      #158 CALL  OpenSSL::Cipher#iv= (OpenSSL::Cipher#iv=) [0ms]  → <v109>
+    #161 CALL  OpenSSL::Cipher#auth_data= (OpenSSL::Cipher#auth_data=) [0ms]  →
+    #163 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  → <v111>
+    #165 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  →
+    #167 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v113>
+    #169 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v115>
+    #171 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v117>
+  #174 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <v118>
+#177 CALL  app/models/concerns/TwoFactorAuthentication#encrypted_external_id (app/models/concerns/two_factor_authentication.rb:21) [0ms]  → <v67>
+  #178 CALL  app/modules/ObfuscateIds.encrypt (app/modules/obfuscate_ids.rb:11) [0ms]  → <v67>
+    #179 CALL  app/modules/ObfuscateIds.cipher (app/modules/obfuscate_ids.rb:17) [0ms]  → <v129>
+    #181 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v129>
+    #183 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v63>
+    #185 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  →
+    #187 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  → <v65>
+    #189 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v67>
+#193 HTTP→ POST /two-factor → HTTP 303 [17ms]
+  #194 CALL  actionpack/ActionDispatch::Cookies::CookieJar#update (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:361) [0ms]  → <v140>
+  #196 CALL  activesupport/ActiveSupport::MessageEncryptor#decrypt_and_verify (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/message_encryptor.rb:241) [0ms]  → <v98>
+    #197 CALL  OpenSSL::Cipher#decrypt (OpenSSL::Cipher#decrypt) [0ms]  → <v143>
+    #199 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v106>
+    #201 CALL  OpenSSL::Cipher#iv= (OpenSSL::Cipher#iv=) [0ms]  → <v109>
+    #203 CALL  OpenSSL::Cipher#auth_tag= (OpenSSL::Cipher#auth_tag=) [0ms]  → <v144>
+    #205 CALL  OpenSSL::Cipher#auth_data= (OpenSSL::Cipher#auth_data=) [0ms]  →
+    #207 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  → <v104>
+    #209 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  →
+    #211 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v103>
+  #214 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v96>
+  #216 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #218 CALL  app/services/UserCustomDomainRequestService.valid? (app/services/user_custom_domain_request_service.rb:5) [0ms]
+    #219 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #222 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v148>
+  #224 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v52>
+  #226 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v54>
+  #228 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v54>
+  #230 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #232 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #234 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #236 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #237 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #238 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #239 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #244 CALL  app/controllers/ApplicationController#set_is_mobile (app/controllers/application_controller.rb:77) [0ms]
+    #245 CALL  app/controllers/ApplicationController#is_mobile? (app/controllers/application_controller.rb:81) [0ms]
+  #248 CALL  app/services/SubdomainRedirectorService#redirect_url_for (app/services/subdomain_redirector_service.rb:37) [1ms]
+    #249 CALL  app/services/SubdomainRedirectorService#redirects (app/services/subdomain_redirector_service.rb:18) [1ms]  → <v32>
+  #252 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #253 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #254 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #255 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #260 CALL  app/controllers/concerns/TwoFactorAuthenticationValidator#user_for_two_factor_authentication (app/controllers/concerns/two_factor_authentication_validator.rb:69) [1ms]  → <v151>
+    #261 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+  #264 CALL  app/modules/ObfuscateIds.decrypt (app/modules/obfuscate_ids.rb:21) [0ms]  → <int:v59>
+    #265 CALL  app/modules/ObfuscateIds.cipher (app/modules/obfuscate_ids.rb:17) [0ms]  → <v152>
+    #267 CALL  OpenSSL::Cipher#decrypt (OpenSSL::Cipher#decrypt) [0ms]  → <v152>
+    #269 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v63>
+    #271 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  →
+    #273 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  → <int:v59>
+  #276 SQL   SELECT `users`.* FROM `users` WHERE `users`.`external_id` = ? LIMIT ? [0ms]
+  #278 CALL  app/controllers/TwoFactorAuthenticationController#create (app/controllers/two_factor_authentication_controller.rb:24) [2ms]  → <int:v157>
+    #279 CALL  app/controllers/concerns/TwoFactorAuthenticationValidator#two_factor_auth_method (app/controllers/concerns/two_factor_authentication_validator.rb:61) [0ms]  → <v73>
+    #281 CALL  app/models/concerns/TwoFactorAuthentication#token_authenticated? (app/models/concerns/two_factor_authentication.rb:46) [2ms]
+      #282 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #284 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #286 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #288 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #290 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #292 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #294 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #296 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #298 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #300 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #302 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #304 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #306 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #308 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #310 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #312 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #314 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #316 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #318 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #320 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+      #322 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v155>
+    #325 CALL  app/controllers/ApplicationController#default_url_options (app/controllers/application_controller.rb:62) [0ms]  → <v85>
+      #326 CALL  lib/DiscoverDomainConstraint.matches? (lib/discover_domain_constraint.rb:4) [0ms]
+    #329 CALL  actionpack/ActionController::Instrumentation#redirect_to (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_controller/metal/instrumentation.rb:49) [0ms]  → <int:v157>
+  #332 CALL  app/controllers/concerns/CsrfTokenInjector#inject_csrf_token (app/controllers/concerns/csrf_token_injector.rb:19) [0ms]
+    #333 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v159>
+  #336 CALL  app/modules/LogrageHelper#append_info_to_payload (app/modules/lograge_helper.rb:6) [0ms]
+  #338 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v162>
+  #340 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #342 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #344 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v95>
+  #346 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v167>
+  #348 CALL  activesupport/ActiveSupport::MessageEncryptor#encrypt_and_sign (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/message_encryptor.rb:220) [0ms]  → <v182>
+    #349 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v169>
+    #351 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v171>
+    #353 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v172>
+    #355 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v106>
+    #357 CALL  openssl/OpenSSL::Cipher#random_iv (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/cipher.rb:55) [0ms]  → <v173>
+      #358 CALL  OpenSSL::Random.random_bytes (OpenSSL::Random.random_bytes) [0ms]  → <v173>
+      #360 CALL  OpenSSL::Cipher#iv= (OpenSSL::Cipher#iv=) [0ms]  → <v173>
+    #363 CALL  OpenSSL::Cipher#auth_data= (OpenSSL::Cipher#auth_data=) [0ms]  →
+    #365 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  → <v175>
+    #367 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  →
+    #369 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v177>
+    #371 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v179>
+    #373 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v181>
+  #376 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <v182>

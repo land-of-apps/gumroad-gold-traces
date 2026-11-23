@@ -1,0 +1,25 @@
+name: gumroad
+language: ruby
+appmap_dir: tmp/appmap
+packages:
+  - path: app
+  - path: lib
+exclude:
+  # Built-in gem hooks that dominate recording size and say nothing about the application.
+  # (JSON::Ext parse/generate are singleton methods in json 2.10+, so the agent cannot exclude them.)
+  - "String#unpack"
+  - "String#unpack1"
+  - "Logger::LogDevice#write"
+  - "ActiveSupport::Callbacks::CallbackSequence#invoke_before"
+  - "ActiveSupport::Callbacks::CallbackSequence#invoke_after"
+  - "ActionDispatch::Cookies::CookieJar#[]"
+  - "ActionDispatch::Request::Session#[]"
+  # Flag lookups fire on every request and hide the real call structure.
+  - Feature.active?
+  - "Flipper::Adapters::RedisFailOpen#wrap"
+functions:
+  # the scope check itself; the Api::V2::BaseController overrides are private and the agent hooks public and protected methods only
+  - methods:
+      - "Doorkeeper::Rails::Helpers#doorkeeper_authorize!"
+    gem: doorkeeper
+    labels: [security.authorization]

@@ -1,0 +1,485 @@
+#1 HTTP→ PUT /settings/payments → HTTP 303 [1.6s]
+  #2 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [4ms]  → <v33>
+    #3 CALL  actionpack/ActionDispatch::Cookies::CookieJar#update (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:361) [0ms]  → <v36>
+    #5 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [0ms]  → <v42>
+    #7 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [0ms]  → <v43>
+    #9 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [1ms]  → <v45>
+  #12 CALL  app/modules/user/User::DeviseInternal#active_for_authentication? (app/modules/user/devise_internal.rb:9) [0ms]  → true
+  #14 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v35>
+  #16 CALL  app/models/User#save_external_id (app/models/user.rb:709) [0ms]
+  #18 SQL   SAVEPOINT active_record_1 [0ms]
+  #20 SQL   UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users… [0ms]
+  #22 CALL  app/models/User#tiktok_pixel_id_changed_in_json_data? (app/models/user.rb:996) [0ms]
+  #24 CALL  app/models/User#seller_profile (app/models/user.rb:937) [26ms]  → <v48>
+    #25 SQL   SHOW FULL FIELDS FROM `seller_profiles` [0ms]
+    #27 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+    #29 SQL   SELECT `seller_profiles`.* FROM `seller_profiles` WHERE `seller_profiles`.`seller_id` = ? LIMIT ? [0ms]
+  #32 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+  #34 CALL  app/models/User#seller_profile (app/models/user.rb:937) [0ms]  → <v48>
+  #36 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #38 CALL  activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb:75) [53ms]  → <v54>
+  #40 CALL  activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb:75) [0ms]  → <v57>
+  #42 CALL  app/services/UserCustomDomainRequestService.valid? (app/services/user_custom_domain_request_service.rb:5) [0ms]
+    #43 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #46 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [11ms]  → <v46>
+    #47 CALL  actionpack/ActionDispatch::Cookies::CookieJar#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:404) [0ms]
+    #49 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [11ms]  → <v46>
+      #50 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [11ms]
+        #51 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [11ms]
+          #52 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #58 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #59 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #60 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #61 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #66 CALL  app/models/concerns/user/User::Team#member_of? (app/models/concerns/user/team.rb:14) [0ms]  → true
+    #67 CALL  app/models/concerns/user/User::Team#role_owner_for? (app/models/concerns/user/team.rb:19) [0ms]  → true
+  #70 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v65>
+  #72 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v67>
+  #74 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [34ms]  → <v69>
+  #76 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v71>
+  #78 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v71>
+  #80 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+  #82 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+  #84 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+  #86 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #87 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #88 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #89 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #94 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #95 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #96 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #97 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #102 CALL  app/controllers/ApplicationController#set_is_mobile (app/controllers/application_controller.rb:77) [0ms]
+    #103 CALL  app/controllers/ApplicationController#is_mobile? (app/controllers/application_controller.rb:81) [0ms]
+  #106 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #107 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #108 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #109 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #114 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #115 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #116 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #117 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #122 CALL  app/services/SubdomainRedirectorService#redirect_url_for (app/services/subdomain_redirector_service.rb:37) [1ms]
+    #123 CALL  app/services/SubdomainRedirectorService#redirects (app/services/subdomain_redirector_service.rb:18) [0ms]  → <v35>
+  #126 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #127 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #128 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #129 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #134 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #135 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #136 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #137 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #142 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #143 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #144 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #145 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #150 CALL  app/modules/user/User::Risk#suspended? (app/modules/user/risk.rb:271) [0ms]
+  #152 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <uuid:v75>
+  #154 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v77>
+  #156 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #157 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #158 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #159 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #164 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+    #165 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #166 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #167 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #172 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+  #174 CALL  app/controllers/concerns/PunditAuthorization#pundit_user (app/controllers/concerns/pundit_authorization.rb:13) [2ms]  → <v78>
+    #175 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+      #176 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+        #177 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+          #178 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+    #183 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+  #186 CALL  app/policies/settings/payments/Settings::Payments::UserPolicy#update? (app/policies/settings/payments/user_policy.rb:14) [0ms]  → true
+    #187 CALL  app/models/concerns/user/User::Team#role_admin_for? (app/models/concerns/user/team.rb:28) [0ms]  → true
+      #188 CALL  app/models/concerns/user/User::Team#role_owner_for? (app/models/concerns/user/team.rb:19) [0ms]  → true
+  #192 CALL  app/controllers/settings/Settings::PaymentsController#update (app/controllers/settings/payments_controller.rb:20) [1.3s]  → <int:v246>
+    #193 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #195 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #197 CALL  app/modules/user/User::Compliance#fetch_or_build_user_compliance_info (app/modules/user/compliance.rb:157) [2ms]  → <v80>
+      #198 CALL  app/modules/user/User::Compliance#alive_user_compliance_info (app/modules/user/compliance.rb:170) [1ms]  → <v80>
+        #199 SQL   SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compli… [0ms]
+    #203 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #205 CALL  app/modules/user/User::Compliance#alive_user_compliance_info (app/modules/user/compliance.rb:170) [0ms]  → <v81>
+      #206 SQL   SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compli… [0ms]
+    #209 CALL  app/models/UserComplianceInfo#legal_entity_country_code (app/models/user_compliance_info.rb:248) [3ms]  → <v85>
+      #210 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+        #211 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+    #215 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+      #216 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+    #219 CALL  app/models/UserComplianceInfo#business_country_code (app/models/user_compliance_info.rb:192) [0ms]
+      #220 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [0ms]
+    #223 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #225 CALL  app/modules/user/User::Compliance#fetch_or_build_user_compliance_info (app/modules/user/compliance.rb:157) [1ms]  → <v86>
+      #226 CALL  app/modules/user/User::Compliance#alive_user_compliance_info (app/modules/user/compliance.rb:170) [1ms]  → <v86>
+        #227 SQL   SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compli… [0ms]
+    #231 CALL  app/models/UserComplianceInfo#legal_entity_country (app/models/user_compliance_info.rb:244) [0ms]  → <v82>
+    #233 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #235 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+    #237 SQL   SHOW FULL FIELDS FROM `tos_agreements` [0ms]
+    #239 SQL   SAVEPOINT active_record_1 [0ms]
+    #241 SQL   INSERT INTO `tos_agreements` (`user_id`, `ip`, `created_at`) VALUES (?, ?, ?) [0ms]
+    #243 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+    #245 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <v89>
+    #247 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <int:v91>
+    #249 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <v89>
+    #251 SQL   SHOW FULL FIELDS FROM `bank_accounts` [0ms]
+    #253 SQL   SHOW CREATE TABLE `bank_accounts` [0ms]
+    #255 CALL  app/modules/ach_account/AchAccount::AccountType.all (app/modules/ach_account/account_type.rb:7) [0ms]  → <v93>
+    #257 CALL  app/modules/chile_bank_account/ChileBankAccount::AccountType.all (app/modules/chile_bank_account/account_type.rb:7) [0ms]  → <v93>
+    #259 CALL  app/modules/colombia_bank_account/ColombiaBankAccount::AccountType.all (app/modules/colombia_bank_account/account_type.rb:7) [0ms]  → <v93>
+    #261 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #263 CALL  app/services/UpdatePayoutMethod#process (app/services/update_payout_method.rb:122) [3ms]  → <v98>
+      #264 CALL  app/models/concerns/AttributeBlockable#reload (app/models/concerns/attribute_blockable.rb:84) [2ms]  → <v46>
+        #265 CALL  app/models/concerns/user/User::DashboardNavItems#reload (app/models/concerns/user/dashboard_nav_items.rb:22) [2ms]  → <v46>
+          #266 SQL   SAVEPOINT active_record_1 [0ms]
+          #268 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? FOR UPDATE [0ms]
+      #272 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+    #275 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #277 CALL  app/services/UpdateUserComplianceInfo#process (app/services/update_user_compliance_info.rb:84) [627ms]  → <v98>
+      #278 CALL  app/models/concerns/AttributeBlockable#reload (app/models/concerns/attribute_blockable.rb:84) [2ms]  → <v46>
+        #279 CALL  app/models/concerns/user/User::DashboardNavItems#reload (app/models/concerns/user/dashboard_nav_items.rb:22) [2ms]  → <v46>
+          #280 SQL   SAVEPOINT active_record_1 [0ms]
+          #282 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? FOR UPDATE [0ms]
+      #286 CALL  app/modules/user/User::Compliance#fetch_or_build_user_compliance_info (app/modules/user/compliance.rb:157) [4ms]  → <v100>
+        #287 CALL  app/modules/user/User::Compliance#alive_user_compliance_info (app/modules/user/compliance.rb:170) [4ms]  → <v100>
+          #288 SQL   SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compli… [0ms]
+      #292 CALL  app/services/PoBoxAddress.match? (app/services/po_box_address.rb:52) [0ms]
+      #294 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+      #296 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+      #298 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+      #300 SQL   SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`id` = ? LIMIT ? [0ms]
+      #302 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v106>
+      #304 CALL  psych/Psych.safe_load (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/psych-5.2.6/lib/psych.rb:323) [0ms]  → <v111>
+        #305 CALL  psych/Psych.parse (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/psych-5.2.6/lib/psych.rb:399) [0ms]  → <v110>
+          #306 CALL  psych/Psych.parse_stream (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/psych-5.2.6/lib/psych.rb:453) [0ms]
+      #310 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <int:v91>
+      #312 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <int:v91>
+      #314 CALL  app/models/UserComplianceInfo#legal_entity_country_code (app/models/user_compliance_info.rb:248) [2ms]  → <v85>
+        #315 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #316 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+      #320 CALL  app/models/concerns/UserComplianceInfo#phone= (app/models/concerns/json_data.rb:46) [0ms]  → <v113>
+        #321 CALL  app/models/concerns/JsonData#set_json_data_for_attr (app/models/concerns/json_data.rb:65) [0ms]  → <v113>
+          #322 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v106>
+            #323 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v103>
+            #325 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v106>
+      #330 CALL  app/modules/Deletable#mark_deleted (app/modules/deletable.rb:19) [2ms]  → true
+        #331 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v103>
+        #333 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v103>
+        #335 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v103>
+        #337 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v103>
+        #339 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v103>
+        #341 SQL   SAVEPOINT active_record_2 [0ms]
+        #343 SQL   UPDATE `user_compliance_info` SET `user_compliance_info`.`deleted_at` = ? WHERE `user_compliance_info`.`id` = ? [0ms]
+        #345 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v103>
+      #348 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v118>
+      #350 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v120>
+      #352 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v101>
+      #354 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v123>
+      #356 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <int:v125>
+      #358 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+      #360 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+      #362 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+      #364 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+      #366 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+      #368 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+        #369 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+      #372 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+        #373 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+      #376 CALL  app/models/UserComplianceInfo#business_country_code (app/models/user_compliance_info.rb:192) [0ms]
+        #377 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [0ms]
+      #380 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v131>
+      #382 CALL  psych/Psych.safe_load (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/psych-5.2.6/lib/psych.rb:323) [0ms]  → <v111>
+        #383 CALL  psych/Psych.parse (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/psych-5.2.6/lib/psych.rb:399) [0ms]  → <v132>
+          #384 CALL  psych/Psych.parse_stream (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/psych-5.2.6/lib/psych.rb:453) [0ms]
+      #388 SQL   INSERT INTO `user_compliance_info` (`user_id`, `full_name`, `street_address`, `city`, `state`, `zip_code`, `country`, `… [0ms]
+      #390 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v131>
+      #392 SQL   RELEASE SAVEPOINT active_record_2 [0ms]
+      #394 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v133>
+      #396 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v134>
+      #398 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v135>
+      #400 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v136>
+      #402 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v137>
+      #404 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v138>
+      #406 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v139>
+      #408 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v140>
+      #410 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v141>
+      #412 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v142>
+      #414 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v143>
+      #416 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v144>
+      #418 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v145>
+      #420 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [5ms]  → <v146>
+      #422 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v147>
+      #424 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v148>
+      #426 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v149>
+      #428 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v150>
+      #430 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v151>
+      #432 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v152>
+      #434 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v153>
+      #436 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v154>
+      #438 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v155>
+      #440 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v156>
+      #442 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [7ms]  → <v157>
+      #444 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v158>
+      #446 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v159>
+      #448 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v160>
+      #450 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v161>
+      #452 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v162>
+      #454 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v163>
+      #456 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v164>
+      #458 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v165>
+      #460 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v166>
+      #462 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v167>
+      #464 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v168>
+      #466 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v169>
+      #468 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v170>
+      #470 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v171>
+      #472 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v173>
+      #474 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+      #476 CALL  app/business/payments/merchant_registration/implementations/stripe/StripeMerchantAccountManager.handle_new_user_compliance_info (app/business/payments/merchant_registration/implementations/stripe/stripe_merchant_account_manager.rb:2773) [3ms]
+        #477 CALL  app/modules/user/User::FeatureStatus#has_stripe_account_connected? (app/modules/user/feature_status.rb:114) [1ms]
+          #478 CALL  app/modules/user/User::FeatureStatus#merchant_migration_enabled? (app/modules/user/feature_status.rb:9) [1ms]
+            #479 CALL  lib/utilities/Feature.active? (lib/utilities/feature.rb:38) [1ms]
+              #480 CALL  app/models/User#username (app/models/user.rb:600) [0ms]  → <v179>
+              #482 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+                #483 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v35>
+        #489 CALL  app/business/payments/merchant_registration/implementations/stripe/StripeMerchantAccountManager.user_has_stripe_connect_merchant_account? (app/business/payments/merchant_registration/implementations/stripe/stripe_merchant_account_manager.rb:2001) [2ms]
+          #490 CALL  app/models/User#stripe_account (app/models/user.rb:638) [2ms]
+            #491 CALL  app/business/payments/charging/implementations/stripe/StripeChargeProcessor.charge_processor_id (app/business/payments/charging/implementations/stripe/stripe_charge_processor.rb:54) [0ms]  → <v181>
+            #493 SQL   SELECT `merchant_accounts`.* FROM `merchant_accounts` WHERE `merchant_accounts`.`user_id` = ? AND `merchant_accounts`.`… [0ms]
+      #498 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+      #500 CALL  sidekiq/Sidekiq::Client#push (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/sidekiq-7.3.4/lib/sidekiq/client.rb:103) [0ms]  → <hex:v187>
+        #501 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v185>
+        #503 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v186>
+      #506 CALL  app/models/UserComplianceInfoRequest.handle_new_user_compliance_info (app/models/user_compliance_info_request.rb:55) [94ms]  → <v190>
+        #507 CALL  app/business/payments/merchant_registration/UserComplianceInfoFields.all_fields_on_user_compliance_info (app/business/payments/merchant_registration/user_compliance_info_fields.rb:126) [0ms]  → <v190>
+        #509 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #510 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+        #513 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #515 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #516 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+        #519 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #521 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #523 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #524 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+        #527 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #529 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #530 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #533 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #535 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #537 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #538 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #541 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #543 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #544 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #547 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #549 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #551 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <int:v91>
+        #553 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #554 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #557 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]  → <v198>
+        #559 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #560 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #563 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]  → <int:v199>
+        #565 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #567 CALL  app/models/concerns/UserComplianceInfo#stripe_additional_document_id (app/models/concerns/json_data.rb:36) [0ms]
+          #568 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+            #569 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v130>
+              #570 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v130>
+            #573 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v130>
+        #577 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #578 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #581 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #583 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #584 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #587 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #589 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #591 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #592 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #595 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #597 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #598 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #601 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #603 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #605 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #606 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #609 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #611 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #612 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #615 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #617 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #619 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #620 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #623 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #625 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #626 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #629 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #631 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #633 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #634 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #637 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #639 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #640 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #643 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #645 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #647 CALL  app/models/UserComplianceInfo#is_individual? (app/models/user_compliance_info.rb:85) [0ms]  → true
+        #649 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <int:v91>
+        #651 CALL  app/models/concerns/UserComplianceInfo#stripe_company_document_id (app/models/concerns/json_data.rb:36) [0ms]
+          #652 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+            #653 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v130>
+            #655 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v130>
+        #659 CALL  app/models/UserComplianceInfo#legal_entity_street_address (app/models/user_compliance_info.rb:224) [0ms]  → <v101>
+        #661 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #662 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #665 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #667 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #668 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #671 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #673 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #675 CALL  app/models/UserComplianceInfo#legal_entity_city (app/models/user_compliance_info.rb:228) [0ms]  → <v123>
+        #677 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #678 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #681 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #683 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #684 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #687 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #689 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #691 CALL  app/models/UserComplianceInfo#legal_entity_state (app/models/user_compliance_info.rb:232) [0ms]  → <v209>
+        #693 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #694 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+        #697 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #699 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #700 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+        #703 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #705 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #707 CALL  app/models/UserComplianceInfo#legal_entity_zip_code (app/models/user_compliance_info.rb:240) [0ms]  → <int:v125>
+        #709 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #710 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+        #713 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #715 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [2ms]  → <v85>
+          #716 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [2ms]  → <v84>
+        #719 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #721 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+        #723 CALL  app/models/UserComplianceInfo#legal_entity_country (app/models/user_compliance_info.rb:244) [0ms]  → <v82>
+        #725 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #726 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+        #729 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #731 CALL  app/models/UserComplianceInfo#country_code (app/models/user_compliance_info.rb:188) [3ms]  → <v85>
+          #732 CALL  lib/utilities/compliance/Compliance::Countries.find_by_name (lib/utilities/compliance/countries.rb:32) [3ms]  → <v84>
+        #735 CALL  app/business/payments/merchant_registration/UserComplianceInfoFieldProperty.property_for_field (app/business/payments/merchant_registration/user_compliance_info_field_property.rb:17) [0ms]
+        #737 SQL   SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`us… [0ms]
+    #741 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]  → <v46>
+      #742 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+        #743 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+          #744 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+    #749 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #751 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #753 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+    #755 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+    #757 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+    #759 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v179>
+    #761 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v218>
+    #763 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+    #765 CALL  app/models/concerns/User#tiktok_pixel_id (app/models/concerns/json_data.rb:36) [0ms]
+      #766 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+        #767 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+          #768 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v35>
+        #771 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+    #775 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+    #777 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+    #779 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+    #781 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v218>
+    #783 CALL  app/models/concerns/User#tiktok_pixel_id (app/models/concerns/json_data.rb:36) [0ms]
+      #784 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+        #785 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+        #787 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+    #791 SQL   SAVEPOINT active_record_1 [0ms]
+    #793 SQL   SHOW FULL FIELDS FROM `active_storage_attachments` [0ms]
+    #795 SQL   SELECT `active_storage_attachments`.* FROM `active_storage_attachments` WHERE `active_storage_attachments`.`record_id` … [0ms]
+    #797 CALL  app/models/concerns/User#payout_frequency (app/models/concerns/json_data.rb:36) [0ms]  → <v223>
+      #798 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]  → <v223>
+        #799 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+        #801 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+    #805 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v225>
+    #807 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v225>
+    #809 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v225>
+    #811 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v227>
+    #813 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v229>
+    #815 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v231>
+    #817 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+      #818 CALL  app/models/concerns/User#custom_fee_per_thousand (app/models/concerns/json_data.rb:36) [0ms]
+        #819 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+          #820 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+          #822 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+    #827 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+    #829 CALL  app/modules/user/User::Validations#json_data_must_be_hash (app/modules/user/validations.rb:78) [0ms]
+      #830 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v35>
+    #833 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v235>
+    #835 CALL  app/validators/EmailFormatValidator#validate_each (app/validators/email_format_validator.rb:22) [0ms]
+      #836 CALL  app/validators/EmailFormatValidator.valid? (app/validators/email_format_validator.rb:16) [0ms]  → true
+    #839 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v239>
+    #841 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <int:v241>
+    #843 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #845 CALL  app/models/User#save_external_id (app/models/user.rb:709) [0ms]
+    #847 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #849 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #851 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #853 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #855 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #857 CALL  app/models/User#tiktok_pixel_id_changed_in_json_data? (app/models/user.rb:996) [0ms]
+      #858 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #861 CALL  app/models/User#seller_profile (app/models/user.rb:937) [1ms]  → <v242>
+      #862 SQL   SELECT `seller_profiles`.* FROM `seller_profiles` WHERE `seller_profiles`.`seller_id` = ? LIMIT ? [0ms]
+    #865 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #867 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+    #869 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v35>
+    #871 CALL  app/models/User#seller_profile (app/models/user.rb:937) [0ms]  → <v242>
+    #873 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]  → <v46>
+    #875 CALL  app/models/User#active_bank_account (app/models/user.rb:1043) [2ms]
+      #876 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+      #878 SQL   SELECT `bank_accounts`.* FROM `bank_accounts` WHERE `bank_accounts`.`user_id` = ? AND `bank_accounts`.`deleted_at` IS ?… [0ms]
+    #881 CALL  app/controllers/ApplicationController#default_url_options (app/controllers/application_controller.rb:62) [0ms]  → <v244>
+      #882 CALL  lib/DiscoverDomainConstraint.matches? (lib/discover_domain_constraint.rb:4) [0ms]
+    #885 CALL  actionpack/ActionController::Instrumentation#redirect_to (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_controller/metal/instrumentation.rb:49) [0ms]  → <int:v246>
+  #888 CALL  app/controllers/concerns/CsrfTokenInjector#inject_csrf_token (app/controllers/concerns/csrf_token_injector.rb:19) [0ms]
+    #889 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v248>
+  #892 CALL  app/modules/LogrageHelper#append_info_to_payload (app/modules/lograge_helper.rb:6) [0ms]
+  #894 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v251>
+  #896 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #898 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #900 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v255>
+  #902 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v257>
+  #904 CALL  activesupport/ActiveSupport::MessageEncryptor#encrypt_and_sign (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/message_encryptor.rb:220) [0ms]  → <v276>
+    #905 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v261>
+    #907 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v263>
+    #909 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v264>
+    #911 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v42>
+    #913 CALL  openssl/OpenSSL::Cipher#random_iv (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/cipher.rb:55) [0ms]  → <v267>
+      #914 CALL  OpenSSL::Random.random_bytes (OpenSSL::Random.random_bytes) [0ms]  → <v267>
+      #916 CALL  OpenSSL::Cipher#iv= (OpenSSL::Cipher#iv=) [0ms]  → <v267>
+    #919 CALL  OpenSSL::Cipher#auth_data= (OpenSSL::Cipher#auth_data=) [0ms]  →
+    #921 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  → <v269>
+    #923 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  →
+    #925 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v271>
+    #927 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v273>
+    #929 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v275>
+  #932 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <v276>
+#935 SQL   SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`id` = ? LIMIT ? [0ms]
+#937 CALL  app/models/concerns/AttributeBlockable#reload (app/models/concerns/attribute_blockable.rb:84) [1ms]  → <v46>
+  #938 CALL  app/models/concerns/user/User::DashboardNavItems#reload (app/models/concerns/user/dashboard_nav_items.rb:22) [1ms]  → <v46>
+    #939 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+#943 CALL  app/modules/user/User::Compliance#alive_user_compliance_info (app/modules/user/compliance.rb:170) [2ms]  → <v286>
+  #944 SQL   SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compli… [0ms]

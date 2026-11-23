@@ -1,0 +1,35 @@
+# Gold-traces manifest (managed by the appmap-gold-traces skill).
+# Paths are derived from the layout: commands run from the repo root, and
+# recordings are read from appmap.yml's appmap_dir (tmp/appmap).
+
+schema_version: 2
+
+commands:
+  framework: rspec
+  runner: bin/rspec
+  record_env:
+    APPMAP: "true"
+    APPMAP_DISPLAY_PARAMS: "true"
+    # Feature specs boot a Capybara server; without this it also writes one giant request recording.
+    APPMAP_RECORD_REQUESTS: "false"
+    DISABLE_SPRING: "1"
+
+entries:
+
+  - feature: pending-email-settings-resave
+    test_file: spec/gold_traces/pending_email_change_gold_trace_spec.rb
+    test_name: "Settings: re-saving the pending address keeps the token and the mailed link still confirms it"
+    appmap_path: rspec/Pending_email_change_re-submitted_Settings_re-saving_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it.appmap.json
+    summary: The PR's own flow. PUT /settings with the pending address again, then GET /users/confirmation with the token mailed before the re-save; Settings::MainController#update must not rotate confirmation_token and ConfirmationsController#show must confirm.
+
+  - feature: pending-email-admin-resubmit
+    test_file: spec/gold_traces/pending_email_change_gold_trace_spec.rb
+    test_name: "re-submitting the pending address keeps the token and the mailed link still confirms it"
+    appmap_path: rspec/Pending_email_change_re-submitted_admin_API_re-submitting_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it.appmap.json
+    summary: Claim example. POST /internal/admin/users/update_email with the same pending address; Api::Internal::Admin::UsersController#update_email must not rotate confirmation_token, and the earlier link must still confirm.
+
+  - feature: pending-email-admin-different-address
+    test_file: spec/gold_traces/pending_email_change_gold_trace_spec.rb
+    test_name: "a different address still rotates the token and retires the mailed link"
+    appmap_path: rspec/Pending_email_change_re-submitted_admin_API_a_different_address_still_rotates_the_token_and_retires_the_mailed_link.appmap.json
+    summary: Sibling control. A different new_email through the admin API issues a new token and the old link is refused.

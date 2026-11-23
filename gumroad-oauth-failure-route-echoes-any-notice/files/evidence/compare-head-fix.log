@@ -1,0 +1,16 @@
+Archiving base (2 gold trace(s))...
+Archiving head (4 gold trace(s))...
+Comparing...
+Base: appmap-head-8157 = f4fbce9ff goldtrace: HEAD baseline (2 gold traces)
+Head: appmap-fix-8157 = f944b05f9 goldtrace: fix traces (4 gold traces)
+
+Traces: 0 changed, 2 new, 0 removed.
+  new      rspec/OAuth_failure_route_hit_without_a_strategy_a_request_carrying_only_an_error_description_is_sent_to_login_and_the_text_is_not_shown
+  new      rspec/OAuth_failure_route_hit_without_a_strategy_a_request_carrying_only_the_async_Twitter_state_is_sent_to_login_not_a_blank_self-closing_page
+SQL: 0 new queries, 0 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   git diff f4fbce9ff..f944b05f9

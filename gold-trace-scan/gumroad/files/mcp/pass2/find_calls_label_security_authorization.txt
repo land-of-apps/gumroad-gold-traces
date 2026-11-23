@@ -1,0 +1,7 @@
+appmap mcp listening on stdio
+{
+  "rows": [],
+  "total": 0,
+  "limit": 80,
+  "offset": 0
+}

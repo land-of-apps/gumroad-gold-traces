@@ -1,0 +1,3 @@
+probe unreviewed sender mail: {status: 200, success: true, deliveries: 1, subject: "You've been invited to join geeksq on Gumroad", name_in_subject: false, name_in_body: false, email_in_body: true}
+probe unreviewed sender fourth invitation: {status: 200, success: false, error: "New accounts can have up to 3 team invitations while the account is being reviewed. Please contact support if you need more.", invitations: 3, alive: 2, deliveries: 3}
+probe suspended sender resend: {status: 200, success: false, error: "You can't perform this action because your account has been suspended.", deliveries: 0}

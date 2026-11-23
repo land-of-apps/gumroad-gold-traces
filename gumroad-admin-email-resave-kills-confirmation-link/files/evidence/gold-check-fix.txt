@@ -1,0 +1,89 @@
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-8176-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-8176-head/config/boot.rb:18)
+Run options: include {full_description: /(?-mix:Settings:\ re\-saving\ the\ pending\ address\ keeps\ the\ token\ and\ the\ mailed\ link\ still\ confirms\ it)|(?-mix:re\-submitting\ the\ pending\ address\ keeps\ the\ token\ and\ the\ mailed\ link\ still\ confirms\ it)|(?-mix:a\ different\ address\ still\ rotates\ the\ token\ and\ retires\ the\ mailed\ link)/}
+Pending email change, re-submitted: 2026-10-06T20:20:43.325Z pid=79334 tid=1kyu INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+. [7.1s]
+
+
+Top 3 slowest examples (7.1 seconds, 98.0% of total time):
+  Pending email change, re-submitted Settings: re-saving the pending address keeps the token and the mailed link still confirms it
+    6.52 seconds 
+  Pending email change, re-submitted admin API re-submitting the pending address keeps the token and the mailed link still confirms it
+    0.36219 seconds 
+  Pending email change, re-submitted admin API a different address still rotates the token and retires the mailed link
+    0.21447 seconds 
+
+Finished in 7.24 seconds (files took 6.81 seconds to load)
+3 examples, 0 failures
+
+  WARN Settings: re-saving the pending address keeps the token and the mailed link still confirms it: 753.2 KiB, 2474 events, 181 code objects, 160 SQL, 3 HTTP, 23 labels
+       warning: is large (753.2 KiB)
+       warning: has 2474 events
+       repeated: 160x SQL, 62x User#read_attribute_for_validation, 61x User::Team#role_owner_for?, 56x JsonData#json_data, 45x JSON::Ext::Generator::State.generate
+       labels: array.pack, crypto.decrypt, crypto.encrypt, crypto.final, crypto.pkcs5, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, format.json.parse, http.session.write, job.create, lang.eval, lang.eval.safe, mvc.controller, mvc.render, mvc.template, mvc.template.resolver, mvc.view, random.secure, serialize
+       project code objects: AffiliateRequests::OnboardingFormPolicy#update?, ApplicationController#buyer_currency_footer_actions, ApplicationController#default_url_options, ApplicationController#is_mobile?, ApplicationController#set_is_mobile, ApplicationController.buyer_currency_footer_actions=, ApplicationHelper#current_user_props, ApplicationHelper#vite_entrypoint_stylesheet_tag, AttributeBlockable#reload, BalancePolicy#export?, BalancePolicy#index?, Checkout::FormPolicy#update?, Checkout::OfferCodePolicy#create?, Checkout::UpsellPolicy#create?, ChurnPolicy#show?, CollaboratorPolicy#create?, CollaboratorPolicy#edit?, CollaboratorPolicy#index?, CollaboratorPolicy#update?, CommunityPolicy#index?, Compliance::Countries.find_by_name, ConfirmationsController#after_confirmation_path_for, ConfirmationsController#show, CsrfTokenInjector#inject_csrf_token, CsrfTokenInjector#rewrite_csrf_token, CurrencyHelper#currency_choices, CurrentApiUser#current_api_user, CurrentSeller#current_seller, DashboardNav.dashboard_path?, DashboardNav.earned_items (+123 more)
+  OK   re-submitting the pending address keeps the token and the mailed link still confirms it: 468.8 KiB, 1464 events, 109 code objects, 95 SQL, 3 HTTP, 18 labels
+       repeated: 95x SQL, 83x User#read_attribute_for_validation, 61x JsonData#json_data, 51x JSON::Ext::Generator::State.generate, 38x StrippedFields::StrippedField.before_validation
+       labels: array.pack, crypto.decrypt, crypto.encrypt, crypto.final, crypto.secure_compare, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, format.json.parse, http.session.write, job.create, mvc.controller, mvc.render, random.secure, serialize
+       project code objects: AdminApiAuthorizationCode#exchangeable?, AdminApiAuthorizationCode.code_challenge_for, AdminApiAuthorizationCode.create_for!, AdminApiAuthorizationCode.exchange!, AdminApiAuthorizationCode.hash_code, AdminApiToken#active?, AdminApiToken#expired?, AdminApiToken#record_used!, AdminApiToken.authenticate, AdminApiToken.generate_plaintext_token, AdminApiToken.generate_token, AdminApiToken.hash_token, AdminApiToken.human_token_expires_at, AdminApiToken.mint_with_plaintext!, Api::Internal::Admin::AuthController#exchange, Api::Internal::Admin::BaseController#required_token_scope, Api::Internal::Admin::UsersController#update_email, ApiDomainConstraint.matches?, ApplicationController#default_url_options, ApplicationController#is_mobile?, ApplicationController#set_is_mobile, AttributeBlockable#blocked_by_attributes, AttributeBlockable#blocked_object_by_method, AttributeBlockable#reload, ConfirmationsController#after_confirmation_path_for, ConfirmationsController#show, CsrfTokenInjector#inject_csrf_token, CsrfTokenInjector#rewrite_csrf_token, CurrentApiUser#current_api_user, CurrentSeller#current_seller (+56 more)
+  OK   a different address still rotates the token and retires the mailed link: 345.8 KiB, 1018 events, 100 code objects, 61 SQL, 3 HTTP, 19 labels
+       repeated: 61x SQL, 47x User#read_attribute_for_validation, 31x JsonData#json_data, 25x Array#pack, 23x JSON::Ext::Generator::State.generate
+       labels: array.pack, crypto.decrypt, crypto.encrypt, crypto.final, crypto.secure_compare, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, format.json.parse, http.session.write, job.create, mvc.controller, mvc.render, random.secure, secret, serialize
+       project code objects: AdminApiAuthorizationCode#exchangeable?, AdminApiAuthorizationCode.code_challenge_for, AdminApiAuthorizationCode.create_for!, AdminApiAuthorizationCode.exchange!, AdminApiAuthorizationCode.hash_code, AdminApiToken#active?, AdminApiToken#expired?, AdminApiToken#record_used!, AdminApiToken.authenticate, AdminApiToken.generate_plaintext_token, AdminApiToken.generate_token, AdminApiToken.hash_token, AdminApiToken.human_token_expires_at, AdminApiToken.mint_with_plaintext!, Api::Internal::Admin::AuthController#exchange, Api::Internal::Admin::BaseController#required_token_scope, Api::Internal::Admin::UsersController#update_email, ApiDomainConstraint.matches?, ApplicationController#default_url_options, ApplicationController#is_mobile?, ApplicationController#set_is_mobile, AttributeBlockable#blocked_by_attributes, AttributeBlockable#blocked_object_by_method, AttributeBlockable#reload, ConfirmationsController#show, CsrfTokenInjector#inject_csrf_token, CsrfTokenInjector#rewrite_csrf_token, CurrentApiUser#current_api_user, CurrentSeller#current_seller, CustomDomain.find_by_host (+45 more)
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-8176-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-8176-head/config/boot.rb:18)
+Run options: include {full_description: /(?-mix:Settings:\ re\-saving\ the\ pending\ address\ keeps\ the\ token\ and\ the\ mailed\ link\ still\ confirms\ it)|(?-mix:re\-submitting\ the\ pending\ address\ keeps\ the\ token\ and\ the\ mailed\ link\ still\ confirms\ it)|(?-mix:a\ different\ address\ still\ rotates\ the\ token\ and\ retires\ the\ mailed\ link)/}
+Pending email change, re-submitted: 2026-10-06T20:21:00.238Z pid=79541 tid=1lit INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+. [7.43s]
+
+
+Top 3 slowest examples (7.43 seconds, 98.2% of total time):
+  Pending email change, re-submitted Settings: re-saving the pending address keeps the token and the mailed link still confirms it
+    6.58 seconds 
+  Pending email change, re-submitted admin API re-submitting the pending address keeps the token and the mailed link still confirms it
+    0.63003 seconds 
+  Pending email change, re-submitted admin API a different address still rotates the token and retires the mailed link
+    0.21352 seconds 
+
+Finished in 7.56 seconds (files took 6.69 seconds to load)
+3 examples, 0 failures
+
+Checked 3 trace(s): suitable and stable across two recordings.

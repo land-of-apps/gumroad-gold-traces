@@ -1,0 +1,65 @@
+== Account_closure_and_staff_state_B_a_staff_member_closes_their_own_account_while_holding_an_admin_API_token.appmap.json
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP POST /internal/admin/auth/exchange
+        SQL INSERT INTO `admin_api_tokens` (`external_id`, `actor_user_id`, `token_hash`, `last_used_at`, `revoked_at`, `expires_at`, `created_at`, `updated_at`) VALUES (?,
+  -> 200
+HTTP GET /internal/admin/whoami
+  AdminApiToken.authenticate
+    AdminApiToken#active?
+      <- active? = TrueClass true
+    <- authenticate = AdminApiToken <v213>
+    SQL UPDATE `admin_api_tokens` SET `admin_api_tokens`.`last_used_at` = ?, `admin_api_tokens`.`expires_at` = ? WHERE `admin_api_tokens`.`id` = ?
+  -> 200
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP GET /internal/admin/users/info
+  AdminApiToken.authenticate
+    AdminApiToken#active?
+      <- active? = TrueClass true
+    <- authenticate = AdminApiToken <v271>
+    SQL UPDATE `admin_api_tokens` SET `admin_api_tokens`.`last_used_at` = ?, `admin_api_tokens`.`expires_at` = ? WHERE `admin_api_tokens`.`id` = ?
+  -> 200
+HTTP POST /users/deactivate
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users`.`current_sign_in_ip` = ?, `users`.`last
+  UsersController#deactivate
+    UserPolicy#deactivate?
+    User#deactivate!
+      SQL UPDATE `users` SET `users`.`deleted_at` = ?, `users`.`username` = ?, `users`.`flags` = ? WHERE `users`.`id` = ?
+      User#invalidate_active_sessions!
+        SQL UPDATE `users` SET `users`.`last_active_sessions_invalidated_at` = ? WHERE `users`.`id` = ?
+      User#clear_team_member_flags!
+        SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+  -> 200
+AdminApiToken#active?
+  <- active? = TrueClass true
+HTTP GET /internal/admin/whoami
+  AdminApiToken.authenticate
+    AdminApiToken#active?
+      <- active? = TrueClass true
+    <- authenticate = AdminApiToken <v439>
+    SQL UPDATE `admin_api_tokens` SET `admin_api_tokens`.`last_used_at` = ?, `admin_api_tokens`.`expires_at` = ? WHERE `admin_api_tokens`.`id` = ?
+  -> 200
+HTTP GET /internal/admin/users/info
+  AdminApiToken.authenticate
+    AdminApiToken#active?
+      <- active? = TrueClass true
+    <- authenticate = AdminApiToken <v479>
+    SQL UPDATE `admin_api_tokens` SET `admin_api_tokens`.`last_used_at` = ?, `admin_api_tokens`.`expires_at` = ? WHERE `admin_api_tokens`.`id` = ?
+  -> 200
+HTTP POST /internal/admin/auth/revoke
+  AdminApiToken.authenticate
+    AdminApiToken#active?
+      <- active? = TrueClass true
+    <- authenticate = AdminApiToken <v526>
+    SQL UPDATE `admin_api_tokens` SET `admin_api_tokens`.`last_used_at` = ?, `admin_api_tokens`.`expires_at` = ? WHERE `admin_api_tokens`.`id` = ?
+    SQL UPDATE `admin_api_tokens` SET `admin_api_tokens`.`revoked_at` = ?, `admin_api_tokens`.`updated_at` = ? WHERE `admin_api_tokens`.`id` = ?
+  -> 200
+HTTP GET /internal/admin/whoami
+  AdminApiToken.authenticate
+    AdminApiToken#active?
+      <- active? = None 
+    <- authenticate = None 
+  -> 401

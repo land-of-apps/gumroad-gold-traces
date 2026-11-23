@@ -1,0 +1,41 @@
+# Gold-traces manifest (managed by the appmap-gold-traces skill).
+# Paths are derived from the layout: commands run from the repo root, and
+# recordings are read from appmap.yml's appmap_dir (tmp/appmap).
+
+schema_version: 2
+
+commands:
+  framework: rspec
+  runner: bin/rspec
+  record_env:
+    APPMAP: "true"
+    APPMAP_DISPLAY_PARAMS: "true"
+    # Feature specs boot a Capybara server; without this it also writes one giant request recording.
+    APPMAP_RECORD_REQUESTS: "false"
+    DISABLE_SPRING: "1"
+
+entries:
+
+  - feature: oauth-failure-bare
+    test_file: spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb
+    test_name: "a bare request is sent to login"
+    appmap_path: rspec/OAuth_failure_route_hit_without_a_strategy_a_bare_request_is_sent_to_login.appmap.json
+    summary: The PR's own flow. GET /users/auth/failure with no omniauth.error.strategy; User::OmniauthCallbacksController#failure must redirect to login instead of reaching Devise's #failure.
+
+  - feature: oauth-failure-error-description
+    test_file: spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb
+    test_name: "a request carrying only an error_description is sent to login and the text is not shown"
+    appmap_path: rspec/OAuth_failure_route_hit_without_a_strategy_a_request_carrying_only_an_error_description_is_sent_to_login_and_the_text_is_not_shown.appmap.json
+    summary: Claim example. The same strategy-less request with error_description must not be redirected to settings/payments with the caller's text as the flash notice.
+
+  - feature: oauth-failure-async-state
+    test_file: spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb
+    test_name: "a request carrying only the async Twitter state is sent to login, not a blank self-closing page"
+    appmap_path: rspec/OAuth_failure_route_hit_without_a_strategy_a_request_carrying_only_the_async_Twitter_state_is_sent_to_login_not_a_blank_self-closing_page.appmap.json
+    summary: Claim example. The same strategy-less request with state=async_link_twitter_account must not render the self-closing popup page.
+
+  - feature: oauth-failure-stripe-connect
+    test_file: spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb
+    test_name: "a real Stripe Connect failure still carries its error_description to payments settings"
+    appmap_path: rspec/OAuth_failure_route_hit_without_a_strategy_a_real_Stripe_Connect_failure_still_carries_its_error_description_to_payments_settings.appmap.json
+    summary: Sibling control. With a Stripe Connect strategy on the request, the error_description still reaches settings/payments as the notice.

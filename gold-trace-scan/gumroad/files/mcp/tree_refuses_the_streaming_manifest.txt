@@ -1,0 +1,132 @@
+#1 CALL  app/modules/ExternalId#external_id (app/modules/external_id.rb:6) [7ms]  → <v15>
+  #2 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <v4>
+  #4 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]
+  #6 CALL  app/modules/ObfuscateIds.encrypt (app/modules/obfuscate_ids.rb:11) [3ms]  → <v15>
+    #7 CALL  app/modules/ObfuscateIds.cipher (app/modules/obfuscate_ids.rb:17) [0ms]  → <v8>
+    #9 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v8>
+    #11 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v10>
+    #13 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  →
+    #15 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  → <v12>
+    #17 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v15>
+#21 HTTP→ GET /r/{id}/{product_file_id}/stream.smil → HTTP 200 [332ms]
+  #22 CALL  actionpack/ActionDispatch::Cookies::CookieJar#update (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:361) [0ms]  → <v44>
+  #24 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [0ms]  → <v50>
+  #26 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [0ms]  → <v51>
+  #28 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [1ms]  → <v53>
+  #30 CALL  app/controllers/concerns/ApplicationController.buyer_currency_footer_actions= (app/controllers/concerns/inertia_rendering.rb:12) [0ms]  → <v54>
+  #32 CALL  lib/DiscoverDomainConstraint.matches? (lib/discover_domain_constraint.rb:4) [0ms]
+  #34 CALL  lib/DiscoverDomainConstraint.matches? (lib/discover_domain_constraint.rb:4) [0ms]
+  #36 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #38 CALL  activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb:75) [36ms]  → <v62>
+  #40 CALL  activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb:75) [0ms]  → <v9>
+  #42 CALL  app/services/UserCustomDomainRequestService.valid? (app/services/user_custom_domain_request_service.rb:5) [0ms]
+    #43 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #46 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [1ms]  → <v66>
+  #48 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v68>
+  #50 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v70>
+  #52 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [41ms]  → <v73>
+  #54 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v75>
+  #56 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v75>
+  #58 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #60 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #62 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #64 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [11ms]
+    #65 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [10ms]
+      #66 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [10ms]
+        #67 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #72 CALL  app/controllers/ApplicationController#set_is_mobile (app/controllers/application_controller.rb:77) [0ms]
+    #73 CALL  app/controllers/ApplicationController#is_mobile? (app/controllers/application_controller.rb:81) [0ms]
+  #76 CALL  app/services/SubdomainRedirectorService#redirect_url_for (app/services/subdomain_redirector_service.rb:37) [1ms]
+    #77 CALL  app/services/SubdomainRedirectorService#redirects (app/services/subdomain_redirector_service.rb:18) [1ms]  → <v43>
+  #80 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #81 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #82 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #83 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #88 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #89 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #90 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #91 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #96 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <uuid:v80>
+  #98 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v82>
+  #100 SQL   SELECT `url_redirects`.* FROM `url_redirects` WHERE `url_redirects`.`token` = ? LIMIT ? [0ms]
+  #102 CALL  app/models/UrlRedirect#mark_rental_as_viewed! (app/models/url_redirect.rb:427) [0ms]
+  #104 CALL  app/controllers/UrlRedirectsController#smil (app/controllers/url_redirects_controller.rb:213) [77ms]  → <v97>
+    #105 CALL  app/models/UrlRedirect#product_file (app/models/url_redirect.rb:271) [48ms]  → <v88>
+      #106 CALL  app/models/UrlRedirect#alive_product_files (app/models/url_redirect.rb:141) [46ms]  → <v86>
+        #107 CALL  app/models/UrlRedirect#with_product_files (app/models/url_redirect.rb:73) [4ms]  → <v85>
+          #108 SQL   SELECT `purchases`.* FROM `purchases` WHERE `purchases`.`id` = ? LIMIT ? [0ms]
+          #110 SQL   SELECT `base_variants`.* FROM `base_variants` INNER JOIN `base_variants_purchases` ON `base_variants`.`id` = `base_vari… [0ms]
+          #112 CALL  app/models/UrlRedirect#referenced_link (app/models/url_redirect.rb:60) [1ms]  → <v85>
+            #113 SQL   SELECT `links`.* FROM `links` WHERE `links`.`id` = ? LIMIT ? [0ms]
+        #117 SQL   SHOW FULL FIELDS FROM `rich_contents` [0ms]
+        #119 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+        #121 SQL   SELECT `rich_contents`.* FROM `rich_contents` WHERE `rich_contents`.`entity_id` = ? AND `rich_contents`.`entity_type` =… [0ms]
+        #123 SQL   SELECT ? AS one FROM `base_variants` INNER JOIN `variant_categories` ON `base_variants`.`variant_category_id` = `varian… [0ms]
+      #126 CALL  app/modules/ObfuscateIds.decrypt (app/modules/obfuscate_ids.rb:21) [0ms]  → <int:v6>
+        #127 CALL  app/modules/ObfuscateIds.cipher (app/modules/obfuscate_ids.rb:17) [0ms]  → <v87>
+        #129 CALL  OpenSSL::Cipher#decrypt (OpenSSL::Cipher#decrypt) [0ms]  → <v87>
+        #131 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v10>
+        #133 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  →
+        #135 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  → <int:v6>
+      #138 SQL   SELECT `product_files`.* FROM `product_files` WHERE `product_files`.`link_id` = ? AND `product_files`.`deleted_at` IS ?… [0ms]
+    #141 CALL  app/models/UrlRedirect#smil_xml_for_product_file (app/models/url_redirect.rb:308) [1ms]  → <v97>
+      #142 CALL  app/modules/ProductFile#s3_key (app/modules/s3_retrievable.rb:40) [0ms]  → <v90>
+        #143 CALL  app/modules/ProductFile#s3? (app/modules/s3_retrievable.rb:46) [0ms]  → true
+          #144 CALL  app/modules/ProductFile#s3_url (app/modules/s3_retrievable.rb:74) [0ms]  → <v89>
+          #146 CALL  app/modules/ProductFile#s3_url (app/modules/s3_retrievable.rb:74) [0ms]  → <v89>
+        #149 CALL  app/modules/ProductFile#s3_url (app/modules/s3_retrievable.rb:74) [0ms]  → <v89>
+      #152 CALL  app/helpers/SignedUrlHelper#signed_cloudfront_url (app/helpers/signed_url_helper.rb:60) [1ms]  → <v96>
+        #153 CALL  OpenSSL::PKey::PKey#sign (OpenSSL::PKey::PKey#sign) [0ms]  → <v93>
+        #155 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v95>
+    #159 CALL  actionpack/ActionController::Renderers#render_to_body (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_controller/metal/renderers.rb:154) [28ms]  → <v97>
+      #160 CALL  inline_template.render [27ms]
+  #164 SQL   SHOW FULL FIELDS FROM `consumption_events` [0ms]
+  #166 CALL  app/modules/Platform.all (app/modules/platform.rb:9) [0ms]  → <v101>
+  #168 CALL  app/models/ConsumptionEvent.create_event! (app/models/consumption_event.rb:5) [8ms]  → <v104>
+    #169 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+    #171 CALL  app/models/concerns/ConsumptionEvent#folder_id= (app/models/concerns/json_data.rb:46) [0ms]
+      #172 CALL  app/models/concerns/JsonData#set_json_data_for_attr (app/models/concerns/json_data.rb:65) [0ms]
+        #173 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v43>
+          #174 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v43>
+          #176 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v43>
+    #181 CALL  app/models/concerns/ConsumptionEvent#ip_address= (app/models/concerns/json_data.rb:46) [0ms]  → <v24>
+      #182 CALL  app/models/concerns/JsonData#set_json_data_for_attr (app/models/concerns/json_data.rb:65) [0ms]  → <v24>
+        #183 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v110>
+    #187 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v112>
+    #189 SQL   SAVEPOINT active_record_1 [0ms]
+    #191 SQL   INSERT INTO `consumption_events` (`product_file_id`, `url_redirect_id`, `purchase_id`, `event_type`, `platform`, `flags… [0ms]
+    #193 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v112>
+    #195 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+  #198 CALL  app/controllers/concerns/CsrfTokenInjector#inject_csrf_token (app/controllers/concerns/csrf_token_injector.rb:19) [0ms]
+    #199 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v114>
+    #201 CALL  app/controllers/concerns/CsrfTokenInjector#rewrite_csrf_token (app/controllers/concerns/csrf_token_injector.rb:10) [0ms]  → <v97>
+  #204 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v117>
+  #206 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <v119>
+  #208 CALL  app/modules/LogrageHelper#append_info_to_payload (app/modules/lograge_helper.rb:6) [0ms]
+  #210 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #212 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #214 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v124>
+  #216 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v126>
+  #218 CALL  activesupport/ActiveSupport::MessageEncryptor#encrypt_and_sign (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/message_encryptor.rb:220) [1ms]  → <v145>
+    #219 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v130>
+    #221 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v132>
+    #223 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v133>
+    #225 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v50>
+    #227 CALL  openssl/OpenSSL::Cipher#random_iv (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/cipher.rb:55) [0ms]  → <v136>
+      #228 CALL  OpenSSL::Random.random_bytes (OpenSSL::Random.random_bytes) [0ms]  → <v136>
+      #230 CALL  OpenSSL::Cipher#iv= (OpenSSL::Cipher#iv=) [0ms]  → <v136>
+    #233 CALL  OpenSSL::Cipher#auth_data= (OpenSSL::Cipher#auth_data=) [0ms]  →
+    #235 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  → <v138>
+    #237 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  →
+    #239 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v140>
+    #241 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v142>
+    #243 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v144>
+  #246 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <v145>

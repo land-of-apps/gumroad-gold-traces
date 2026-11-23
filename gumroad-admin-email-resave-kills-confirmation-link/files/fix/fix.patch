@@ -1,0 +1,15 @@
+diff --git a/app/controllers/api/internal/admin/users_controller.rb b/app/controllers/api/internal/admin/users_controller.rb
+index beaf3f093..726b6d3da 100644
+--- a/app/controllers/api/internal/admin/users_controller.rb
++++ b/app/controllers/api/internal/admin/users_controller.rb
+@@ -194,6 +194,10 @@ class Api::Internal::Admin::UsersController < Api::Internal::Admin::BaseControll
+       end
+ 
+       user.email = params[:new_email]
++      # Re-saving the pending address would rotate the token and kill the mailed link.
++      if user.unconfirmed_email.present? && user.valid? && user.email == user.unconfirmed_email
++        user.restore_attributes([:email])
++      end
+       unless user.save
+         return render json: { success: false, message: user.errors.full_messages.to_sentence }, status: :unprocessable_entity
+       end

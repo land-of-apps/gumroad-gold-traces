@@ -1,0 +1,4260 @@
+{
+  "configuration": {
+    "checks": [
+      {
+        "rule": "authz-before-authn"
+      },
+      {
+        "rule": "deprecated-crypto-algorithm"
+      },
+      {
+        "rule": "deserialization-of-untrusted-data"
+      },
+      {
+        "rule": "exec-of-untrusted-command"
+      },
+      {
+        "rule": "http-500"
+      },
+      {
+        "rule": "logout-without-session-reset"
+      },
+      {
+        "rule": "missing-content-type"
+      },
+      {
+        "rule": "n-plus-one-query"
+      },
+      {
+        "rule": "secret-in-log"
+      },
+      {
+        "rule": "too-many-joins"
+      },
+      {
+        "rule": "too-many-updates"
+      },
+      {
+        "rule": "unauthenticated-encryption"
+      },
+      {
+        "rule": "unfulfilled-promise"
+      },
+      {
+        "rule": "update-in-get-request"
+      }
+    ],
+    "timestampMs": 1790303548217.0034
+  },
+  "appMapMetadata": {
+    "tmp/scan-input/Gold_trace_download_page_writes_records_a_consumption_event_for_the_download_page.appmap.json": {
+      "name": "Gold trace: download page writes records a consumption event for the download page",
+      "source_location": "spec/gold_traces/download_page_writes_gold_trace_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username.appmap.json": {
+      "name": "Gold trace: account closure soft-deletes the seller and the owned records and frees the username",
+      "source_location": "spec/gold_traces/account_closure_gold_trace_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Gold_trace_download_page_writes_stores_the_buyer_s_answer_to_a_post-purchase_custom_field.appmap.json": {
+      "name": "Gold trace: download page writes stores the buyer's answer to a post-purchase custom field",
+      "source_location": "spec/gold_traces/download_page_writes_gold_trace_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Gold_trace_product_deletion_soft-deletes_the_product_and_leaves_the_sibling_alive.appmap.json": {
+      "name": "Gold trace: product deletion soft-deletes the product and leaves the sibling alive",
+      "source_location": "spec/gold_traces/product_deletion_gold_trace_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Gold_trace_refund_refunds_a_successful_purchase_and_moves_the_seller_balance.appmap.json": {
+      "name": "Gold trace: refund refunds a successful purchase and moves the seller balance",
+      "source_location": "spec/gold_traces/refund_gold_trace_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_admin_token_and_discount_ownership_does_not_let_another_seller_rename_a_discount.appmap.json": {
+      "name": "Probe: admin token and discount ownership does not let another seller rename a discount",
+      "source_location": "spec/gold_traces/admin_and_discount_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_admin_token_and_discount_ownership_does_not_suspend_a_user_without_an_admin_token.appmap.json": {
+      "name": "Probe: admin token and discount ownership does not suspend a user without an admin token",
+      "source_location": "spec/gold_traces/admin_and_discount_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_admin_token_and_discount_ownership_suspends_a_user_for_fraud_with_a_valid_admin_token.appmap.json": {
+      "name": "Probe: admin token and discount ownership suspends a user for fraud with a valid admin token",
+      "source_location": "spec/gold_traces/admin_and_discount_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_API_v2_sale_access_revocation_does_not_revoke_access_with_a_token_that_only_carries_view_sales.appmap.json": {
+      "name": "Probe: API v2 sale access revocation does not revoke access with a token that only carries view_sales",
+      "source_location": "spec/gold_traces/api_v2_sales_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_API_v2_sale_access_revocation_does_not_revoke_access_to_another_seller_s_sale.appmap.json": {
+      "name": "Probe: API v2 sale access revocation does not revoke access to another seller's sale",
+      "source_location": "spec/gold_traces/api_v2_sales_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_API_v2_sale_access_revocation_revokes_access_to_the_seller_s_own_sale_with_the_edit_sales_scope.appmap.json": {
+      "name": "Probe: API v2 sale access revocation revokes access to the seller's own sale with the edit_sales scope",
+      "source_location": "spec/gold_traces/api_v2_sales_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_file_download_page_for_a_refunded_purchase.appmap.json": {
+      "name": "Probe: content delivery after refund refuses the file download page for a refunded purchase",
+      "source_location": "spec/gold_traces/content_delivery_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_streaming_manifest_for_a_refunded_purchase.appmap.json": {
+      "name": "Probe: content delivery after refund refuses the streaming manifest for a refunded purchase",
+      "source_location": "spec/gold_traces/content_delivery_probe_spec.rb",
+      "test_status": "failed",
+      "test_failure": {
+        "message": "expected the response not to have status code :ok (200) but it did",
+        "location": "spec/gold_traces/content_delivery_probe_spec.rb:30"
+      },
+      "exception": {
+        "class": "RSpec::Expectations::ExpectationNotMetError",
+        "message": "expected the response not to have status code :ok (200) but it did"
+      }
+    },
+    "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase.appmap.json": {
+      "name": "Probe: content delivery after refund refuses the media urls for a refunded purchase",
+      "source_location": "spec/gold_traces/content_delivery_probe_spec.rb",
+      "test_status": "failed",
+      "test_failure": {
+        "message": "expected the response not to have status code :ok (200) but it did",
+        "location": "spec/gold_traces/content_delivery_probe_spec.rb:38"
+      },
+      "exception": {
+        "class": "RSpec::Expectations::ExpectationNotMetError",
+        "message": "expected the response not to have status code :ok (200) but it did"
+      }
+    },
+    "tmp/scan-input/Probe_purchase_ownership_on_write_routes_does_not_let_another_buyer_delete_the_purchase_from_the_mobile_library.appmap.json": {
+      "name": "Probe: purchase ownership on write routes does not let another buyer delete the purchase from the mobile library",
+      "source_location": "spec/gold_traces/mobile_and_seller_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_purchase_ownership_on_write_routes_does_not_let_another_seller_revoke_access_to_the_sale.appmap.json": {
+      "name": "Probe: purchase ownership on write routes does not let another seller revoke access to the sale",
+      "source_location": "spec/gold_traces/mobile_and_seller_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    },
+    "tmp/scan-input/Probe_purchase_ownership_on_write_routes_lets_the_buyer_archive_a_purchase_in_the_mobile_library.appmap.json": {
+      "name": "Probe: purchase ownership on write routes lets the buyer archive a purchase in the mobile library",
+      "source_location": "spec/gold_traces/mobile_and_seller_probe_spec.rb",
+      "test_status": "succeeded",
+      "sanitized": {
+        "version": "3.204.0",
+        "allow_values": []
+      }
+    }
+  },
+  "findings": [
+    {
+      "appMapFile": "tmp/scan-input/Gold_trace_download_page_writes_records_a_consumption_event_for_the_download_page.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 5,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108096,
+            "value": "<v5>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108088,
+          "value": "<v4>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "e0db0343c72e7b85d769ba3a6564aabe48837f3e428e0a6cab798565705ee0b2",
+      "hash_v2": "fce35631605f4417c60145165955a526d02ae0f733b2144ac001ef16b428822b",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6"
+      ],
+      "scope": {
+        "id": 1,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "ExternalId",
+        "method_id": "external_id",
+        "path": "app/modules/external_id.rb",
+        "lineno": 6,
+        "static": false,
+        "receiver": {
+          "class": "UrlRedirect",
+          "object_id": 108080,
+          "value": "<v1>"
+        }
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 5,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108096,
+              "value": "<v5>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108088,
+            "value": "<v4>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2025-12-15T16:16:45.000Z",
+      "eventsModifiedDate": "2025-12-15T16:16:45.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Gold_trace_download_page_writes_records_a_consumption_event_for_the_download_page.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 96,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108488,
+            "value": "<v5>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108480,
+          "value": "<v75>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "70d14ab79cb2161c276047273c74d94cb97621a24a494da81efc74d199421cd1",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21",
+        "app/controllers/consumption_analytics_controller.rb:7"
+      ],
+      "scope": {
+        "id": 35,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "POST",
+          "path_info": "<v24>",
+          "normalized_path_info": "/consumption_analytics",
+          "headers": {
+            "REQUEST_METHOD": "<v25>",
+            "SERVER_NAME": "<v26>",
+            "SERVER_PORT": "<int:v27>",
+            "SERVER_PROTOCOL": "<v28>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v24>",
+            "rack.url_scheme": "<v29>",
+            "HTTPS": "<v30>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v31>",
+            "rack.input": "<v32>",
+            "CONTENT_LENGTH": "<int:v33>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v34>",
+            "REQUEST_URI": "<v24>",
+            "HTTP_HOST": "<v35>",
+            "HTTP_ACCEPT": "<v36>",
+            "CONTENT_TYPE": "<v36>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v37>",
+            "action_dispatch.show_exceptions": "<v38>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v39>",
+            "action_dispatch.backtrace_cleaner": "<v40>",
+            "action_dispatch.key_generator": "<v41>",
+            "action_dispatch.http_auth_salt": "<v42>",
+            "action_dispatch.signed_cookie_salt": "<v43>",
+            "action_dispatch.encrypted_cookie_salt": "<v44>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v45>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v46>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v47>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v48>",
+            "action_dispatch.cookies_same_site_protection": "<v49>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v50>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v24>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v51>",
+            "appmap.handler.request.context": "<v52>"
+          }
+        },
+        "message": [
+          {
+            "name": "event_type",
+            "class": "String",
+            "value": "<v22>",
+            "object_id": 108960
+          },
+          {
+            "name": "url_redirect_id",
+            "class": "String",
+            "value": "<v11>",
+            "object_id": 108472
+          },
+          {
+            "name": "purchase_id",
+            "class": "String",
+            "value": "<v18>",
+            "object_id": 108528
+          },
+          {
+            "name": "platform",
+            "class": "String",
+            "value": "<v23>",
+            "object_id": 108968
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 96,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108488,
+              "value": "<v5>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108480,
+            "value": "<v75>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-21T18:48:27.000Z",
+      "eventsModifiedDate": "2025-08-21T08:55:25.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Gold_trace_download_page_writes_stores_the_buyer_s_answer_to_a_post-purchase_custom_field.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 210,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 107664,
+            "value": "<v29>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 107656,
+          "value": "<v111>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "7e2ca7f7c6e917b9b8b42b09daa65475e4a13b74e3d46aba7baa2cf855790574",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21",
+        "app/controllers/purchase_custom_fields_controller.rb:4"
+      ],
+      "scope": {
+        "id": 133,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "POST",
+          "path_info": "<v46>",
+          "normalized_path_info": "/purchase_custom_fields",
+          "headers": {
+            "REQUEST_METHOD": "<v47>",
+            "SERVER_NAME": "<v48>",
+            "SERVER_PORT": "<int:v49>",
+            "SERVER_PROTOCOL": "<v50>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v46>",
+            "rack.url_scheme": "<v51>",
+            "HTTPS": "<v52>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v53>",
+            "rack.input": "<v54>",
+            "CONTENT_LENGTH": "<int:v55>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v56>",
+            "REQUEST_URI": "<v46>",
+            "HTTP_HOST": "<v57>",
+            "HTTP_ACCEPT": "<v58>",
+            "CONTENT_TYPE": "<v59>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v60>",
+            "action_dispatch.show_exceptions": "<v61>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v62>",
+            "action_dispatch.backtrace_cleaner": "<v63>",
+            "action_dispatch.key_generator": "<v64>",
+            "action_dispatch.http_auth_salt": "<v65>",
+            "action_dispatch.signed_cookie_salt": "<v66>",
+            "action_dispatch.encrypted_cookie_salt": "<v67>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v68>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v69>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v70>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v71>",
+            "action_dispatch.cookies_same_site_protection": "<v72>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v73>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v46>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v74>",
+            "appmap.handler.request.context": "<v75>"
+          }
+        },
+        "message": [
+          {
+            "name": "purchase_id",
+            "class": "String",
+            "value": "<v35>",
+            "object_id": 107648
+          },
+          {
+            "name": "custom_field_id",
+            "class": "String",
+            "value": "<v43>",
+            "object_id": 107712
+          },
+          {
+            "name": "value",
+            "class": "String",
+            "value": "<v44>",
+            "object_id": 107792
+          },
+          {
+            "name": "token",
+            "class": "String",
+            "value": "<hex:v45>",
+            "object_id": 107904
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 210,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 107664,
+              "value": "<v29>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 107656,
+            "value": "<v111>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-24T09:28:50.000Z",
+      "eventsModifiedDate": "2026-09-24T09:28:50.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_admin_token_and_discount_ownership_does_not_let_another_seller_rename_a_discount.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 1218,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 112312,
+            "value": "<v105>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 112304,
+          "value": "<v250>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "0724c881686895d1209f4ee2414e8e60d9a4a18b11cadbfcc999e3863ffca0e5",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21",
+        "app/controllers/checkout/discounts_controller.rb:80"
+      ],
+      "scope": {
+        "id": 1057,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v194>",
+          "normalized_path_info": "/checkout/discounts/{id}",
+          "headers": {
+            "REQUEST_METHOD": "<v195>",
+            "SERVER_NAME": "<v196>",
+            "SERVER_PORT": "<int:v197>",
+            "SERVER_PROTOCOL": "<v198>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v194>",
+            "rack.url_scheme": "<v199>",
+            "HTTPS": "<v200>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v201>",
+            "rack.input": "<v202>",
+            "CONTENT_LENGTH": "<int:v203>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v204>",
+            "REQUEST_URI": "<v194>",
+            "HTTP_HOST": "<v205>",
+            "HTTP_ACCEPT": "<v206>",
+            "CONTENT_TYPE": "<v206>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v207>",
+            "action_dispatch.show_exceptions": "<v208>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v209>",
+            "action_dispatch.backtrace_cleaner": "<v210>",
+            "action_dispatch.key_generator": "<v211>",
+            "action_dispatch.http_auth_salt": "<v212>",
+            "action_dispatch.signed_cookie_salt": "<v213>",
+            "action_dispatch.encrypted_cookie_salt": "<v214>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v215>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v216>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v217>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v218>",
+            "action_dispatch.cookies_same_site_protection": "<v219>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v220>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v194>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v221>",
+            "appmap.handler.request.context": "<v222>"
+          }
+        },
+        "message": [
+          {
+            "name": "name",
+            "class": "String",
+            "value": "<v193>",
+            "object_id": 112696
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 1218,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 112312,
+              "value": "<v105>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 112304,
+            "value": "<v250>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T13:13:42.000Z",
+      "eventsModifiedDate": "2026-09-23T13:13:42.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_API_v2_sale_access_revocation_does_not_revoke_access_to_another_seller_s_sale.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 112,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 110000,
+            "value": "<v8>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 109992,
+          "value": "<v69>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "cf41439d911eac6da836b780cdbb5529bcb34cdc1dd398b275c248989f48f1ae",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21",
+        "app/controllers/api/v2/sales_controller.rb:212"
+      ],
+      "scope": {
+        "id": 29,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v19>",
+          "normalized_path_info": "/api/v2/sales/{id}/revoke_access",
+          "headers": {
+            "REQUEST_METHOD": "<v20>",
+            "SERVER_NAME": "<v21>",
+            "SERVER_PORT": "<int:v22>",
+            "SERVER_PROTOCOL": "<v23>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v19>",
+            "rack.url_scheme": "<v24>",
+            "HTTPS": "<v25>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v26>",
+            "rack.input": "<v27>",
+            "CONTENT_LENGTH": "<int:v28>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v29>",
+            "REQUEST_URI": "<v19>",
+            "HTTP_HOST": "<v21>",
+            "HTTP_ACCEPT": "<v30>",
+            "CONTENT_TYPE": "<v30>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v31>",
+            "action_dispatch.show_exceptions": "<v32>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v33>",
+            "action_dispatch.backtrace_cleaner": "<v34>",
+            "action_dispatch.key_generator": "<v35>",
+            "action_dispatch.http_auth_salt": "<v36>",
+            "action_dispatch.signed_cookie_salt": "<v37>",
+            "action_dispatch.encrypted_cookie_salt": "<v38>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v39>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v40>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v41>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v42>",
+            "action_dispatch.cookies_same_site_protection": "<v43>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v44>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v19>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v45>",
+            "appmap.handler.request.context": "<v46>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v18>",
+            "object_id": 109408
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 112,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 110000,
+              "value": "<v8>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 109992,
+            "value": "<v69>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-21T18:48:27.000Z",
+      "eventsModifiedDate": "2026-09-19T07:22:58.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_API_v2_sale_access_revocation_revokes_access_to_the_seller_s_own_sale_with_the_edit_sales_scope.appmap.json",
+      "checkId": "unauthenticated-encryption",
+      "ruleId": "unauthenticated-encryption",
+      "ruleTitle": "Unauthenticated encryption",
+      "event": {
+        "id": 349,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108464,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108456,
+          "value": "<v127>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "84b90b2090769cc51bdacf762eb46235904bbc581166f80e7db5fcc769690249",
+      "hash_v2": "238f5a0bf499662c61944b123d7735d11506d7a413254e28da74d0e204f74eb2",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/models/purchase.rb:1003",
+        "app/controllers/api/v2/sales_controller.rb:212"
+      ],
+      "scope": {
+        "id": 37,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v22>",
+          "normalized_path_info": "/api/v2/sales/{id}/revoke_access",
+          "headers": {
+            "REQUEST_METHOD": "<v23>",
+            "SERVER_NAME": "<v24>",
+            "SERVER_PORT": "<int:v25>",
+            "SERVER_PROTOCOL": "<v26>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v22>",
+            "rack.url_scheme": "<v27>",
+            "HTTPS": "<v28>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v29>",
+            "rack.input": "<v30>",
+            "CONTENT_LENGTH": "<int:v31>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v32>",
+            "REQUEST_URI": "<v22>",
+            "HTTP_HOST": "<v24>",
+            "HTTP_ACCEPT": "<v33>",
+            "CONTENT_TYPE": "<v33>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v34>",
+            "action_dispatch.show_exceptions": "<v35>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v36>",
+            "action_dispatch.backtrace_cleaner": "<v37>",
+            "action_dispatch.key_generator": "<v38>",
+            "action_dispatch.http_auth_salt": "<v39>",
+            "action_dispatch.signed_cookie_salt": "<v40>",
+            "action_dispatch.encrypted_cookie_salt": "<v41>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v42>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v43>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v44>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v45>",
+            "action_dispatch.cookies_same_site_protection": "<v46>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v47>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v22>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v48>",
+            "appmap.handler.request.context": "<v49>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v21>",
+            "object_id": 109408
+          }
+        ]
+      },
+      "message": "Encryption is not authenticated",
+      "relatedEvents": [
+        {
+          "id": 349,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108464,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108456,
+            "value": "<v127>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T19:37:36.000Z",
+      "eventsModifiedDate": "2026-09-23T13:13:42.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_API_v2_sale_access_revocation_revokes_access_to_the_seller_s_own_sale_with_the_edit_sales_scope.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 349,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108464,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108456,
+          "value": "<v127>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "e0db0343c72e7b85d769ba3a6564aabe48837f3e428e0a6cab798565705ee0b2",
+      "hash_v2": "8c9a678008415fd06814ff676deb506a89659e59d6082d60beb2bfc3ce5243cf",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/models/purchase.rb:1003",
+        "app/controllers/api/v2/sales_controller.rb:212"
+      ],
+      "scope": {
+        "id": 37,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v22>",
+          "normalized_path_info": "/api/v2/sales/{id}/revoke_access",
+          "headers": {
+            "REQUEST_METHOD": "<v23>",
+            "SERVER_NAME": "<v24>",
+            "SERVER_PORT": "<int:v25>",
+            "SERVER_PROTOCOL": "<v26>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v22>",
+            "rack.url_scheme": "<v27>",
+            "HTTPS": "<v28>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v29>",
+            "rack.input": "<v30>",
+            "CONTENT_LENGTH": "<int:v31>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v32>",
+            "REQUEST_URI": "<v22>",
+            "HTTP_HOST": "<v24>",
+            "HTTP_ACCEPT": "<v33>",
+            "CONTENT_TYPE": "<v33>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v34>",
+            "action_dispatch.show_exceptions": "<v35>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v36>",
+            "action_dispatch.backtrace_cleaner": "<v37>",
+            "action_dispatch.key_generator": "<v38>",
+            "action_dispatch.http_auth_salt": "<v39>",
+            "action_dispatch.signed_cookie_salt": "<v40>",
+            "action_dispatch.encrypted_cookie_salt": "<v41>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v42>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v43>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v44>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v45>",
+            "action_dispatch.cookies_same_site_protection": "<v46>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v47>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v22>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v48>",
+            "appmap.handler.request.context": "<v49>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v21>",
+            "object_id": 109408
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 349,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108464,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108456,
+            "value": "<v127>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T19:37:36.000Z",
+      "eventsModifiedDate": "2026-09-23T13:13:42.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_API_v2_sale_access_revocation_revokes_access_to_the_seller_s_own_sale_with_the_edit_sales_scope.appmap.json",
+      "checkId": "unauthenticated-encryption",
+      "ruleId": "unauthenticated-encryption",
+      "ruleTitle": "Unauthenticated encryption",
+      "event": {
+        "id": 458,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108728,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108720,
+          "value": "<v148>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "84b90b2090769cc51bdacf762eb46235904bbc581166f80e7db5fcc769690249",
+      "hash_v2": "b0115a32c896b336fd8d50e2c1934a531f1e441107b61d19d7b48ec54e8135ce",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/models/purchase.rb:1003",
+        "app/controllers/api/v2/sales_controller.rb:212"
+      ],
+      "scope": {
+        "id": 37,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v22>",
+          "normalized_path_info": "/api/v2/sales/{id}/revoke_access",
+          "headers": {
+            "REQUEST_METHOD": "<v23>",
+            "SERVER_NAME": "<v24>",
+            "SERVER_PORT": "<int:v25>",
+            "SERVER_PROTOCOL": "<v26>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v22>",
+            "rack.url_scheme": "<v27>",
+            "HTTPS": "<v28>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v29>",
+            "rack.input": "<v30>",
+            "CONTENT_LENGTH": "<int:v31>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v32>",
+            "REQUEST_URI": "<v22>",
+            "HTTP_HOST": "<v24>",
+            "HTTP_ACCEPT": "<v33>",
+            "CONTENT_TYPE": "<v33>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v34>",
+            "action_dispatch.show_exceptions": "<v35>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v36>",
+            "action_dispatch.backtrace_cleaner": "<v37>",
+            "action_dispatch.key_generator": "<v38>",
+            "action_dispatch.http_auth_salt": "<v39>",
+            "action_dispatch.signed_cookie_salt": "<v40>",
+            "action_dispatch.encrypted_cookie_salt": "<v41>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v42>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v43>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v44>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v45>",
+            "action_dispatch.cookies_same_site_protection": "<v46>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v47>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v22>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v48>",
+            "appmap.handler.request.context": "<v49>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v21>",
+            "object_id": 109408
+          }
+        ]
+      },
+      "message": "Encryption is not authenticated",
+      "relatedEvents": [
+        {
+          "id": 458,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108728,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108720,
+            "value": "<v148>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T19:37:36.000Z",
+      "eventsModifiedDate": "2026-09-23T13:13:42.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_API_v2_sale_access_revocation_revokes_access_to_the_seller_s_own_sale_with_the_edit_sales_scope.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 458,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108728,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108720,
+          "value": "<v148>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "e0db0343c72e7b85d769ba3a6564aabe48837f3e428e0a6cab798565705ee0b2",
+      "hash_v2": "735e1ec1d364c44b8325fba721753019a35e58a15338c911bb76079489b42a03",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/models/purchase.rb:1003",
+        "app/controllers/api/v2/sales_controller.rb:212"
+      ],
+      "scope": {
+        "id": 37,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v22>",
+          "normalized_path_info": "/api/v2/sales/{id}/revoke_access",
+          "headers": {
+            "REQUEST_METHOD": "<v23>",
+            "SERVER_NAME": "<v24>",
+            "SERVER_PORT": "<int:v25>",
+            "SERVER_PROTOCOL": "<v26>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v22>",
+            "rack.url_scheme": "<v27>",
+            "HTTPS": "<v28>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v29>",
+            "rack.input": "<v30>",
+            "CONTENT_LENGTH": "<int:v31>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v32>",
+            "REQUEST_URI": "<v22>",
+            "HTTP_HOST": "<v24>",
+            "HTTP_ACCEPT": "<v33>",
+            "CONTENT_TYPE": "<v33>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v34>",
+            "action_dispatch.show_exceptions": "<v35>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v36>",
+            "action_dispatch.backtrace_cleaner": "<v37>",
+            "action_dispatch.key_generator": "<v38>",
+            "action_dispatch.http_auth_salt": "<v39>",
+            "action_dispatch.signed_cookie_salt": "<v40>",
+            "action_dispatch.encrypted_cookie_salt": "<v41>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v42>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v43>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v44>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v45>",
+            "action_dispatch.cookies_same_site_protection": "<v46>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v47>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v22>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v48>",
+            "appmap.handler.request.context": "<v49>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v21>",
+            "object_id": 109408
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 458,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108728,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108720,
+            "value": "<v148>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T19:37:36.000Z",
+      "eventsModifiedDate": "2026-09-23T13:13:42.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_API_v2_sale_access_revocation_revokes_access_to_the_seller_s_own_sale_with_the_edit_sales_scope.appmap.json",
+      "checkId": "unauthenticated-encryption",
+      "ruleId": "unauthenticated-encryption",
+      "ruleTitle": "Unauthenticated encryption",
+      "event": {
+        "id": 537,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108928,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108920,
+          "value": "<v161>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "84b90b2090769cc51bdacf762eb46235904bbc581166f80e7db5fcc769690249",
+      "hash_v2": "059f688291e4c9ae15d4571d3708712bfd1096c7f04ea5525d7e53f43cdf547e",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/models/concerns/purchase/receipt.rb:120",
+        "app/models/purchase.rb:1003",
+        "app/controllers/api/v2/sales_controller.rb:212"
+      ],
+      "scope": {
+        "id": 37,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v22>",
+          "normalized_path_info": "/api/v2/sales/{id}/revoke_access",
+          "headers": {
+            "REQUEST_METHOD": "<v23>",
+            "SERVER_NAME": "<v24>",
+            "SERVER_PORT": "<int:v25>",
+            "SERVER_PROTOCOL": "<v26>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v22>",
+            "rack.url_scheme": "<v27>",
+            "HTTPS": "<v28>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v29>",
+            "rack.input": "<v30>",
+            "CONTENT_LENGTH": "<int:v31>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v32>",
+            "REQUEST_URI": "<v22>",
+            "HTTP_HOST": "<v24>",
+            "HTTP_ACCEPT": "<v33>",
+            "CONTENT_TYPE": "<v33>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v34>",
+            "action_dispatch.show_exceptions": "<v35>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v36>",
+            "action_dispatch.backtrace_cleaner": "<v37>",
+            "action_dispatch.key_generator": "<v38>",
+            "action_dispatch.http_auth_salt": "<v39>",
+            "action_dispatch.signed_cookie_salt": "<v40>",
+            "action_dispatch.encrypted_cookie_salt": "<v41>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v42>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v43>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v44>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v45>",
+            "action_dispatch.cookies_same_site_protection": "<v46>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v47>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v22>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v48>",
+            "appmap.handler.request.context": "<v49>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v21>",
+            "object_id": 109408
+          }
+        ]
+      },
+      "message": "Encryption is not authenticated",
+      "relatedEvents": [
+        {
+          "id": 537,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108928,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108920,
+            "value": "<v161>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T19:37:36.000Z",
+      "eventsModifiedDate": "2026-09-23T19:37:36.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_API_v2_sale_access_revocation_revokes_access_to_the_seller_s_own_sale_with_the_edit_sales_scope.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 537,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108928,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108920,
+          "value": "<v161>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "e0db0343c72e7b85d769ba3a6564aabe48837f3e428e0a6cab798565705ee0b2",
+      "hash_v2": "74429681b4390e0dc37c367c2a773b86da676d5ac4db12b8ff74da9b35fddb87",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/models/concerns/purchase/receipt.rb:120",
+        "app/models/purchase.rb:1003",
+        "app/controllers/api/v2/sales_controller.rb:212"
+      ],
+      "scope": {
+        "id": 37,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v22>",
+          "normalized_path_info": "/api/v2/sales/{id}/revoke_access",
+          "headers": {
+            "REQUEST_METHOD": "<v23>",
+            "SERVER_NAME": "<v24>",
+            "SERVER_PORT": "<int:v25>",
+            "SERVER_PROTOCOL": "<v26>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v22>",
+            "rack.url_scheme": "<v27>",
+            "HTTPS": "<v28>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v29>",
+            "rack.input": "<v30>",
+            "CONTENT_LENGTH": "<int:v31>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v32>",
+            "REQUEST_URI": "<v22>",
+            "HTTP_HOST": "<v24>",
+            "HTTP_ACCEPT": "<v33>",
+            "CONTENT_TYPE": "<v33>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v34>",
+            "action_dispatch.show_exceptions": "<v35>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v36>",
+            "action_dispatch.backtrace_cleaner": "<v37>",
+            "action_dispatch.key_generator": "<v38>",
+            "action_dispatch.http_auth_salt": "<v39>",
+            "action_dispatch.signed_cookie_salt": "<v40>",
+            "action_dispatch.encrypted_cookie_salt": "<v41>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v42>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v43>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v44>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v45>",
+            "action_dispatch.cookies_same_site_protection": "<v46>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v47>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v22>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v48>",
+            "appmap.handler.request.context": "<v49>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v21>",
+            "object_id": 109408
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 537,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108928,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108920,
+            "value": "<v161>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T19:37:36.000Z",
+      "eventsModifiedDate": "2026-09-23T19:37:36.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase.appmap.json",
+      "checkId": "update-in-get-request",
+      "ruleId": "update-in-get-request",
+      "ruleTitle": "Data update performed in GET or HEAD request",
+      "event": {
+        "id": 191,
+        "event": "call",
+        "thread_id": 5512,
+        "sql_query": {
+          "sql": "INSERT INTO `consumption_events` (`product_file_id`, `url_redirect_id`, `purchase_id`, `event_type`, `platform`, `flags`, `json_data`, `created_at`, `updated_at`, `link_id`, `consumed_at`, `media_location_basis_points`) VALUES (16, 27, 76, 'watch', 'web', 0, '{\\\"folder_id\\\":null,\\\"ip_address\\\":\\\"127.0.0.1\\\"}', '2026-09-25 02:31:17', '2026-09-25 02:31:17', 102, '2026-09-25 02:31:17', NULL)",
+          "database_type": "mysql2"
+        }
+      },
+      "hash": "7df68734b0059d6c3d021541f85fc328571359397bdfc21674d2b0c23b392759",
+      "hash_v2": "fe97d28a7a654d46dd9a4c7f21bf3dc63558a5ccd1fba3effac8c5ff61434fa9",
+      "stack": [
+        "app/models/consumption_event.rb:5"
+      ],
+      "scope": {
+        "id": 21,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "GET",
+          "path_info": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+          "normalized_path_info": "/r/{id}/{product_file_id}/stream.smil",
+          "headers": {
+            "REQUEST_METHOD": "GET",
+            "SERVER_NAME": "app.test.gumroad.com",
+            "SERVER_PORT": "31337",
+            "SERVER_PROTOCOL": "HTTP/1.0",
+            "QUERY_STRING": "",
+            "PATH_INFO": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+            "rack.url_scheme": "http",
+            "HTTPS": "off",
+            "SCRIPT_NAME": "",
+            "rack.errors": "#<StringIO:0x00007606e1aa20b8>",
+            "rack.test": true,
+            "REMOTE_ADDR": "127.0.0.1",
+            "REQUEST_URI": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+            "HTTP_HOST": "app.test.gumroad.com:31337",
+            "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+            "action_dispatch.show_exceptions": "rescuable",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+            "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+            "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+            "action_dispatch.http_auth_salt": "http authentication",
+            "action_dispatch.signed_cookie_salt": "signed cookie",
+            "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+            "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "json",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+            "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "#<Rack::Cors::Result:0x00007606e1b3bee8>",
+            "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606e1b39cb0>"
+          }
+        }
+      },
+      "message": "Data update performed in HTTP request GET /r/{id}/{product_file_id}/stream.smil: INSERT INTO `consumption_events` (`product_file_id`, `url_redirect_id`, `purchase_id`, `event_type`, `platform`, `flags`, `json_data`, `created_at`, `updated_at`, `link_id`, `consumed_at`, `media_location_basis_points`) VALUES (16, 27, 76, 'watch', 'web', 0, '{\\\"folder_id\\\":null,\\\"ip_address\\\":\\\"127.0.0.1\\\"}', '2026-09-25 02:31:17', '2026-09-25 02:31:17', 102, '2026-09-25 02:31:17', NULL)",
+      "relatedEvents": [
+        {
+          "id": 191,
+          "event": "call",
+          "thread_id": 5512,
+          "sql_query": {
+            "sql": "INSERT INTO `consumption_events` (`product_file_id`, `url_redirect_id`, `purchase_id`, `event_type`, `platform`, `flags`, `json_data`, `created_at`, `updated_at`, `link_id`, `consumed_at`, `media_location_basis_points`) VALUES (16, 27, 76, 'watch', 'web', 0, '{\\\"folder_id\\\":null,\\\"ip_address\\\":\\\"127.0.0.1\\\"}', '2026-09-25 02:31:17', '2026-09-25 02:31:17', 102, '2026-09-25 02:31:17', NULL)",
+            "database_type": "mysql2"
+          }
+        },
+        {
+          "id": 21,
+          "event": "call",
+          "thread_id": 5512,
+          "http_server_request": {
+            "request_method": "GET",
+            "path_info": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+            "normalized_path_info": "/r/{id}/{product_file_id}/stream.smil",
+            "headers": {
+              "REQUEST_METHOD": "GET",
+              "SERVER_NAME": "app.test.gumroad.com",
+              "SERVER_PORT": "31337",
+              "SERVER_PROTOCOL": "HTTP/1.0",
+              "QUERY_STRING": "",
+              "PATH_INFO": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+              "rack.url_scheme": "http",
+              "HTTPS": "off",
+              "SCRIPT_NAME": "",
+              "rack.errors": "#<StringIO:0x00007606e1aa20b8>",
+              "rack.test": true,
+              "REMOTE_ADDR": "127.0.0.1",
+              "REQUEST_URI": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+              "HTTP_HOST": "app.test.gumroad.com:31337",
+              "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+              "HTTP_COOKIE": "",
+              "action_dispatch.parameter_filter": [
+                "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+              ],
+              "action_dispatch.redirect_filter": [],
+              "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+              "action_dispatch.show_exceptions": "rescuable",
+              "action_dispatch.show_detailed_exceptions": true,
+              "action_dispatch.log_rescued_responses": true,
+              "action_dispatch.debug_exception_log_level": 3,
+              "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+              "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+              "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+              "action_dispatch.http_auth_salt": "http authentication",
+              "action_dispatch.signed_cookie_salt": "signed cookie",
+              "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+              "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+              "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+              "action_dispatch.use_authenticated_cookie_encryption": true,
+              "action_dispatch.encrypted_cookie_cipher": null,
+              "action_dispatch.signed_cookie_digest": null,
+              "action_dispatch.cookies_serializer": "json",
+              "action_dispatch.cookies_digest": null,
+              "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+              "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+              "action_dispatch.use_cookies_with_metadata": true,
+              "action_dispatch.content_security_policy": null,
+              "action_dispatch.content_security_policy_report_only": false,
+              "action_dispatch.content_security_policy_nonce_generator": null,
+              "action_dispatch.content_security_policy_nonce_directives": null,
+              "action_dispatch.permissions_policy": null,
+              "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+              "ROUTES_17832_SCRIPT_NAME": "",
+              "ORIGINAL_FULLPATH": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+              "ORIGINAL_SCRIPT_NAME": "",
+              "rack.request.cookie_hash": {},
+              "rack.request.cookie_string": "",
+              "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+              "rack.cors": "#<Rack::Cors::Result:0x00007606e1b3bee8>",
+              "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606e1b39cb0>"
+            }
+          }
+        }
+      ],
+      "impactDomain": "Maintainability",
+      "participatingEvents": {
+        "request": {
+          "id": 21,
+          "event": "call",
+          "thread_id": 5512,
+          "http_server_request": {
+            "request_method": "GET",
+            "path_info": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+            "normalized_path_info": "/r/{id}/{product_file_id}/stream.smil",
+            "headers": {
+              "REQUEST_METHOD": "GET",
+              "SERVER_NAME": "app.test.gumroad.com",
+              "SERVER_PORT": "31337",
+              "SERVER_PROTOCOL": "HTTP/1.0",
+              "QUERY_STRING": "",
+              "PATH_INFO": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+              "rack.url_scheme": "http",
+              "HTTPS": "off",
+              "SCRIPT_NAME": "",
+              "rack.errors": "#<StringIO:0x00007606e1aa20b8>",
+              "rack.test": true,
+              "REMOTE_ADDR": "127.0.0.1",
+              "REQUEST_URI": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+              "HTTP_HOST": "app.test.gumroad.com:31337",
+              "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+              "HTTP_COOKIE": "",
+              "action_dispatch.parameter_filter": [
+                "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+              ],
+              "action_dispatch.redirect_filter": [],
+              "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+              "action_dispatch.show_exceptions": "rescuable",
+              "action_dispatch.show_detailed_exceptions": true,
+              "action_dispatch.log_rescued_responses": true,
+              "action_dispatch.debug_exception_log_level": 3,
+              "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+              "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+              "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+              "action_dispatch.http_auth_salt": "http authentication",
+              "action_dispatch.signed_cookie_salt": "signed cookie",
+              "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+              "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+              "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+              "action_dispatch.use_authenticated_cookie_encryption": true,
+              "action_dispatch.encrypted_cookie_cipher": null,
+              "action_dispatch.signed_cookie_digest": null,
+              "action_dispatch.cookies_serializer": "json",
+              "action_dispatch.cookies_digest": null,
+              "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+              "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+              "action_dispatch.use_cookies_with_metadata": true,
+              "action_dispatch.content_security_policy": null,
+              "action_dispatch.content_security_policy_report_only": false,
+              "action_dispatch.content_security_policy_nonce_generator": null,
+              "action_dispatch.content_security_policy_nonce_directives": null,
+              "action_dispatch.permissions_policy": null,
+              "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+              "ROUTES_17832_SCRIPT_NAME": "",
+              "ORIGINAL_FULLPATH": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+              "ORIGINAL_SCRIPT_NAME": "",
+              "rack.request.cookie_hash": {},
+              "rack.request.cookie_string": "",
+              "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+              "rack.cors": "#<Rack::Cors::Result:0x00007606e1b3bee8>",
+              "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606e1b39cb0>"
+            }
+          }
+        }
+      },
+      "scopeModifiedDate": "2026-09-23T00:23:06.000Z",
+      "eventsModifiedDate": "2025-04-03T07:24:13.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 129,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 107760,
+            "value": "[]",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 107752,
+          "value": "#<OpenSSL::Cipher:0x00007606c52e8ac8>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "a9d2c18bfdacec9f1f699ce81882340ffea5343b098217d0c0d004834a102e04",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21",
+        "app/models/url_redirect.rb:271",
+        "app/controllers/url_redirects_controller.rb:213"
+      ],
+      "scope": {
+        "id": 21,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "GET",
+          "path_info": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+          "normalized_path_info": "/r/{id}/{product_file_id}/stream.smil",
+          "headers": {
+            "REQUEST_METHOD": "GET",
+            "SERVER_NAME": "app.test.gumroad.com",
+            "SERVER_PORT": "31337",
+            "SERVER_PROTOCOL": "HTTP/1.0",
+            "QUERY_STRING": "",
+            "PATH_INFO": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+            "rack.url_scheme": "http",
+            "HTTPS": "off",
+            "SCRIPT_NAME": "",
+            "rack.errors": "#<StringIO:0x00007606e1aa20b8>",
+            "rack.test": true,
+            "REMOTE_ADDR": "127.0.0.1",
+            "REQUEST_URI": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+            "HTTP_HOST": "app.test.gumroad.com:31337",
+            "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+            "action_dispatch.show_exceptions": "rescuable",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+            "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+            "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+            "action_dispatch.http_auth_salt": "http authentication",
+            "action_dispatch.signed_cookie_salt": "signed cookie",
+            "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+            "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "json",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+            "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "/r/1f99882c33cbf5e769c1c91c7c1a9014/EGjXIkyWgghuSI6CgQDbaA==/stream.smil",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "#<Rack::Cors::Result:0x00007606e1b3bee8>",
+            "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606e1b39cb0>"
+          }
+        }
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 129,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 107760,
+              "value": "[]",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 107752,
+            "value": "#<OpenSSL::Cipher:0x00007606c52e8ac8>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T00:23:06.000Z",
+      "eventsModifiedDate": "2026-09-23T00:23:06.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase.appmap.json",
+      "checkId": "unauthenticated-encryption",
+      "ruleId": "unauthenticated-encryption",
+      "ruleTitle": "Unauthenticated encryption",
+      "event": {
+        "id": 132,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 109064,
+            "value": "[]",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 109056,
+          "value": "#<OpenSSL::Cipher:0x00007606c4e438b0>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "84b90b2090769cc51bdacf762eb46235904bbc581166f80e7db5fcc769690249",
+      "hash_v2": "24a660ef0005f0e6df3ec3887dcb0a713fc257b3e91346884ba0054fad8f2de3",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/models/url_redirect.rb:386",
+        "app/controllers/url_redirects_controller.rb:369"
+      ],
+      "scope": {
+        "id": 17,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "GET",
+          "path_info": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+          "normalized_path_info": "/media_urls/{id}",
+          "headers": {
+            "REQUEST_METHOD": "GET",
+            "SERVER_NAME": "app.test.gumroad.com",
+            "SERVER_PORT": "31337",
+            "SERVER_PROTOCOL": "HTTP/1.0",
+            "QUERY_STRING": "file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "PATH_INFO": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "rack.url_scheme": "http",
+            "HTTPS": "off",
+            "SCRIPT_NAME": "",
+            "rack.errors": "#<StringIO:0x00007606c4ece8e8>",
+            "rack.test": true,
+            "REMOTE_ADDR": "127.0.0.1",
+            "REQUEST_URI": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "HTTP_HOST": "app.test.gumroad.com:31337",
+            "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+            "action_dispatch.show_exceptions": "rescuable",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+            "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+            "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+            "action_dispatch.http_auth_salt": "http authentication",
+            "action_dispatch.signed_cookie_salt": "signed cookie",
+            "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+            "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "json",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+            "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "/media_urls/6fd8e702ad611b0b498b82c37472cf54?file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "#<Rack::Cors::Result:0x00007606c4ece3e8>",
+            "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606c4ecd6a0>"
+          }
+        },
+        "message": [
+          {
+            "name": "file_ids",
+            "class": "Array",
+            "value": "[r64rfXXqYLf5K_hk9pmG8A==]",
+            "object_id": 110720,
+            "items": [
+              {
+                "class": "String"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Encryption is not authenticated",
+      "relatedEvents": [
+        {
+          "id": 132,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 109064,
+              "value": "[]",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 109056,
+            "value": "#<OpenSSL::Cipher:0x00007606c4e438b0>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T00:23:06.000Z",
+      "eventsModifiedDate": "2026-09-23T00:23:06.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase.appmap.json",
+      "checkId": "unauthenticated-encryption",
+      "ruleId": "unauthenticated-encryption",
+      "ruleTitle": "Unauthenticated encryption",
+      "event": {
+        "id": 199,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 110368,
+            "value": "[]",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 110360,
+          "value": "#<OpenSSL::Cipher:0x00007606c4e6c1c0>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "84b90b2090769cc51bdacf762eb46235904bbc581166f80e7db5fcc769690249",
+      "hash_v2": "1593e8e7aa6eaa8234b5087ed9c1fb1753723244939aaa8b6df57545befabe29",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/controllers/url_redirects_controller.rb:369"
+      ],
+      "scope": {
+        "id": 17,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "GET",
+          "path_info": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+          "normalized_path_info": "/media_urls/{id}",
+          "headers": {
+            "REQUEST_METHOD": "GET",
+            "SERVER_NAME": "app.test.gumroad.com",
+            "SERVER_PORT": "31337",
+            "SERVER_PROTOCOL": "HTTP/1.0",
+            "QUERY_STRING": "file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "PATH_INFO": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "rack.url_scheme": "http",
+            "HTTPS": "off",
+            "SCRIPT_NAME": "",
+            "rack.errors": "#<StringIO:0x00007606c4ece8e8>",
+            "rack.test": true,
+            "REMOTE_ADDR": "127.0.0.1",
+            "REQUEST_URI": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "HTTP_HOST": "app.test.gumroad.com:31337",
+            "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+            "action_dispatch.show_exceptions": "rescuable",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+            "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+            "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+            "action_dispatch.http_auth_salt": "http authentication",
+            "action_dispatch.signed_cookie_salt": "signed cookie",
+            "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+            "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "json",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+            "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "/media_urls/6fd8e702ad611b0b498b82c37472cf54?file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "#<Rack::Cors::Result:0x00007606c4ece3e8>",
+            "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606c4ecd6a0>"
+          }
+        },
+        "message": [
+          {
+            "name": "file_ids",
+            "class": "Array",
+            "value": "[r64rfXXqYLf5K_hk9pmG8A==]",
+            "object_id": 110720,
+            "items": [
+              {
+                "class": "String"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Encryption is not authenticated",
+      "relatedEvents": [
+        {
+          "id": 199,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 110368,
+              "value": "[]",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 110360,
+            "value": "#<OpenSSL::Cipher:0x00007606c4e6c1c0>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T00:23:06.000Z",
+      "eventsModifiedDate": "2026-09-23T00:23:06.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 114,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 109008,
+            "value": "[]",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 109000,
+          "value": "#<OpenSSL::Cipher:0x00007606c4e48298>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "400b9c8d81256f198ecb81b1274bddc433374dfef9de9ce0118c36fe34529ceb",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21",
+        "app/controllers/url_redirects_controller.rb:369"
+      ],
+      "scope": {
+        "id": 17,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "GET",
+          "path_info": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+          "normalized_path_info": "/media_urls/{id}",
+          "headers": {
+            "REQUEST_METHOD": "GET",
+            "SERVER_NAME": "app.test.gumroad.com",
+            "SERVER_PORT": "31337",
+            "SERVER_PROTOCOL": "HTTP/1.0",
+            "QUERY_STRING": "file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "PATH_INFO": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "rack.url_scheme": "http",
+            "HTTPS": "off",
+            "SCRIPT_NAME": "",
+            "rack.errors": "#<StringIO:0x00007606c4ece8e8>",
+            "rack.test": true,
+            "REMOTE_ADDR": "127.0.0.1",
+            "REQUEST_URI": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "HTTP_HOST": "app.test.gumroad.com:31337",
+            "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+            "action_dispatch.show_exceptions": "rescuable",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+            "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+            "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+            "action_dispatch.http_auth_salt": "http authentication",
+            "action_dispatch.signed_cookie_salt": "signed cookie",
+            "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+            "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "json",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+            "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "/media_urls/6fd8e702ad611b0b498b82c37472cf54?file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "#<Rack::Cors::Result:0x00007606c4ece3e8>",
+            "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606c4ecd6a0>"
+          }
+        },
+        "message": [
+          {
+            "name": "file_ids",
+            "class": "Array",
+            "value": "[r64rfXXqYLf5K_hk9pmG8A==]",
+            "object_id": 110720,
+            "items": [
+              {
+                "class": "String"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 114,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 109008,
+              "value": "[]",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 109000,
+            "value": "#<OpenSSL::Cipher:0x00007606c4e48298>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T00:23:06.000Z",
+      "eventsModifiedDate": "2026-09-23T00:23:06.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 132,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 109064,
+            "value": "[]",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 109056,
+          "value": "#<OpenSSL::Cipher:0x00007606c4e438b0>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "e0db0343c72e7b85d769ba3a6564aabe48837f3e428e0a6cab798565705ee0b2",
+      "hash_v2": "eeedf2e5b64c72a6ddc1654091e026a4b290fe3eb6a9a3f042ba3dc6ec71a92c",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/models/url_redirect.rb:386",
+        "app/controllers/url_redirects_controller.rb:369"
+      ],
+      "scope": {
+        "id": 17,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "GET",
+          "path_info": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+          "normalized_path_info": "/media_urls/{id}",
+          "headers": {
+            "REQUEST_METHOD": "GET",
+            "SERVER_NAME": "app.test.gumroad.com",
+            "SERVER_PORT": "31337",
+            "SERVER_PROTOCOL": "HTTP/1.0",
+            "QUERY_STRING": "file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "PATH_INFO": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "rack.url_scheme": "http",
+            "HTTPS": "off",
+            "SCRIPT_NAME": "",
+            "rack.errors": "#<StringIO:0x00007606c4ece8e8>",
+            "rack.test": true,
+            "REMOTE_ADDR": "127.0.0.1",
+            "REQUEST_URI": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "HTTP_HOST": "app.test.gumroad.com:31337",
+            "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+            "action_dispatch.show_exceptions": "rescuable",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+            "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+            "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+            "action_dispatch.http_auth_salt": "http authentication",
+            "action_dispatch.signed_cookie_salt": "signed cookie",
+            "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+            "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "json",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+            "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "/media_urls/6fd8e702ad611b0b498b82c37472cf54?file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "#<Rack::Cors::Result:0x00007606c4ece3e8>",
+            "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606c4ecd6a0>"
+          }
+        },
+        "message": [
+          {
+            "name": "file_ids",
+            "class": "Array",
+            "value": "[r64rfXXqYLf5K_hk9pmG8A==]",
+            "object_id": 110720,
+            "items": [
+              {
+                "class": "String"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 132,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 109064,
+              "value": "[]",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 109056,
+            "value": "#<OpenSSL::Cipher:0x00007606c4e438b0>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T00:23:06.000Z",
+      "eventsModifiedDate": "2026-09-23T00:23:06.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 199,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 110368,
+            "value": "[]",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 110360,
+          "value": "#<OpenSSL::Cipher:0x00007606c4e6c1c0>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "e0db0343c72e7b85d769ba3a6564aabe48837f3e428e0a6cab798565705ee0b2",
+      "hash_v2": "ea398e6cc5dd6eff3e70a60d71b52736d9189ce4a8c8aec3c02de24e0933eff6",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/controllers/url_redirects_controller.rb:369"
+      ],
+      "scope": {
+        "id": 17,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "GET",
+          "path_info": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+          "normalized_path_info": "/media_urls/{id}",
+          "headers": {
+            "REQUEST_METHOD": "GET",
+            "SERVER_NAME": "app.test.gumroad.com",
+            "SERVER_PORT": "31337",
+            "SERVER_PROTOCOL": "HTTP/1.0",
+            "QUERY_STRING": "file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "PATH_INFO": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "rack.url_scheme": "http",
+            "HTTPS": "off",
+            "SCRIPT_NAME": "",
+            "rack.errors": "#<StringIO:0x00007606c4ece8e8>",
+            "rack.test": true,
+            "REMOTE_ADDR": "127.0.0.1",
+            "REQUEST_URI": "/media_urls/6fd8e702ad611b0b498b82c37472cf54",
+            "HTTP_HOST": "app.test.gumroad.com:31337",
+            "HTTP_ACCEPT": "text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "7531dc55b9a6d72d7efc3271eeb576863ae61768a9b58d71e935635cf64da2bafe58c81b6e476d33f8d403065a4d9a778aca2c71e2ecf243a4a331a18c7f5c03",
+            "action_dispatch.show_exceptions": "rescuable",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "#<ActiveSupport::BroadcastLogger:0x00007606dacd9770>",
+            "action_dispatch.backtrace_cleaner": "#<Rails::BacktraceCleaner:0x00007606e0600d58>",
+            "action_dispatch.key_generator": "#<ActiveSupport::CachingKeyGenerator:0x00007606d8ff7f58>",
+            "action_dispatch.http_auth_salt": "http authentication",
+            "action_dispatch.signed_cookie_salt": "signed cookie",
+            "action_dispatch.encrypted_cookie_salt": "encrypted cookie",
+            "action_dispatch.encrypted_signed_cookie_salt": "signed encrypted cookie",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "authenticated encrypted cookie",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "json",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "#<ActiveSupport::Messages::RotationConfiguration:0x00007606ec837340>",
+            "action_dispatch.cookies_same_site_protection": "#<Proc:0x00007606e1b3f110 /home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/railties-8.1.3.1/lib/rails/application.rb:651>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "#<Rails::Engine::LazyRouteSet:0x00007606e04805a0>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "/media_urls/6fd8e702ad611b0b498b82c37472cf54?file_ids[]=r64rfXXqYLf5K_hk9pmG8A%3D%3D",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "#<Rack::Cors::Result:0x00007606c4ece3e8>",
+            "appmap.handler.request.context": "#<AppMap::Handler::Rails::Context:0x00007606c4ecd6a0>"
+          }
+        },
+        "message": [
+          {
+            "name": "file_ids",
+            "class": "Array",
+            "value": "[r64rfXXqYLf5K_hk9pmG8A==]",
+            "object_id": 110720,
+            "items": [
+              {
+                "class": "String"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 199,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 110368,
+              "value": "[]",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 110360,
+            "value": "#<OpenSSL::Cipher:0x00007606c4e6c1c0>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T00:23:06.000Z",
+      "eventsModifiedDate": "2026-09-23T00:23:06.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_purchase_ownership_on_write_routes_does_not_let_another_buyer_delete_the_purchase_from_the_mobile_library.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 166,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 110920,
+            "value": "<v5>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 110912,
+          "value": "<v73>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "7f752e17afb6423e5d6f40c994a1c62558aa744ecffd76604cc7efcfd7f7b960",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21",
+        "app/controllers/application_controller.rb:89"
+      ],
+      "scope": {
+        "id": 17,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "PUT",
+          "path_info": "<v13>",
+          "normalized_path_info": "/purchases/{id}/revoke_access",
+          "headers": {
+            "REQUEST_METHOD": "<v14>",
+            "SERVER_NAME": "<v15>",
+            "SERVER_PORT": "<int:v16>",
+            "SERVER_PROTOCOL": "<v17>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v13>",
+            "rack.url_scheme": "<v18>",
+            "HTTPS": "<v19>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v20>",
+            "rack.input": "<v21>",
+            "CONTENT_LENGTH": "<int:v22>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v23>",
+            "REQUEST_URI": "<v13>",
+            "HTTP_HOST": "<v24>",
+            "HTTP_ACCEPT": "<v25>",
+            "CONTENT_TYPE": "<v25>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v26>",
+            "action_dispatch.show_exceptions": "<v27>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v28>",
+            "action_dispatch.backtrace_cleaner": "<v29>",
+            "action_dispatch.key_generator": "<v30>",
+            "action_dispatch.http_auth_salt": "<v31>",
+            "action_dispatch.signed_cookie_salt": "<v32>",
+            "action_dispatch.encrypted_cookie_salt": "<v33>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v34>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v35>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v36>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v37>",
+            "action_dispatch.cookies_same_site_protection": "<v38>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v39>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v13>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v40>",
+            "appmap.handler.request.context": "<v41>"
+          }
+        }
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 166,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 110920,
+              "value": "<v5>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 110912,
+            "value": "<v73>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T06:44:44.000Z",
+      "eventsModifiedDate": "2026-09-21T18:48:27.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_purchase_ownership_on_write_routes_does_not_let_another_buyer_delete_the_purchase_from_the_mobile_library.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 121,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 109968,
+            "value": "<v8>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 109960,
+          "value": "<v75>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "bc6de1e4bb3e3d860996ba6c9b0046635f272781f1050de160ee152a15c9df93",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21"
+      ],
+      "scope": {
+        "id": 29,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "DELETE",
+          "path_info": "<v18>",
+          "normalized_path_info": "/mobile/purchases/{id}",
+          "headers": {
+            "REQUEST_METHOD": "<v19>",
+            "SERVER_NAME": "<v20>",
+            "SERVER_PORT": "<int:v21>",
+            "SERVER_PROTOCOL": "<v22>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v18>",
+            "rack.url_scheme": "<v23>",
+            "HTTPS": "<v24>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v25>",
+            "rack.input": "<v26>",
+            "CONTENT_LENGTH": "<int:v27>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v28>",
+            "REQUEST_URI": "<v18>",
+            "HTTP_HOST": "<v20>",
+            "HTTP_ACCEPT": "<v29>",
+            "CONTENT_TYPE": "<v29>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v30>",
+            "action_dispatch.show_exceptions": "<v31>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v32>",
+            "action_dispatch.backtrace_cleaner": "<v33>",
+            "action_dispatch.key_generator": "<v34>",
+            "action_dispatch.http_auth_salt": "<v35>",
+            "action_dispatch.signed_cookie_salt": "<v36>",
+            "action_dispatch.encrypted_cookie_salt": "<v37>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v38>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v39>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v40>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v41>",
+            "action_dispatch.cookies_same_site_protection": "<v42>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v43>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v18>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v44>",
+            "appmap.handler.request.context": "<v45>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v17>",
+            "object_id": 109288
+          },
+          {
+            "name": "mobile_token",
+            "class": "String",
+            "value": "<v17>",
+            "object_id": 109288
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 121,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 109968,
+              "value": "<v8>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 109960,
+            "value": "<v75>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-21T18:48:27.000Z",
+      "eventsModifiedDate": "2025-08-21T08:55:25.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_purchase_ownership_on_write_routes_lets_the_buyer_archive_a_purchase_in_the_mobile_library.appmap.json",
+      "checkId": "unauthenticated-encryption",
+      "ruleId": "unauthenticated-encryption",
+      "ruleTitle": "Unauthenticated encryption",
+      "event": {
+        "id": 434,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108744,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108736,
+          "value": "<v143>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "84b90b2090769cc51bdacf762eb46235904bbc581166f80e7db5fcc769690249",
+      "hash_v2": "30ec4e4a8d740e1f57bc42e02a33159b0beb70dfeeb461ec24d4d388776655df",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/models/purchase.rb:2910",
+        "app/controllers/api/mobile/purchases_controller.rb:58"
+      ],
+      "scope": {
+        "id": 39,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "POST",
+          "path_info": "<v24>",
+          "normalized_path_info": "/mobile/purchases/{id}/archive",
+          "headers": {
+            "REQUEST_METHOD": "<v25>",
+            "SERVER_NAME": "<v26>",
+            "SERVER_PORT": "<int:v27>",
+            "SERVER_PROTOCOL": "<v28>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v24>",
+            "rack.url_scheme": "<v29>",
+            "HTTPS": "<v30>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v31>",
+            "rack.input": "<v32>",
+            "CONTENT_LENGTH": "<int:v33>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v34>",
+            "REQUEST_URI": "<v24>",
+            "HTTP_HOST": "<v26>",
+            "HTTP_ACCEPT": "<v35>",
+            "CONTENT_TYPE": "<v35>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v36>",
+            "action_dispatch.show_exceptions": "<v37>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v38>",
+            "action_dispatch.backtrace_cleaner": "<v39>",
+            "action_dispatch.key_generator": "<v40>",
+            "action_dispatch.http_auth_salt": "<v41>",
+            "action_dispatch.signed_cookie_salt": "<v42>",
+            "action_dispatch.encrypted_cookie_salt": "<v43>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v44>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v45>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v46>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v47>",
+            "action_dispatch.cookies_same_site_protection": "<v48>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v49>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v24>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v50>",
+            "appmap.handler.request.context": "<v51>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v23>",
+            "object_id": 109288
+          },
+          {
+            "name": "mobile_token",
+            "class": "String",
+            "value": "<v23>",
+            "object_id": 109288
+          }
+        ]
+      },
+      "message": "Encryption is not authenticated",
+      "relatedEvents": [
+        {
+          "id": 434,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108744,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108736,
+            "value": "<v143>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T13:13:42.000Z",
+      "eventsModifiedDate": "2026-09-23T13:13:42.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_purchase_ownership_on_write_routes_lets_the_buyer_archive_a_purchase_in_the_mobile_library.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 147,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "decrypt",
+        "path": "OpenSSL::Cipher#decrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 107712,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 107704,
+          "value": "<v96>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "998cc078fb771e9354ca060c177c1574a232154640b3b5293a101d935ce77f50",
+      "hash_v2": "04769f0deda43506c0e07c62cccf502049e642185c9c8aa7b606ea918906b125",
+      "stack": [
+        "OpenSSL::Cipher#decrypt",
+        "app/modules/obfuscate_ids.rb:21"
+      ],
+      "scope": {
+        "id": 39,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "POST",
+          "path_info": "<v24>",
+          "normalized_path_info": "/mobile/purchases/{id}/archive",
+          "headers": {
+            "REQUEST_METHOD": "<v25>",
+            "SERVER_NAME": "<v26>",
+            "SERVER_PORT": "<int:v27>",
+            "SERVER_PROTOCOL": "<v28>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v24>",
+            "rack.url_scheme": "<v29>",
+            "HTTPS": "<v30>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v31>",
+            "rack.input": "<v32>",
+            "CONTENT_LENGTH": "<int:v33>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v34>",
+            "REQUEST_URI": "<v24>",
+            "HTTP_HOST": "<v26>",
+            "HTTP_ACCEPT": "<v35>",
+            "CONTENT_TYPE": "<v35>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v36>",
+            "action_dispatch.show_exceptions": "<v37>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v38>",
+            "action_dispatch.backtrace_cleaner": "<v39>",
+            "action_dispatch.key_generator": "<v40>",
+            "action_dispatch.http_auth_salt": "<v41>",
+            "action_dispatch.signed_cookie_salt": "<v42>",
+            "action_dispatch.encrypted_cookie_salt": "<v43>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v44>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v45>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v46>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v47>",
+            "action_dispatch.cookies_same_site_protection": "<v48>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v49>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v24>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v50>",
+            "appmap.handler.request.context": "<v51>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v23>",
+            "object_id": 109288
+          },
+          {
+            "name": "mobile_token",
+            "class": "String",
+            "value": "<v23>",
+            "object_id": 109288
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 147,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "decrypt",
+          "path": "OpenSSL::Cipher#decrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 107712,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 107704,
+            "value": "<v96>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T13:13:42.000Z",
+      "eventsModifiedDate": "2025-08-21T08:55:25.000Z"
+    },
+    {
+      "appMapFile": "tmp/scan-input/Probe_purchase_ownership_on_write_routes_lets_the_buyer_archive_a_purchase_in_the_mobile_library.appmap.json",
+      "checkId": "deprecated-crypto-algorithm",
+      "ruleId": "deprecated-crypto-algorithm",
+      "ruleTitle": "Deprecated cryptographic algorithm",
+      "event": {
+        "id": 434,
+        "event": "call",
+        "thread_id": 5512,
+        "defined_class": "OpenSSL::Cipher",
+        "method_id": "encrypt",
+        "path": "OpenSSL::Cipher#encrypt",
+        "static": false,
+        "parameters": [
+          {
+            "name": "arg",
+            "class": "Array",
+            "object_id": 108744,
+            "value": "<v12>",
+            "kind": "rest",
+            "size": 0
+          }
+        ],
+        "receiver": {
+          "class": "OpenSSL::Cipher",
+          "object_id": 108736,
+          "value": "<v143>",
+          "labels": [
+            "crypto.algorithm.AES-256-CBC"
+          ]
+        }
+      },
+      "hash": "e0db0343c72e7b85d769ba3a6564aabe48837f3e428e0a6cab798565705ee0b2",
+      "hash_v2": "bcc130938f776257fc5d150eb580e0940d96b487c352f045fb423e4c5f006493",
+      "stack": [
+        "OpenSSL::Cipher#encrypt",
+        "app/modules/obfuscate_ids.rb:11",
+        "app/modules/external_id.rb:6",
+        "app/models/purchase.rb:2910",
+        "app/controllers/api/mobile/purchases_controller.rb:58"
+      ],
+      "scope": {
+        "id": 39,
+        "event": "call",
+        "thread_id": 5512,
+        "http_server_request": {
+          "request_method": "POST",
+          "path_info": "<v24>",
+          "normalized_path_info": "/mobile/purchases/{id}/archive",
+          "headers": {
+            "REQUEST_METHOD": "<v25>",
+            "SERVER_NAME": "<v26>",
+            "SERVER_PORT": "<int:v27>",
+            "SERVER_PROTOCOL": "<v28>",
+            "QUERY_STRING": "",
+            "PATH_INFO": "<v24>",
+            "rack.url_scheme": "<v29>",
+            "HTTPS": "<v30>",
+            "SCRIPT_NAME": "",
+            "rack.errors": "<v31>",
+            "rack.input": "<v32>",
+            "CONTENT_LENGTH": "<int:v33>",
+            "rack.test": true,
+            "REMOTE_ADDR": "<v34>",
+            "REQUEST_URI": "<v24>",
+            "HTTP_HOST": "<v26>",
+            "HTTP_ACCEPT": "<v35>",
+            "CONTENT_TYPE": "<v35>",
+            "HTTP_COOKIE": "",
+            "action_dispatch.parameter_filter": [
+              "(?-mix:(?i:password)|(?i:cc_number)|(?i:number)|(?i:expiry_date)|(?i:cc_expiry)|(?i:cvc)|(?i:account_number)|(?i:account_number_repeated)|(?i:passphrase)|(?i:chargeable)|(?i:tax_id)|(?i:individual_tax_id)|(?i:business_tax_id)|(?i:ssn_first_three)|(?i:ssn_middle_two)|(?i:ssn_last_four)|(?i:access_token)|(?i:bearer_token)|(?i:mobile_token)|(?i:device_code)|(?i:user_code)|(?i:client_secret)|(?i:license_key)|(?-mix:^((?-mix:client_secret|authentication_token|access_token|refresh_token|code))$))"
+            ],
+            "action_dispatch.redirect_filter": [],
+            "action_dispatch.secret_key_base": "<hex:v36>",
+            "action_dispatch.show_exceptions": "<v37>",
+            "action_dispatch.show_detailed_exceptions": true,
+            "action_dispatch.log_rescued_responses": true,
+            "action_dispatch.debug_exception_log_level": 3,
+            "action_dispatch.logger": "<v38>",
+            "action_dispatch.backtrace_cleaner": "<v39>",
+            "action_dispatch.key_generator": "<v40>",
+            "action_dispatch.http_auth_salt": "<v41>",
+            "action_dispatch.signed_cookie_salt": "<v42>",
+            "action_dispatch.encrypted_cookie_salt": "<v43>",
+            "action_dispatch.encrypted_signed_cookie_salt": "<v44>",
+            "action_dispatch.authenticated_encrypted_cookie_salt": "<v45>",
+            "action_dispatch.use_authenticated_cookie_encryption": true,
+            "action_dispatch.encrypted_cookie_cipher": null,
+            "action_dispatch.signed_cookie_digest": null,
+            "action_dispatch.cookies_serializer": "<v46>",
+            "action_dispatch.cookies_digest": null,
+            "action_dispatch.cookies_rotations": "<v47>",
+            "action_dispatch.cookies_same_site_protection": "<v48>",
+            "action_dispatch.use_cookies_with_metadata": true,
+            "action_dispatch.content_security_policy": null,
+            "action_dispatch.content_security_policy_report_only": false,
+            "action_dispatch.content_security_policy_nonce_generator": null,
+            "action_dispatch.content_security_policy_nonce_directives": null,
+            "action_dispatch.permissions_policy": null,
+            "action_dispatch.routes": "<v49>",
+            "ROUTES_17832_SCRIPT_NAME": "",
+            "ORIGINAL_FULLPATH": "<v24>",
+            "ORIGINAL_SCRIPT_NAME": "",
+            "rack.request.cookie_hash": {},
+            "rack.request.cookie_string": "",
+            "RACK_MINI_PROFILER_ORIGINAL_SCRIPT_NAME": "",
+            "rack.cors": "<v50>",
+            "appmap.handler.request.context": "<v51>"
+          }
+        },
+        "message": [
+          {
+            "name": "access_token",
+            "class": "String",
+            "value": "<v23>",
+            "object_id": 109288
+          },
+          {
+            "name": "mobile_token",
+            "class": "String",
+            "value": "<v23>",
+            "object_id": 109288
+          }
+        ]
+      },
+      "message": "Deprecated crypto algorithm: AES-256-CBC",
+      "relatedEvents": [
+        {
+          "id": 434,
+          "event": "call",
+          "thread_id": 5512,
+          "defined_class": "OpenSSL::Cipher",
+          "method_id": "encrypt",
+          "path": "OpenSSL::Cipher#encrypt",
+          "static": false,
+          "parameters": [
+            {
+              "name": "arg",
+              "class": "Array",
+              "object_id": 108744,
+              "value": "<v12>",
+              "kind": "rest",
+              "size": 0
+            }
+          ],
+          "receiver": {
+            "class": "OpenSSL::Cipher",
+            "object_id": 108736,
+            "value": "<v143>",
+            "labels": [
+              "crypto.algorithm.AES-256-CBC"
+            ]
+          }
+        }
+      ],
+      "impactDomain": "Security",
+      "participatingEvents": {},
+      "scopeModifiedDate": "2026-09-23T13:13:42.000Z",
+      "eventsModifiedDate": "2026-09-23T13:13:42.000Z"
+    }
+  ],
+  "checks": [
+    {
+      "rule": {
+        "id": "authz-before-authn",
+        "title": "Authorization performed before authentication",
+        "labels": [
+          "security.authorization",
+          "security.authentication"
+        ],
+        "scope": "http_server_request",
+        "impactDomain": "Security",
+        "enumerateScope": false,
+        "references": {
+          "CWE-863": "https://cwe.mitre.org/data/definitions/863.html"
+        },
+        "description": "Determines when authorization logic is applied to a user identity that has not been properly verified. Because the the user's identity has not been verified yet, the outcome of the authorization check cannot be trusted. A malicious user might be able to get themselves authorized as a different user than they really are - or they may not be logged in at all.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#authz-before-authn"
+      },
+      "id": "authz-before-authn",
+      "options": {},
+      "scope": "http_server_request",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Security"
+    },
+    {
+      "rule": {
+        "id": "deprecated-crypto-algorithm",
+        "title": "Deprecated cryptographic algorithm",
+        "description": "---\nrule: deprecated-crypto-algorithm\nname: Deprecated crypto algorithm\ntitle: Deprecated cryptographic algorithm\nreferences:\n  A02:2021: https://owasp.org/Top10/A02_2021-Cryptographic_Failures/\nimpactDomain: Security\nlabels:\n  - crypto.encrypt\n  - crypto.decrypt\n  - crypto.digest\nscope: root\n---\n\nEnsure that cryptographic operations do not use deprecated algorithms.\n",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#deprecated-crypto-algorithm",
+        "labels": [
+          "crypto.encrypt",
+          "crypto.decrypt",
+          "crypto.digest"
+        ],
+        "scope": "root",
+        "enumerateScope": true,
+        "impactDomain": "Security",
+        "references": {
+          "A02:2021": "https://owasp.org/Top10/A02_2021-Cryptographic_Failures/"
+        }
+      },
+      "id": "deprecated-crypto-algorithm",
+      "options": {},
+      "scope": "root",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Security"
+    },
+    {
+      "rule": {
+        "id": "deserialization-of-untrusted-data",
+        "title": "Deserialization of untrusted data",
+        "labels": [
+          "deserialize.unsafe",
+          "deserialize.safe",
+          "deserialize.sanitize"
+        ],
+        "impactDomain": "Security",
+        "enumerateScope": false,
+        "scope": "http_server_request",
+        "references": {
+          "CWE-502": "https://cwe.mitre.org/data/definitions/502.html",
+          "Ruby Security": "https://docs.ruby-lang.org/en/3.0/doc/security_rdoc.html"
+        },
+        "description": "Finds occurrances of deserialization in which the mechanism employed is known to be unsafe, and the data comes from an untrusted source and hasn't passed through a sanitization mechanism.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#deserialization-of-untrusted-data"
+      },
+      "id": "deserialization-of-untrusted-data",
+      "options": {},
+      "scope": "http_server_request",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Security"
+    },
+    {
+      "rule": {
+        "id": "exec-of-untrusted-command",
+        "title": "Execution of untrusted system command",
+        "labels": [
+          "system.exec",
+          "system.exec.safe",
+          "system.exec.sanitize"
+        ],
+        "impactDomain": "Security",
+        "enumerateScope": false,
+        "references": {
+          "CWE-78": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "description": "Find occurrances of system command execution in which the command string is not guaranteed to be safe.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#exec-of-untrusted-command"
+      },
+      "id": "exec-of-untrusted-command",
+      "options": {},
+      "scope": "command",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Security"
+    },
+    {
+      "rule": {
+        "id": "http-500",
+        "title": "HTTP 500 status code",
+        "description": "Identifies when an HTTP server request has returned a 500 status code. HTTP 500 status code generally indicate an unanticipated problem in the backend that is not handled in a predictable way. 500 status codes are also hard for client code to handle, because they don't indicate any particular problem or suggest a solution.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#http-500",
+        "labels": [],
+        "scope": "http_server_request",
+        "enumerateScope": false,
+        "impactDomain": "Stability",
+        "references": {
+          "CWE-392": "https://cwe.mitre.org/data/definitions/392.html"
+        }
+      },
+      "id": "http-500",
+      "options": {},
+      "scope": "http_server_request",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Stability"
+    },
+    {
+      "rule": {
+        "id": "logout-without-session-reset",
+        "title": "Logout without session reset",
+        "scope": "http_server_request",
+        "labels": [
+          "http.session.clear",
+          "security.logout"
+        ],
+        "impactDomain": "Security",
+        "enumerateScope": false,
+        "references": {
+          "CWE-488": "https://cwe.mitre.org/data/definitions/488.html",
+          "OWASP - Session fixation": "https://owasp.org/www-community/attacks/Session_fixation",
+          "Ruby on Rails - Session fixation countermeasures": "https://guides.rubyonrails.org/security.html#session-fixation-countermeasures"
+        },
+        "description": "Determines when a user has been logged out from the application, but the session hasn't been cleared. When the session isn't cleared after logout, the session is vulnerable to a [session fixation attack](https://owasp.org/www-community/attacks/Session_fixation).",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#logout-without-session-reset"
+      },
+      "id": "logout-without-session-reset",
+      "options": {},
+      "scope": "http_server_request",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Security"
+    },
+    {
+      "rule": {
+        "id": "missing-content-type",
+        "title": "HTTP server request without a Content-Type header",
+        "scope": "http_server_request",
+        "impactDomain": "Stability",
+        "enumerateScope": false,
+        "description": "Finds HTTP server requests that don't provide a `Content-Type` header in the response.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#missing-content-type"
+      },
+      "id": "missing-content-type",
+      "options": {},
+      "scope": "http_server_request",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Stability"
+    },
+    {
+      "rule": {
+        "id": "n-plus-one-query",
+        "title": "N plus 1 SQL query",
+        "scope": "command",
+        "impactDomain": "Performance",
+        "enumerateScope": false,
+        "references": {
+          "CWE-1073": "https://cwe.mitre.org/data/definitions/1073.html"
+        },
+        "description": "Finds occurrences of a query being repeated within a loop.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#n-plus-one-query"
+      },
+      "id": "n-plus-one-query",
+      "options": {
+        "warningLimit": 5,
+        "errorLimit": 10
+      },
+      "scope": "command",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Performance"
+    },
+    {
+      "rule": {
+        "id": "secret-in-log",
+        "title": "Secret in log",
+        "labels": [
+          "secret",
+          "log"
+        ],
+        "scope": "root",
+        "impactDomain": "Security",
+        "enumerateScope": true,
+        "references": {
+          "CWE-532": "https://cwe.mitre.org/data/definitions/532.html"
+        },
+        "description": "Identifies when a known or assumed secret is written to a log. Logs are often transported into other systems that are treated with lesser security - such as backups. Therefore, secrets written into log files are more likely to be leaked or discovered by cyber-attackers.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#secret-in-log"
+      },
+      "id": "secret-in-log",
+      "options": {},
+      "scope": "root",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Security"
+    },
+    {
+      "rule": {
+        "id": "too-many-joins",
+        "title": "Too many joins",
+        "description": "Verifies that the number of joins in SQL queries does not exceed a threshold.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#too-many-joins",
+        "labels": [],
+        "enumerateScope": false,
+        "impactDomain": "Performance",
+        "references": {
+          "CWE-1049": "https://cwe.mitre.org/data/definitions/1049.html"
+        }
+      },
+      "id": "too-many-joins",
+      "options": {
+        "warningLimit": 5,
+        "excludeTables": [
+          {
+            "match": {},
+            "ignoreCase": false
+          },
+          {
+            "equal": "information_schema",
+            "ignoreCase": false
+          }
+        ]
+      },
+      "scope": "command",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Performance"
+    },
+    {
+      "rule": {
+        "id": "too-many-updates",
+        "title": "Too many SQL and RPC updates performed in one command",
+        "scope": "command",
+        "enumerateScope": false,
+        "impactDomain": "Maintainability",
+        "references": {
+          "CWE-1048": "https://cwe.mitre.org/data/definitions/1048.html"
+        },
+        "description": "Verifies that the number of SQL and RPC updates performed by a command does not exceed a threshold.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#too-many-updates"
+      },
+      "id": "too-many-updates",
+      "options": {
+        "warningLimit": 20
+      },
+      "scope": "command",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Maintainability"
+    },
+    {
+      "rule": {
+        "id": "unauthenticated-encryption",
+        "title": "Unauthenticated encryption",
+        "description": "Ensures that encryption operations use authenticated encryption.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#unauthenticated-encryption",
+        "labels": [
+          "crypto.encrypt",
+          "crypto.set_auth_data"
+        ],
+        "enumerateScope": true,
+        "impactDomain": "Security",
+        "references": {
+          "A02:2021": "https://owasp.org/Top10/A02_2021-Cryptographic_Failures/"
+        }
+      },
+      "id": "unauthenticated-encryption",
+      "options": {},
+      "scope": "command",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Security"
+    },
+    {
+      "rule": {
+        "id": "unfulfilled-promise",
+        "title": "Unfulfilled Promise",
+        "description": "Finds promises which have been created during the recording but have remained unfulfilled at the end.",
+        "enumerateScope": true
+      },
+      "id": "unfulfilled-promise",
+      "options": {},
+      "scope": "command",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": []
+    },
+    {
+      "rule": {
+        "id": "update-in-get-request",
+        "title": "Data update performed in GET or HEAD request",
+        "scope": "http_server_request",
+        "enumerateScope": true,
+        "labels": [
+          "audit"
+        ],
+        "impactDomain": "Maintainability",
+        "description": "Finds SQL updates that are performed in an HTTP server `GET` request.",
+        "url": "https://appland.com/docs/analysis/rules-reference.html#update-in-get-request"
+      },
+      "id": "update-in-get-request",
+      "options": {
+        "_queryInclude": [
+          {},
+          {}
+        ],
+        "_queryExclude": []
+      },
+      "scope": "http_server_request",
+      "includeScope": [],
+      "excludeScope": [],
+      "includeEvent": [],
+      "excludeEvent": [],
+      "impactDomain": "Maintainability"
+    }
+  ],
+  "summary": {
+    "numAppMaps": 17,
+    "numChecks": 238,
+    "rules": [
+      "authz-before-authn",
+      "deprecated-crypto-algorithm",
+      "deserialization-of-untrusted-data",
+      "exec-of-untrusted-command",
+      "http-500",
+      "logout-without-session-reset",
+      "missing-content-type",
+      "n-plus-one-query",
+      "secret-in-log",
+      "too-many-joins",
+      "too-many-updates",
+      "unauthenticated-encryption",
+      "unfulfilled-promise",
+      "update-in-get-request"
+    ],
+    "ruleLabels": [
+      "audit",
+      "crypto.decrypt",
+      "crypto.digest",
+      "crypto.encrypt",
+      "crypto.set_auth_data",
+      "deserialize.safe",
+      "deserialize.sanitize",
+      "deserialize.unsafe",
+      "http.session.clear",
+      "log",
+      "secret",
+      "security.authentication",
+      "security.authorization",
+      "security.logout",
+      "system.exec",
+      "system.exec.safe",
+      "system.exec.sanitize"
+    ],
+    "numFindings": 23,
+    "findingCountsByRule": {
+      "deprecated-crypto-algorithm": 16,
+      "unauthenticated-encryption": 6,
+      "update-in-get-request": 1
+    },
+    "findingCountsByImpactDomain": {
+      "Security": 22,
+      "Maintainability": 1
+    },
+    "appMapMetadata": {
+      "labels": [],
+      "apps": [
+        "gumroad"
+      ],
+      "clients": [
+        {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        }
+      ],
+      "frameworks": [
+        {
+          "name": "rails",
+          "version": "8.1.3.1"
+        },
+        {
+          "name": "rspec",
+          "version": "3.13.0"
+        }
+      ],
+      "git": [
+        {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "scan/e33840b",
+          "commit": "50ca8e6b5bb8b0c085195e2c309252574547ff43"
+        }
+      ],
+      "languages": [
+        {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        }
+      ],
+      "recorders": [
+        {
+          "name": "rspec",
+          "type": "tests"
+        }
+      ],
+      "testStatuses": [],
+      "exceptions": [
+        {
+          "class": "RSpec::Expectations::ExpectationNotMetError",
+          "message": "expected the response not to have status code :ok (200) but it did"
+        }
+      ]
+    }
+  }
+}

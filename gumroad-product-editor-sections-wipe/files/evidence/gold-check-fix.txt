@@ -1,0 +1,3 @@
+3 examples, 0 failures
+
+Checked 3 trace(s): suitable and stable across two recordings.

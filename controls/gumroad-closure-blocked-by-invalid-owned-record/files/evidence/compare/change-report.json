@@ -1,0 +1,363 @@
+{
+  "testFailures": [],
+  "newAppMaps": [],
+  "removedAppMaps": [],
+  "changedAppMaps": [
+    {
+      "appmap": "rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username",
+      "sequenceDiagramDiff": "rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username.diff.sequence.json"
+    }
+  ],
+  "sequenceDiagramDiff": {
+    "added function call `models#soft_delete_owned_records!`\n  changed SQL `SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ?` to SQL `SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`deleted_at` IS ?`\n  removed function call `concerns#constrain_max_purchase_count_within_range`\n  removed function call `models#set_unique_permalink`\n  removed function call `product#default_price_cents`\n    removed function call `product#buy_price_cents`\n      removed function call `models#buyable?`\n3 times:       removed loop\n  removed SQL `SELECT ? AS one FROM `links` WHERE `links`.`unique_permalink` = ? AND `links`.`id` != ? LIMIT ?`\n  removed function call `product#suggested_price_greater_than_price`\n  removed function call `models#custom_and_unique_permalink_uniqueness`\n    removed SQL `SELECT ? AS one FROM `links` WHERE `links`.`user_id` = ? AND `links`.`id` != ? AND `links`.`unique_permalink` IS ? LIMIT ?`\n  removed function call `models#free_trial_only_enabled_if_recurring_billing`\n  removed function call `base_price#price_must_be_within_range`\n    removed SQL `SELECT `prices`.`price_cents` FROM `prices` WHERE `prices`.`link_id` = ? AND `prices`.`deleted_at` IS ? AND `prices`.`currency` = ?`\n2 times:     removed function call `models#max_product_price`\n    removed function call `helpers#get_usd_cents`\n  removed function call `concerns#custom_view_content_button_text`\n2 times:     removed function call `concerns#json_data_for_attr`\n  removed function call `concerns#custom_receipt_text`\n3 times:   removed function call `models#published?`\n  removed function call `models#default_offer_code_must_be_valid`\n2 times:   removed function call `models#publishing?`\n  removed SQL `SELECT `product_installment_plans`.* FROM `product_installment_plans` WHERE `product_installment_plans`.`link_id` = ? AND `product_installment_plans`.`deleted_at` IS ? LIMIT ?`\n  removed function call `models#bank_name`\n    removed function call `models#bank_name`\n  changed SQL `SELECT `banks`.* FROM `banks` WHERE `banks`.`routing_number` = ? LIMIT ?` to SQL `UPDATE `bank_accounts` SET `bank_accounts`.`deleted_at` = ? WHERE `bank_accounts`.`id` = ?`\n  removed function call `models#routing_number`\n  added SQL `SELECT `custom_domains`.* FROM `custom_domains` WHERE `custom_domains`.`user_id` = ? AND `custom_domains`.`deleted_at` IS ? LIMIT ?`\n  changed function call `modules#routing_number_valid?` to function call `modules#deleted?` and changed to return void instead of boolean\n  changed function call `modules#routing_number_check_digit_valid?` to function call `modules#mark_deleted!`\n    changed SQL `UPDATE `bank_accounts` SET `bank_accounts`.`deleted_at` = ? WHERE `bank_accounts`.`id` = ?` to SQL `UPDATE `custom_domains` SET `custom_domains`.`deleted_at` = ? WHERE `custom_domains`.`id` = ?`\nadded SQL `SELECT `links`.`id` FROM `links` WHERE `links`.`user_id` = ?`\nremoved SQL `SELECT `custom_domains`.* FROM `custom_domains` WHERE `custom_domains`.`user_id` = ? AND `custom_domains`.`deleted_at` IS ? LIMIT ?`\nremoved function call `modules#deleted?`\nremoved function call `modules#mark_deleted!`\n  removed function call `concerns.before_validation`\n  removed function call `models#validate_domain_uniqueness`\n    removed function call `models.find_by_host`\n      removed SQL `SELECT `custom_domains`.* FROM `custom_domains` WHERE `custom_domains`.`deleted_at` IS ? AND `custom_domains`.`domain` = ? LIMIT ?`\n  removed function call `modules#deleted?`\n  removed function call `models#validate_domain_is_allowed`\n  removed SQL `UPDATE `custom_domains` SET `custom_domains`.`deleted_at` = ? WHERE `custom_domains`.`id` = ?`": [
+      "rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username"
+    ]
+  },
+  "appMapMetadata": {
+    "base": {
+      "rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/base-7889",
+          "commit": "4b841265060c4c57521ede9ad36e046b69b9bc02"
+        },
+        "name": "Gold trace: account closure soft-deletes the seller and the owned records and frees the username",
+        "source_location": "spec/gold_traces/account_closure_gold_trace_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/Gold_trace_product_deletion_soft-deletes_the_product_and_leaves_the_sibling_alive": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/base-7889",
+          "commit": "4b841265060c4c57521ede9ad36e046b69b9bc02"
+        },
+        "name": "Gold trace: product deletion soft-deletes the product and leaves the sibling alive",
+        "source_location": "spec/gold_traces/product_deletion_gold_trace_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/Gold_trace_refund_refunds_a_successful_purchase_and_moves_the_seller_balance": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/base-7889",
+          "commit": "4b841265060c4c57521ede9ad36e046b69b9bc02"
+        },
+        "name": "Gold trace: refund refunds a successful purchase and moves the seller balance",
+        "source_location": "spec/gold_traces/refund_gold_trace_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/License_key_lookup_emails_only_the_queried_product_s_license_key_when_the_product_name_is_given": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/base-7889",
+          "commit": "4b841265060c4c57521ede9ad36e046b69b9bc02"
+        },
+        "name": "License key lookup emails only the queried product's license key when the product name is given",
+        "source_location": "spec/requests/license_key_lookup_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    },
+    "head": {
+      "rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/head-7889",
+          "commit": "c0f9b492cad470e7c801f8a782a64ff8004dc635"
+        },
+        "name": "Gold trace: account closure soft-deletes the seller and the owned records and frees the username",
+        "source_location": "spec/gold_traces/account_closure_gold_trace_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/Gold_trace_product_deletion_soft-deletes_the_product_and_leaves_the_sibling_alive": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/head-7889",
+          "commit": "c0f9b492cad470e7c801f8a782a64ff8004dc635"
+        },
+        "name": "Gold trace: product deletion soft-deletes the product and leaves the sibling alive",
+        "source_location": "spec/gold_traces/product_deletion_gold_trace_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/Gold_trace_refund_refunds_a_successful_purchase_and_moves_the_seller_balance": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/head-7889",
+          "commit": "c0f9b492cad470e7c801f8a782a64ff8004dc635"
+        },
+        "name": "Gold trace: refund refunds a successful purchase and moves the seller balance",
+        "source_location": "spec/gold_traces/refund_gold_trace_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/License_key_lookup_emails_only_the_queried_product_s_license_key_when_the_product_name_is_given": {
+        "app": "gumroad",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.3"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.0"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/antiwork/gumroad.git",
+          "branch": "appmap/head-7889",
+          "commit": "c0f9b492cad470e7c801f8a782a64ff8004dc635"
+        },
+        "name": "License key lookup emails only the queried product's license key when the product name is given",
+        "source_location": "spec/requests/license_key_lookup_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    }
+  },
+  "findingDiff": {
+    "new": [],
+    "resolved": []
+  },
+  "sqlDiff": {
+    "newQueries": [
+      {
+        "query": "SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`deleted_at` IS ?",
+        "appmaps": [
+          "rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username"
+        ],
+        "sourceLocations": []
+      }
+    ],
+    "removedQueries": [
+      "SELECT `banks`.* FROM `banks` WHERE `banks`.`routing_number` = ? LIMIT ?",
+      "SELECT `custom_domains`.* FROM `custom_domains` WHERE `custom_domains`.`deleted_at` IS ? AND `custom_domains`.`domain` = ? LIMIT ?",
+      "SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ?"
+    ],
+    "newTables": [],
+    "removedTables": [
+      "banks"
+    ]
+  },
+  "apiDiff": {
+    "breakingDifferencesFound": false,
+    "nonBreakingDifferences": [],
+    "unclassifiedDifferences": []
+  }
+}

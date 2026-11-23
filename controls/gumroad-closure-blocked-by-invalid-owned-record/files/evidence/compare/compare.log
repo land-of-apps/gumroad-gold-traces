@@ -1,0 +1,15 @@
+Archiving base (4 gold trace(s))...
+Archiving head (4 gold trace(s))...
+Comparing...
+Base: 7cb356ac6 = 7cb356ac6 gold traces: baselines for license lookup, refund, account closure, product deletion (4 gold traces)
+Head: b81c196b0 = b81c196b0 gold traces: baselines for license lookup, refund, account closure, product deletion (4 gold traces)
+
+Traces: 1 changed, 0 new, 0 removed.
+  changed  rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username  (diff/rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username.diff.sequence.json)
+SQL: 1 new queries, 3 removed; tables -banks.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Change report: /home/ubuntu/gumroad-7889-evidence/review-ws/out/report/change-report.json
+Diff diagrams: /home/ubuntu/gumroad-7889-evidence/review-ws/out/report/diff
+Source diff:   git diff 7cb356ac6..b81c196b0

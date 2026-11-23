@@ -1,0 +1,10 @@
+Traces: 1 changed, 1 new, 0 removed.
+  changed  rspec/Gold_trace_download_page_writes_records_a_consumption_event_for_the_download_page  (diff/rspec/Gold_trace_download_page_writes_records_a_consumption_event_for_the_download_page.diff.sequence.json)
+  new      rspec/Gold_trace_download_page_writes_refuses_a_consumption_event_whose_purchase_id_is_not_the_url_redirect_s_purchase
+SQL: 1 new queries, 0 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Change report: /home/ubuntu/gumroad-7928-evidence/review-ws-fix/out/report/change-report.json
+Diff diagrams: /home/ubuntu/gumroad-7928-evidence/review-ws-fix/out/report/diff
+Source diff:   git diff ddba3206d..c7489f034

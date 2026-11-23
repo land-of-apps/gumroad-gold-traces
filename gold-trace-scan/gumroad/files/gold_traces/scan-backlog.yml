@@ -1,0 +1,309 @@
+# appmap-scan backlog for antiwork/gumroad at e33840b. Ranked by
+# score = weight x (test_gap + observability_gap + churn), see score.json.
+# Intent statements were written before the matching recordings were opened.
+schema_version: 1
+revision: e33840b
+budget: 12
+pass_2_budget: 12
+scored_at: 2026-09-25
+
+behaviors:
+  - id: content-delivery-refund-show
+    component: content-delivery
+    behavior: A refunded purchase is refused on the download page route.
+    class: R1.1 check present on one route, absent on a sibling
+    entry_point: GET /r/:id
+    source: app/controllers/url_redirects_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: refuses the file download page for a refunded purchase
+    status: covered
+    covered_by: refuses the file download page for a refunded purchase
+    covered_on: 2026-09-25
+  - id: content-delivery-refund-smil
+    component: content-delivery
+    behavior: A refunded purchase is refused on the streaming manifest route.
+    class: R1.1 check present on one route, absent on a sibling
+    entry_point: GET /r/:id/:product_file_id/stream.smil
+    source: app/controllers/url_redirects_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: refuses the streaming manifest for a refunded purchase
+    status: covered
+    covered_by: refuses the streaming manifest for a refunded purchase
+    covered_on: 2026-09-25
+  - id: content-delivery-refund-media-urls
+    component: content-delivery
+    behavior: A refunded purchase is refused on the media urls route.
+    class: R1.1 check present on one route, absent on a sibling
+    entry_point: GET /media_urls/:id
+    source: app/controllers/url_redirects_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: refuses the media urls for a refunded purchase
+    status: covered
+    covered_by: refuses the media urls for a refunded purchase
+    covered_on: 2026-09-25
+  - id: api-v2-revoke-own
+    component: api-v2
+    behavior: A seller token with edit_sales revokes access to the seller's own sale.
+    class: positive control for R1.1 and R1.14
+    entry_point: PUT /api/v2/sales/:id/revoke_access
+    source: app/controllers/api/v2/sales_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: revokes access to the seller's own sale with the edit_sales scope
+    status: covered
+    covered_by: revokes access to the seller's own sale with the edit_sales scope
+    covered_on: 2026-09-25
+  - id: api-v2-revoke-other-seller
+    component: api-v2
+    behavior: A token for another seller cannot revoke access to the sale.
+    class: R1.1 ownership check
+    entry_point: PUT /api/v2/sales/:id/revoke_access
+    source: app/controllers/api/v2/sales_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not revoke access to another seller's sale
+    status: covered
+    covered_by: does not revoke access to another seller's sale
+    covered_on: 2026-09-25
+  - id: api-v2-revoke-wrong-scope
+    component: api-v2
+    behavior: A view_sales token cannot revoke access.
+    class: R1.19 scope check before a state change
+    entry_point: PUT /api/v2/sales/:id/revoke_access
+    source: app/controllers/api/v2/sales_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not revoke access with a token that only carries view_sales
+    status: covered
+    covered_by: does not revoke access with a token that only carries view_sales
+    covered_on: 2026-09-25
+  - id: mobile-archive-own
+    component: mobile-api
+    behavior: The buyer archives a purchase in the mobile library.
+    class: positive control for R1.1
+    entry_point: POST /mobile/purchases/:id/archive
+    source: app/controllers/api/mobile/purchases_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: lets the buyer archive a purchase in the mobile library
+    status: covered
+    covered_by: lets the buyer archive a purchase in the mobile library
+    covered_on: 2026-09-25
+  - id: mobile-destroy-other-buyer
+    component: mobile-api
+    behavior: Another buyer cannot delete the purchase from the mobile library.
+    class: R1.1 ownership check
+    entry_point: DELETE /mobile/purchases/:id
+    source: app/controllers/api/mobile/purchases_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not let another buyer delete the purchase from the mobile library
+    status: covered
+    covered_by: does not let another buyer delete the purchase from the mobile library
+    covered_on: 2026-09-25
+  - id: seller-revoke-other-seller
+    component: customer-management
+    behavior: Another seller cannot revoke access to the sale from the dashboard.
+    class: R1.1 ownership check
+    entry_point: PUT /purchases/:id/revoke_access
+    source: app/controllers/purchases_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not let another seller revoke access to the sale
+    status: covered
+    covered_by: does not let another seller revoke access to the sale
+    covered_on: 2026-09-25
+  - id: admin-suspend-with-token
+    component: admin
+    behavior: A valid admin bearer token suspends a user for fraud.
+    class: positive control for R1.19
+    entry_point: POST /internal/admin/users/suspend_for_fraud
+    source: app/controllers/api/internal/admin/users_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: suspends a user for fraud with a valid admin token
+    status: covered
+    covered_by: suspends a user for fraud with a valid admin token
+    covered_on: 2026-09-25
+  - id: admin-suspend-without-token
+    component: admin
+    behavior: No admin write happens without a bearer token.
+    class: R1.19 authentication frame before a state change
+    entry_point: POST /internal/admin/users/suspend_for_fraud
+    source: app/controllers/api/internal/admin/users_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not suspend a user without an admin token
+    status: covered
+    covered_by: does not suspend a user without an admin token
+    covered_on: 2026-09-25
+  - id: discount-update-other-seller
+    component: offer-codes
+    behavior: Another seller cannot edit a discount.
+    class: R1.1 ownership check
+    entry_point: PUT /checkout/discounts/:id
+    source: app/controllers/checkout/discounts_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not let another seller rename a discount
+    status: covered
+    covered_by: does not let another seller rename a discount
+    covered_on: 2026-09-25
+
+  # Pass 2 (2026-09-25, budget 12). Intent statements written before any recording was opened.
+  - id: compliance-owner-update
+    component: settings-profile
+    behavior: The account owner updates their compliance info and the old row is replaced by a new alive row in one transaction.
+    class: positive control for R3.5 and R2.2
+    entry_point: PUT /settings/payments
+    source: app/services/update_user_compliance_info.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: replaces the owner's compliance info with a new alive row
+    status: covered
+    covered_by: replaces the owner's compliance info with a new alive row
+    covered_on: 2026-09-25
+  - id: compliance-marketing-refused
+    component: settings-profile
+    behavior: A marketing team member acting for the seller cannot update the seller's compliance info.
+    class: R1.1 check present on one route, absent on a sibling
+    entry_point: PUT /settings/payments
+    source: app/services/update_user_compliance_info.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not let a marketing team member update compliance info
+    status: covered
+    covered_by: does not let a marketing team member update compliance info
+    covered_on: 2026-09-25
+  - id: api-v2-user-show
+    component: api-v2
+    behavior: A token with view_public reads the resource owner.
+    class: positive control for R1.24
+    entry_point: GET /api/v2/user
+    source: app/controllers/api/v2/users_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: shows the resource owner with a view_public token
+    status: covered
+    covered_by: shows the resource owner with a view_public token
+    covered_on: 2026-09-25
+  - id: api-v2-user-update
+    component: api-v2
+    behavior: A token with edit_profile updates the resource owner's name.
+    class: positive control for R1.1
+    entry_point: PUT /api/v2/user
+    source: app/controllers/api/v2/users_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: updates the resource owner's name with an edit_profile token
+    status: covered
+    covered_by: updates the resource owner's name with an edit_profile token
+    covered_on: 2026-09-25
+  - id: api-v2-user-update-wrong-scope
+    component: api-v2
+    behavior: A token that only carries view_public cannot update the resource owner.
+    class: R1.1 check present on one route, absent on a sibling
+    entry_point: PUT /api/v2/user
+    source: app/controllers/api/v2/users_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not update the resource owner with a view_public token
+    status: covered
+    covered_by: does not update the resource owner with a view_public token
+    covered_on: 2026-09-25
+  - id: admin-payouts-pause
+    component: admin
+    behavior: A valid admin token pauses a seller's payouts and records the reason.
+    class: positive control for R3.5 and R1.19
+    entry_point: POST /internal/admin/payouts/pause
+    source: app/controllers/api/internal/admin/payouts_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: pauses payouts with a valid admin token and records the reason
+    status: covered
+    covered_by: pauses payouts with a valid admin token and records the reason
+    covered_on: 2026-09-25
+  - id: admin-payouts-pause-without-token
+    component: admin
+    behavior: Without an admin token payouts are not paused.
+    class: R1.19 state-changing handler with no authentication frame
+    entry_point: POST /internal/admin/payouts/pause
+    source: app/controllers/api/internal/admin/payouts_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not pause payouts without an admin token
+    status: covered
+    covered_by: does not pause payouts without an admin token
+    covered_on: 2026-09-25
+    note: evidence only, discover reported no new coverage beyond admin-suspend-without-token
+  - id: team-invite-owner
+    component: team
+    behavior: The account owner invites a new member and one invitation row is written.
+    class: positive control for R3.2
+    entry_point: POST /settings/team/invitations.json
+    source: app/controllers/settings/team/invitations_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: lets the owner invite a new team member
+    status: covered
+    covered_by: lets the owner invite a new team member
+    covered_on: 2026-09-25
+  - id: team-invite-marketing-refused
+    component: team
+    behavior: A marketing team member acting for the seller cannot invite members.
+    class: R1.1 check present on one route, absent on a sibling
+    entry_point: POST /settings/team/invitations.json
+    source: app/controllers/settings/team/invitations_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not let a marketing team member invite
+    status: covered
+    covered_by: does not let a marketing team member invite
+    covered_on: 2026-09-25
+  - id: team-invite-accept
+    component: team
+    behavior: The invitee accepts and a membership is created while the invitation is marked accepted in one transaction.
+    class: positive control for R3.5
+    entry_point: GET /settings/team/invitations/:id/accept
+    source: app/controllers/settings/team/invitations_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: creates the membership when the invitee accepts
+    status: covered
+    covered_by: creates the membership when the invitee accepts
+    covered_on: 2026-09-25
+  - id: two-factor-login-valid
+    component: auth
+    behavior: A password login for a 2FA user stops at the challenge and a valid token completes sign in.
+    class: positive control for R1.21
+    entry_point: POST /login then POST /two-factor
+    source: app/controllers/two_factor_authentication_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: signs in after the password step with a valid token
+    status: covered
+    covered_by: signs in after the password step with a valid token
+    covered_on: 2026-09-25
+  - id: two-factor-login-invalid
+    component: auth
+    behavior: A wrong token after the password step does not sign the user in.
+    class: R1.21 repeated failing authentication reaches credential comparison
+    entry_point: POST /login then POST /two-factor
+    source: app/controllers/two_factor_authentication_controller.rb
+    score: 18
+    first_seen: 2026-09-25
+    probe: does not sign in with a wrong token
+    status: covered
+    covered_by: does not sign in with a wrong token
+    covered_on: 2026-09-25
+
+not_reached:
+  - source: app/presenters/checkout/stripe_payment_presenter.rb
+    reason: needs a live Stripe intent, out of budget
+  - source: app/services/checkout/buyer_currency_eligibility.rb
+    reason: pure function, no route, out of budget
+  - source: license lookup gold trace
+    reason: nondeterministic recording, removed from the baseline

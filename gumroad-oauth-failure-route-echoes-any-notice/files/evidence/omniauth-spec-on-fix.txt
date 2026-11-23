@@ -1,0 +1,66 @@
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-8157-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+Run options: exclude {benchmark: true}
+User::OmniauthCallbacksController: 2026-10-06T20:36:05.385Z pid=88461 tid=1tl9 INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+F...................................................................... [5.29s]
+
+
+Failures:
+
+  1) User::OmniauthCallbacksController#stripe_connect when referer is payments settings throws error if stripe account is from an unsupported country
+     Failure/Error: post :stripe_connect
+
+     AbstractController::ActionNotFound:
+       Could not find devise mapping for path "/users/auth/stripe_connect/callback".
+       This may happen for two reasons:
+
+       1) You forgot to wrap your route inside the scope block. For example:
+
+         devise_scope :user do
+           get "/some/route" => "some_devise_controller"
+         end
+
+       2) You are testing a Devise controller bypassing the router.
+          If so, you can explicitly tell Devise which mapping to use:
+
+          @request.env["devise.mapping"] = Devise.mappings[:user]
+     # ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:89:in 'block (4 levels) in <main>'
+     # ./spec/spec_helper.rb:454:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:426:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:425:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:418:in 'block (2 levels) in <top (required)>'
+
+Top 10 slowest examples (2.72 seconds, 50.9% of total time):
+  User::OmniauthCallbacksController#stripe_connect when referer is signup associates past purchases with the same email to the new user
+    0.59847 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:162
+  User::OmniauthCallbacksController#twitter linking account updates the Twitter OAuth credentials on account creation
+    0.36988 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:441
+  User::OmniauthCallbacksController#stripe_connect when referer is payments settings starts a connect flow for the seller when the team admin has a Stripe account
+    0.3663 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:108
+  User::OmniauthCallbacksController#stripe_connect when referer is payments settings throws error if stripe account is from an unsupported country
+    0.34197 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:84
+  User::OmniauthCallbacksController#apple associates past purchases with the same email to the new user
+    0.27889 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:253
+  User::OmniauthCallbacksController#stripe_connect when referer is login creates user if none exists
+    0.19181 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:36
+  User::OmniauthCallbacksController#twitter linking account clears a recorded read-only X reason so the seller can post after reconnecting
+    0.16844 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:423
+  User::OmniauthCallbacksController#stripe_connect when referer is login does not sign in an existing user that only shares the Stripe account email
+    0.14781 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:67
+  User::OmniauthCallbacksController#stripe_connect when referer is signup signs in directly when user has email
+    0.13125 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:58
+  User::OmniauthCallbacksController#stripe_connect when referer is signup does not sign in an existing user that only shares the Stripe account email
+    0.12463 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:67
+
+Finished in 5.35 seconds (files took 3.38 seconds to load)
+71 examples, 1 failure
+
+Failed examples:
+
+rspec ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:84 # User::OmniauthCallbacksController#stripe_connect when referer is payments settings throws error if stripe account is from an unsupported country
+

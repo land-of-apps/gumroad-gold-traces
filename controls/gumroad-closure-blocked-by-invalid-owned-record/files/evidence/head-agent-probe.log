@@ -1,0 +1,69 @@
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-head/config/boot.rb:18)
+Run options: exclude {benchmark: true}
+Account closure and owned records: 2026-09-23T22:33:13.821Z pid=26541 tid=mjx INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-head/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-head/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-head/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-head/config/routes.rb:591)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+close: {status: 200, success: true, message: nil}
+user: {deleted: true, banned: false} username="1563876444884"
+live={deleted: true, purchase_disabled: false, banned: false} disabled={deleted: true, purchase_disabled: true, banned: false} banned={deleted: true, purchase_disabled: false, banned: true} old={deleted: true, purchase_disabled: false, banned: false} invalid={deleted: true, purchase_disabled: false, banned: false}
+sections: products=[] featured=nil
+post={deleted: true} bank={deleted: true} domain={deleted: true}
+jobs: ["CreateStripeApplePayDomainWorker(14)", "DeleteProductFilesArchivesWorker(50,)", "DeleteProductFilesArchivesWorker(51,)", "DeleteProductFilesArchivesWorker(52,)", "DeleteProductFilesArchivesWorker(54,)", "DeleteProductFilesWorker(50)", "DeleteProductFilesWorker(51)", "DeleteProductFilesWorker(52)", "DeleteProductFilesWorker(54)", "DeleteProductRichContentWorker(50)", "DeleteProductRichContentWorker(51)", "DeleteProductRichContentWorker(52)", "DeleteProductRichContentWorker(54)", "DeleteStripeApplePayDomainWorker(14,closingseller.test.gumroad.com:31337)", "DeleteWishlistProductsJob(50)", "DeleteWishlistProductsJob(51)", "DeleteWishlistProductsJob(52)", "DeleteWishlistProductsJob(54)", "ElasticsearchIndexerWorker(update,{\"record_id\" => 9, \"class_name\" => \"Installment\", \"fields\" => [\"deleted_at\"]})", "ElasticsearchIndexerWorker(update,{\"record_id\" => 9, \"class_name\" => \"Installment\", \"fields\" => [\"deleted_at\"]})", "InvalidateProductCacheWorker(50)", "InvalidateProductCacheWorker(50)", "InvalidateProductCacheWorker(51)", "InvalidateProductCacheWorker(51)", "InvalidateProductCacheWorker(52)", "InvalidateProductCacheWorker(52)", "InvalidateProductCacheWorker(53)", "InvalidateProductCacheWorker(53)", "InvalidateProductCacheWorker(54)", "InvalidateProductCacheWorker(54)", "SubmitToIndexnowJob(50)", "SubmitToIndexnowJob(51)", "SubmitToIndexnowJob(52)", "SubmitToIndexnowJob(54)"]
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+product page: 404
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+profile by old username: 404
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+custom domain root: 404 location=nil
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+product page wanted: 404
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+purchase attempt: 404 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, 
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+close: {status: 200, success: true, message: nil}
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+GET /api/v2/user: 200 {"name" => "Seller", "email" => "edgaraa79fbdb_3@gumroad.com", "user_id" => "WgMb5iQ7XGC0YGU0IkGl4Q=="}
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+GET /api/v2/products: 200 count=0 names=[]
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+GET /api/v2/sales: 200 {"success" => true}
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+POST /api/v2/products: 200 success=false message="The property '#/default_product_sort' value \"obsolete\" did not match one of the following values: page_layout, newest, highest_rated, most_reviewed, price_asc, price_desc" published=
+created row: id=59 name="" deleted=true draft=false alive_count=0
+token still usable: true jobs: ["CreateStripeApplePayDomainWorker(15)", "CreateStripeApplePayDomainWorker(16)", "DeleteProductFilesArchivesWorker(55,)", "DeleteProductFilesArchivesWorker(56,)", "DeleteProductFilesArchivesWorker(57,)", "DeleteProductFilesArchivesWorker(59,)", "DeleteProductFilesWorker(55)", "DeleteProductFilesWorker(56)", "DeleteProductFilesWorker(57)", "DeleteProductFilesWorker(59)", "DeleteProductRichContentWorker(55)", "DeleteProductRichContentWorker(56)", "DeleteProductRichContentWorker(57)", "DeleteProductRichContentWorker(59)", "DeleteStripeApplePayDomainWorker(15,closingseller.test.gumroad.com:31337)", "DeleteWishlistProductsJob(55)", "DeleteWishlistProductsJob(56)", "DeleteWishlistProductsJob(57)", "DeleteWishlistProductsJob(59)", "ElasticsearchIndexerWorker(update,{\"record_id\" => 10, \"class_name\" => \"Installment\", \"fields\" => [\"deleted_at\"]})", "ElasticsearchIndexerWorker(update,{\"record_id\" => 10, \"class_name\" => \"Installment\", \"fields\" => [\"deleted_at\"]})", "InvalidateProductCacheWorker(55)", "InvalidateProductCacheWorker(55)", "InvalidateProductCacheWorker(56)", "InvalidateProductCacheWorker(56)", "InvalidateProductCacheWorker(57)", "InvalidateProductCacheWorker(57)", "InvalidateProductCacheWorker(58)", "InvalidateProductCacheWorker(58)", "InvalidateProductCacheWorker(59)", "InvalidateProductCacheWorker(59)", "SubmitToIndexnowJob(55)", "SubmitToIndexnowJob(56)", "SubmitToIndexnowJob(57)", "SubmitToIndexnowJob(59)"]
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+API create: 200 success=false message="The property '#/default_product_sort' value \"obsolete\" did not match one of the following values: page_layout, newest, highest_rated, most_reviewed, price_asc, price_desc"
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+UI create: 302 location="/products/new" alert=nil
+products created: 0, section shown_products=[61, 65]
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+API create with the section repaired: 200 success=true created=1
+. [14.69s]
+
+
+Top 3 slowest examples (14.69 seconds, 98.7% of total time):
+  Account closure and owned records A: closing a seller with every kind of owned record, then the public pages
+    12.31 seconds 
+  Account closure and owned records B: a third-party OAuth token issued before closure, used after closure
+    1.25 seconds 
+  Account closure and owned records C: a seller who has not closed, with the same invalid profile section, creates a product
+    1.13 seconds 
+
+Finished in 14.88 seconds (files took 6.24 seconds to load)
+3 examples, 0 failures
+
+exit=0

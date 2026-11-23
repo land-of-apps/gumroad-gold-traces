@@ -1,0 +1,7 @@
+probe creator_email+charge_amount: {status: 500, count: nil, ids: []}
+probe creator_email+purchase_date: {status: 500, count: nil, ids: []}
+probe controls: {creator_email: {status: 200, count: 1}, charge_amount: {status: 200, count: 1}, purchase_date: {status: 200, count: 1}, no_token: 401}
+     Failure/Error: expect(r).to include(status: 200, count: 1)
+     Failure/Error: expect(r).to include(status: 200, count: 1)
+3 examples, 2 failures
+recordings: 0

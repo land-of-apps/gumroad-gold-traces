@@ -1,0 +1,10 @@
+== base
+Checked 2 trace(s): suitable and stable across two recordings.
+No baseline runs a code object matching 'MarketingActionsController' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'doorkeeper_authorize!' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'Marketing::XApi' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+== head
+Checked 2 trace(s): suitable and stable across two recordings.
+No baseline runs a code object matching 'MarketingActionsController' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'doorkeeper_authorize!' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'Marketing::XApi' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.

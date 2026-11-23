@@ -1,0 +1,50 @@
+== Pending_email_change_re-submitted_admin_API_re-submitting_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it.appmap.json
+User::DeviseInternal#confirmation_required?
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_token`, `reset_password_sent_at`, `remember_created_at`, `sign_in_count`
+User::DeviseInternal#confirmation_required?
+User::DeviseInternal#confirmation_required?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP POST <v82>
+  -> 200
+HTTP POST <v195>
+  Api::Internal::Admin::UsersController#update_email
+    Devise.friendly_token
+      <- String <v225>
+    SQL UPDATE `users` SET `users`.`confirmation_token` = ?, `users`.`confirmation_sent_at` = ? WHERE `users`.`id` = ?
+    User::AsyncDeviseNotification#send_devise_notification
+      <- MailDeliveryJob <v229>
+    User::AsyncDeviseNotification#send_devise_notification
+      <- MailDeliveryJob <v233>
+    <- String <v236>
+  -> 200
+HTTP GET <v267>
+  ConfirmationsController#show
+    SQL SELECT `users`.* FROM `users` WHERE `users`.`confirmation_token` = ? ORDER BY `users`.`id` ASC LIMIT ?
+    <- Integer <int:v291>
+  -> 302
+== Pending_email_change_re-submitted_Settings_re-saving_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it.appmap.json
+HTTP GET <v7>
+  User::DeviseInternal#active_for_authentication?
+    <- TrueClass true
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in_at` = ?, `users`.`last_sign_in_at` = ?, `users`.`current_sign_in_ip
+  -> 200
+HTTP PUT <v7>
+  User::DeviseInternal#active_for_authentication?
+    <- TrueClass true
+  Settings::MainController#update
+    Devise.friendly_token
+      <- String <v400>
+    SQL UPDATE `users` SET `users`.`updated_at` = ?, `users`.`confirmation_token` = ?, `users`.`confirmation_sent_at` = ? WHERE `users`.`id` = ?
+    User::AsyncDeviseNotification#send_devise_notification
+      <- MailDeliveryJob <v404>
+    User::AsyncDeviseNotification#send_devise_notification
+      <- MailDeliveryJob <v408>
+    <- Integer <int:v415>
+  -> 303
+HTTP GET <v448>
+  ConfirmationsController#show
+    SQL SELECT `users`.* FROM `users` WHERE `users`.`confirmation_token` = ? ORDER BY `users`.`id` ASC LIMIT ?
+    <- Integer <int:v471>
+  -> 302

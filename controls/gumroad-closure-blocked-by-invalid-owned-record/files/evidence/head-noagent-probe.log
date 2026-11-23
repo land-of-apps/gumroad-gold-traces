@@ -1,0 +1,54 @@
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-head/config/boot.rb:18)
+Run options: exclude {benchmark: true}
+Account closure and owned records: 2026-09-23T22:35:04.255Z pid=27476 tid=p1w INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-head/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-head/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-head/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-head/config/routes.rb:591)
+close: {status: 200, success: true, message: nil}
+user: {deleted: true, banned: false} username="1189310336827"
+live={deleted: true, purchase_disabled: false, banned: false} disabled={deleted: true, purchase_disabled: true, banned: false} banned={deleted: true, purchase_disabled: false, banned: true} old={deleted: true, purchase_disabled: false, banned: false} invalid={deleted: true, purchase_disabled: false, banned: false}
+sections: products=[] featured=nil
+post={deleted: true} bank={deleted: true} domain={deleted: true}
+jobs: ["CreateStripeApplePayDomainWorker(24)", "DeleteProductFilesArchivesWorker(88,)", "DeleteProductFilesArchivesWorker(89,)", "DeleteProductFilesArchivesWorker(90,)", "DeleteProductFilesArchivesWorker(92,)", "DeleteProductFilesWorker(88)", "DeleteProductFilesWorker(89)", "DeleteProductFilesWorker(90)", "DeleteProductFilesWorker(92)", "DeleteProductRichContentWorker(88)", "DeleteProductRichContentWorker(89)", "DeleteProductRichContentWorker(90)", "DeleteProductRichContentWorker(92)", "DeleteStripeApplePayDomainWorker(24,closingseller.test.gumroad.com:31337)", "DeleteWishlistProductsJob(88)", "DeleteWishlistProductsJob(89)", "DeleteWishlistProductsJob(90)", "DeleteWishlistProductsJob(92)", "ElasticsearchIndexerWorker(update,{\"record_id\" => 15, \"class_name\" => \"Installment\", \"fields\" => [\"deleted_at\"]})", "ElasticsearchIndexerWorker(update,{\"record_id\" => 15, \"class_name\" => \"Installment\", \"fields\" => [\"deleted_at\"]})", "InvalidateProductCacheWorker(88)", "InvalidateProductCacheWorker(88)", "InvalidateProductCacheWorker(89)", "InvalidateProductCacheWorker(89)", "InvalidateProductCacheWorker(90)", "InvalidateProductCacheWorker(90)", "InvalidateProductCacheWorker(91)", "InvalidateProductCacheWorker(91)", "InvalidateProductCacheWorker(92)", "InvalidateProductCacheWorker(92)", "SubmitToIndexnowJob(88)", "SubmitToIndexnowJob(89)", "SubmitToIndexnowJob(90)", "SubmitToIndexnowJob(92)"]
+product page: 404
+profile by old username: 404
+custom domain root: 404 location=nil
+product page wanted: 404
+purchase attempt: 404 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, 
+.close: {status: 200, success: true, message: nil}
+GET /api/v2/user: 200 {"name" => "Seller", "email" => "edgarb1d0bd60_3@gumroad.com", "user_id" => "Zg3ix1NcNleHNLikjyJAMw=="}
+GET /api/v2/products: 200 count=0 names=[]
+GET /api/v2/sales: 200 {"success" => true}
+POST /api/v2/products: 200 success=false message="The property '#/default_product_sort' value \"obsolete\" did not match one of the following values: page_layout, newest, highest_rated, most_reviewed, price_asc, price_desc" published=
+created row: id=97 name="" deleted=true draft=false alive_count=0
+token still usable: true jobs: ["CreateStripeApplePayDomainWorker(25)", "CreateStripeApplePayDomainWorker(26)", "DeleteProductFilesArchivesWorker(93,)", "DeleteProductFilesArchivesWorker(94,)", "DeleteProductFilesArchivesWorker(95,)", "DeleteProductFilesArchivesWorker(97,)", "DeleteProductFilesWorker(93)", "DeleteProductFilesWorker(94)", "DeleteProductFilesWorker(95)", "DeleteProductFilesWorker(97)", "DeleteProductRichContentWorker(93)", "DeleteProductRichContentWorker(94)", "DeleteProductRichContentWorker(95)", "DeleteProductRichContentWorker(97)", "DeleteStripeApplePayDomainWorker(25,closingseller.test.gumroad.com:31337)", "DeleteWishlistProductsJob(93)", "DeleteWishlistProductsJob(94)", "DeleteWishlistProductsJob(95)", "DeleteWishlistProductsJob(97)", "ElasticsearchIndexerWorker(update,{\"record_id\" => 16, \"class_name\" => \"Installment\", \"fields\" => [\"deleted_at\"]})", "ElasticsearchIndexerWorker(update,{\"record_id\" => 16, \"class_name\" => \"Installment\", \"fields\" => [\"deleted_at\"]})", "InvalidateProductCacheWorker(93)", "InvalidateProductCacheWorker(93)", "InvalidateProductCacheWorker(94)", "InvalidateProductCacheWorker(94)", "InvalidateProductCacheWorker(95)", "InvalidateProductCacheWorker(95)", "InvalidateProductCacheWorker(96)", "InvalidateProductCacheWorker(96)", "InvalidateProductCacheWorker(97)", "InvalidateProductCacheWorker(97)", "SubmitToIndexnowJob(93)", "SubmitToIndexnowJob(94)", "SubmitToIndexnowJob(95)", "SubmitToIndexnowJob(97)"]
+.API create: 200 success=false message="The property '#/default_product_sort' value \"obsolete\" did not match one of the following values: page_layout, newest, highest_rated, most_reviewed, price_asc, price_desc"
+UI create: 302 location="/products/new" alert=nil
+products created: 0, section shown_products=[99, 103]
+API create with the section repaired: 200 success=true created=1
+. [5.12s]
+
+
+Top 3 slowest examples (5.11 seconds, 98.1% of total time):
+  Account closure and owned records A: closing a seller with every kind of owned record, then the public pages
+    3.98 seconds ./spec/gold_traces/account_closure_owned_records_probe_spec.rb:63
+  Account closure and owned records B: a third-party OAuth token issued before closure, used after closure
+    0.59038 seconds ./spec/gold_traces/account_closure_owned_records_probe_spec.rb:93
+  Account closure and owned records C: a seller who has not closed, with the same invalid profile section, creates a product
+    0.54588 seconds ./spec/gold_traces/account_closure_owned_records_probe_spec.rb:118
+
+Finished in 5.21 seconds (files took 3.42 seconds to load)
+3 examples, 0 failures
+

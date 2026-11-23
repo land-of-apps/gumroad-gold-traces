@@ -1,0 +1,9 @@
+     1.1) Failure/Error: expect(response.parsed_body["product"]["id"]).to eq(live.external_id)
+            Expected "xDXaNVAD6ICVpA8aJFpmcw==" to eq "wpaOwJCtb4Dh9z4J0tmS9w==".
+     1.2) Failure/Error: expect(response.parsed_body["product"]["name"]).to eq("New course")
+            Expected "Old course" to eq "New course".
+     2.1) Failure/Error: expect(live.reload.name).to eq("Renamed course")
+            Expected "New course" to eq "Renamed course".
+     2.2) Failure/Error: expect(deleted.reload.name).to eq("Old course")
+            Expected "Renamed course" to eq "Old course".
+3 examples, 2 failures

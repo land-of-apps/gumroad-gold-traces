@@ -1,0 +1,20 @@
+appmap mcp listening on stdio
+{
+  "rows": [
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 277,
+      "fqid": "app/services/UpdateUserComplianceInfo#process",
+      "defined_class": "UpdateUserComplianceInfo",
+      "method_id": "process",
+      "path": "app/services/update_user_compliance_info.rb",
+      "lineno": 84,
+      "elapsed_ms": 627.1889110000757,
+      "parameters_json": null,
+      "return_value": "<v98>"
+    }
+  ],
+  "total": 1,
+  "limit": 50,
+  "offset": 0
+}

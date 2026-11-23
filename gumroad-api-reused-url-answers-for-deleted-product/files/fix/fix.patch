@@ -1,0 +1,18 @@
+diff --git a/app/controllers/api/v2/base_controller.rb b/app/controllers/api/v2/base_controller.rb
+index 57cdbf467..c3cc92475 100644
+--- a/app/controllers/api/v2/base_controller.rb
++++ b/app/controllers/api/v2/base_controller.rb
+@@ -36,7 +36,12 @@ class Api::V2::BaseController < ApplicationController
+ 
+     def fetch_product
+       products = current_resource_owner.links
+-      @product = products.find_by_external_id(params[:link_id]) || products.find_by(unique_permalink: params[:link_id]) || error_with_object(:product, nil)
++      # A live product may hold a deleted product's unique_permalink as its custom_permalink, so a
++      # visible match by either permalink wins over the raw unique_permalink lookup.
++      @product = products.find_by_external_id(params[:link_id]) ||
++        products.visible.by_general_permalink(params[:link_id]).order(created_at: :asc, id: :asc).first ||
++        products.find_by(unique_permalink: params[:link_id]) ||
++        error_with_object(:product, nil)
+     end
+ 
+     def render_response(success, result = {})

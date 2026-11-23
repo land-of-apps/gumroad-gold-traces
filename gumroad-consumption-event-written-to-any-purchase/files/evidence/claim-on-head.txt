@@ -1,0 +1,17 @@
+Failures:
+
+  1) Gold trace: download page writes refuses a consumption event whose purchase_id is not the url_redirect's purchase
+     Failure/Error: expect(response.parsed_body["success"]).to be(false)
+       Expected true to equal false.
+
+Top 1 slowest examples (6.75 seconds, 97.8% of total time):
+  Gold trace: download page writes refuses a consumption event whose purchase_id is not the url_redirect's purchase
+    6.75 seconds 
+
+Finished in 6.9 seconds (files took 6.51 seconds to load)
+1 example, 1 failure
+
+Failed examples:
+
+rspec ./spec/gold_traces/download_page_writes_gold_trace_spec.rb[1:3] # Gold trace: download page writes refuses a consumption event whose purchase_id is not the url_redirect's purchase
+

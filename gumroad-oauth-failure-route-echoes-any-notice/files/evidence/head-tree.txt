@@ -1,0 +1,29 @@
+== OAuth_failure_route_hit_without_a_strategy_a_bare_request_is_sent_to_login.appmap.json
+HTTP GET /users/auth/failure
+  User::OmniauthCallbacksController#failure
+    ActionController::Instrumentation#redirect_to
+      <- Integer <int:v74>
+    <- Integer <int:v74>
+  -> 302 http://127.0.0.1/login
+== OAuth_failure_route_hit_without_a_strategy_a_real_Stripe_Connect_failure_still_carries_its_error_description_to_payments_settings.appmap.json
+HTTP GET /users/auth/failure
+  User::OmniauthCallbacksController#failure
+    ActionController::Instrumentation#redirect_to
+      <- Integer <int:v56>
+    <- Integer <int:v56>
+  -> 302 http://127.0.0.1/settings/payments
+== OAuth_failure_route_hit_without_a_strategy_a_request_carrying_only_an_error_description_is_sent_to_login_and_the_text_is_not_shown.appmap.json
+HTTP GET /users/auth/failure
+  User::OmniauthCallbacksController#failure
+    ActionController::Instrumentation#redirect_to
+      <- Integer <int:v61>
+    <- Integer <int:v61>
+  -> 302 http://127.0.0.1/settings/payments
+== OAuth_failure_route_hit_without_a_strategy_a_request_carrying_only_the_async_Twitter_state_is_sent_to_login_not_a_blank_self-closing_page.appmap.json
+HTTP GET /users/auth/failure
+  User::OmniauthCallbacksController#failure
+    ActionController::Renderers#render_to_body
+      app_views_layouts_shared__flash_html_erb.render
+      <- ActiveSupport::SafeBuffer <v110>
+    <- ActiveSupport::SafeBuffer <v110>
+  -> 200

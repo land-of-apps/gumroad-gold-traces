@@ -1,0 +1,16 @@
+Archiving base (5 gold trace(s))...
+Archiving head (7 gold trace(s))...
+Comparing...
+Base: appmap-head-8162 = cfeb391fa gold traces: HEAD baselines (the two finding examples fail on HEAD and are not blessed) (5 gold traces)
+Head: appmap-fix-8162 = 4b6e29931 goldtrace: fix traces (7 gold traces)
+
+Traces: 0 changed, 2 new, 0 removed.
+  new      rspec/Products_API_by_a_reused_slug_shows_the_live_product_for_its_own_custom_permalink
+  new      rspec/Products_API_by_a_reused_slug_updates_the_live_product_not_the_deleted_one_by_that_permalink
+SQL: 18 new queries, 0 removed; tables +offer_codes, +offer_codes_excluded_products, +payments.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 4 new, 0 resolved.
+
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   git diff cfeb391fa..4b6e29931

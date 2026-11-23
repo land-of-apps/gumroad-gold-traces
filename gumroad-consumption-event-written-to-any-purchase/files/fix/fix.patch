@@ -1,0 +1,62 @@
+diff --git a/app/controllers/concerns/create_consumption_event.rb b/app/controllers/concerns/create_consumption_event.rb
+index cd6fc4a62..8ad8f7792 100644
+--- a/app/controllers/concerns/create_consumption_event.rb
++++ b/app/controllers/concerns/create_consumption_event.rb
+@@ -5,16 +5,21 @@ module CreateConsumptionEvent
+     def create_consumption_event!(params)
+       return false if params[:url_redirect_id].blank? || ConsumptionEvent::EVENT_TYPES.exclude?(params[:event_type])
+ 
+-      url_redirect_id = ObfuscateIds.decrypt(params[:url_redirect_id])
++      url_redirect = UrlRedirect.find_by(id: ObfuscateIds.decrypt(params[:url_redirect_id]))
++      return false if url_redirect.nil?
++
++      # The purchase is the url_redirect's; a caller-supplied purchase_id may only agree with it.
++      purchase_id = url_redirect.purchase_id
++      return false if params[:purchase_id].present? && ObfuscateIds.decrypt(params[:purchase_id]) != purchase_id
++
+       product_file_id = ObfuscateIds.decrypt(params[:product_file_id]) if params[:product_file_id].present?
+-      purchase_id = params[:purchase_id].present? ? ObfuscateIds.decrypt(params[:purchase_id]) : UrlRedirect.find(url_redirect_id)&.purchase_id
+       product_id = Purchase.find_by(id: purchase_id)&.link_id
+       consumed_at = params[:consumed_at].present? ? Time.zone.parse(params[:consumed_at]) : Time.current
+ 
+       ConsumptionEvent.create_event!(
+         event_type: params[:event_type],
+         platform: params[:platform],
+-        url_redirect_id:,
++        url_redirect_id: url_redirect.id,
+         product_file_id:,
+         purchase_id:,
+         product_id:,
+diff --git a/gold_traces/manifest.yaml b/gold_traces/manifest.yaml
+index 6d6916ec6..12c54b334 100644
+--- a/gold_traces/manifest.yaml
++++ b/gold_traces/manifest.yaml
+@@ -57,3 +57,9 @@ entries:
+     test_name: records a consumption event for the download page
+     appmap_path: rspec/Gold_trace_download_page_writes_records_a_consumption_event_for_the_download_page.appmap.json
+     summary: POST /consumption_analytics from the download page; CreateConsumptionEvent decrypts the ids, ConsumptionEvent row, and the dispute access log that reads it. Added for coverage (covers found no baseline running ConsumptionAnalyticsController or the dispute evidence service).
++
++  - feature: consumption-analytics
++    test_file: spec/gold_traces/download_page_writes_gold_trace_spec.rb
++    test_name: refuses a consumption event whose purchase_id is not the url_redirect's purchase
++    appmap_path: rspec/Gold_trace_download_page_writes_refuses_a_consumption_event_whose_purchase_id_is_not_the_url_redirect_s_purchase.appmap.json
++    summary: POST /consumption_analytics naming another buyer's purchase with a url_redirect that is not that purchase's; no consumption_events row, the dispute access log stays empty. Claim for the finding of the 7928 review.
+diff --git a/spec/gold_traces/download_page_writes_gold_trace_spec.rb b/spec/gold_traces/download_page_writes_gold_trace_spec.rb
+index cbe816b1f..be6ec9f48 100644
+--- a/spec/gold_traces/download_page_writes_gold_trace_spec.rb
++++ b/spec/gold_traces/download_page_writes_gold_trace_spec.rb
+@@ -29,4 +29,14 @@ describe "Gold trace: download page writes", :freeze_time, type: :request do
+     expect(ConsumptionEvent.where(purchase_id: @purchase.id).pluck(:event_type)).to eq(["download"])
+     expect(DisputeEvidence::GenerateAccessActivityLogsService.perform(@purchase)).to include("accessed the product 1 time")
+   end
++
++  it "refuses a consumption event whose purchase_id is not the url_redirect's purchase" do
++    stranger_url_redirect = create(:url_redirect, purchase: create(:purchase, link: @product), link: @product)
++
++    post "/consumption_analytics", params: { event_type: "download", url_redirect_id: stranger_url_redirect.external_id, purchase_id: @purchase.external_id, platform: "web" }, as: :json
++
++    expect(response.parsed_body["success"]).to be(false)
++    expect(ConsumptionEvent.where(purchase_id: @purchase.id)).to be_empty
++    expect(DisputeEvidence::GenerateAccessActivityLogsService.perform(@purchase)).to be_nil
++  end
+ end

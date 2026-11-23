@@ -1,0 +1,4 @@
+probe collaborator edit page: {status: 200, files: ["shared-chapter.pdf"]}
+probe collaborator picker fetch: {status: 200, files: ["shared-chapter.pdf"]}
+probe controls: {owner: {status: 200, files: ["OWNER-PRIVATE-ledger.pdf", "shared-chapter.pdf"]}, collaborator_on_other_product: 404, stranger: 404}
+3 examples, 0 failures

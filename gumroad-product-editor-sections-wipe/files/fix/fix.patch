@@ -1,0 +1,24 @@
+diff --git a/app/controllers/links_controller.rb b/app/controllers/links_controller.rb
+index 4f6c29e9a..43065dd57 100644
+--- a/app/controllers/links_controller.rb
++++ b/app/controllers/links_controller.rb
+@@ -840,11 +840,17 @@ class LinksController < ApplicationController
+ 
+   def update_sections
+     authorize @product
++    section_ids = Array(params[:sections]).map { ObfuscateIds.decrypt(_1) }
++    return head :unprocessable_entity if section_ids.any?(&:nil?)
++
+     ActiveRecord::Base.transaction do
+-      @product.sections = Array(params[:sections]).map! { ObfuscateIds.decrypt(_1) }
++      @product.lock!
++      return head :unprocessable_entity if (section_ids - @product.seller_profile_sections.pluck(:id)).any?
++
++      @product.sections = section_ids
+       @product.main_section_index = params[:main_section_index].to_i
+       @product.save!
+-      @product.seller_profile_sections.where.not(id: @product.sections).destroy_all
++      @product.seller_profile_sections.where.not(id: section_ids).destroy_all
+     end
+   end
+ 

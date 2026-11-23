@@ -1,0 +1,17 @@
+note: AppMap CLI 3.203.0 shows a block that moved to another caller as a removal plus an addition; 3.204.0 or later reports it as a move. Update @appland/appmap.
+Archiving base (2 AppMap(s))...
+Archiving head (2 AppMap(s))...
+Comparing...
+Base: appmap/base-7784 = efbe809e7 gold traces: baseline recordings and closed staff account probe (base) (2 gold traces)
+Head: appmap/head-7784 = 1314efeb9 gold traces: baseline recordings and closed staff account probe (head) (2 gold traces)
+
+Traces: 0 changed, 0 new, 0 removed.
+SQL: 0 new queries, 0 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Command:       node /home/ubuntu/skills-release/appmap-review/assets/review.mjs compare --base appmap/base-7784 --head appmap/head-7784 --dir gold_traces
+Run in:        /home/ubuntu/repos/gumroad-7784-head
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   git diff efbe809e7..1314efeb9

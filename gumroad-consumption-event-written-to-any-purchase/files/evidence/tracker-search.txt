@@ -1,0 +1,63 @@
+Search date 2026-09-24 UTC, gh search issues / gh search prs on antiwork/gumroad (issues are disabled upstream, every issue query returns [] for that reason).
+Review commit date: see CLAIM.md.
+
+## consumption_analytics
+[{"closedAt":"2026-04-24T18:01:04Z","createdAt":"2026-04-24T00:40:06Z","number":4727,"state":"merged","title":"Fix reviews not loading on custom domains"},{"closedAt":"2026-07-14T20:14:25Z","createdAt":"2026-07-11T15:03:05Z","number":5812,"state":"merged","title":"First-class Pages (profile as the home page)"},{"closedAt":"2026-05-25T09:02:15Z","createdAt":"2026-05-25T08:17:48Z","number":5267,"state":"closed","title":"Drop /mobile_minimum_version requirement from :account to :mobile_api"},{"closedAt":"2025-11-18T17:24:11Z","createdAt":"2025-11-14T20:21:32Z","number":2026,"state":"closed","title":"Implement per-page view analytics for multi-page content (#1833)"}]
+
+## consumption event
+[{"closedAt":"2026-08-02T10:10:21Z","createdAt":"2026-08-01T21:05:12Z","number":6806,"state":"merged","title":"Put the download log back in a bundle sale's chargeback evidence"},{"closedAt":"2026-08-02T13:59:39Z","createdAt":"2026-08-02T13:49:49Z","number":6843,"state":"merged","title":"Submit the most recent access records in chargeback evidence, not the oldest"},{"closedAt":"2026-08-12T11:09:43Z","createdAt":"2026-08-12T06:49:03Z","number":7200,"state":"closed","title":"Handle missing files on direct buyer downloads"},{"closedAt":"2026-08-02T13:29:42Z","createdAt":"2026-08-02T13:20:55Z","number":6841,"state":"merged","title":"Pin the bundle dispute access log byte-exactly"},{"closedAt":"2026-08-02T14:43:46Z","createdAt":"2026-08-02T14:29:42Z","number":6846,"state":"merged","title":"Enforce entitlement checks on the mobile download and stream API"},{"closedAt":"2026-08-02T13:31:06Z","createdAt":"2026-08-02T10:57:52Z","number":6836,"state":"merged","title":"Let a transferred membership's owner open its earlier renewals"},{"closedAt":"2026-02-13T20:07:22Z","createdAt":"2026-02-13T17:09:21Z","number":3576,"state":"closed","title":"Inertia migrate: URL redirect video stream page"},{"closedAt":"2026-02-11T01:51:46Z","createdAt":"2026-02-10T18:38:33Z","number":3489,"state":"closed","title":"feat(stream): Migrate video stream page to Inertia"},{"closedAt":"2026-02-14T00:47:13Z","createdAt":"2026-02-14T00:19:15Z","number":3583,"state":"merged","title":"Ec/migrate download page to in
+## ConsumptionEvent
+[{"closedAt":"2026-08-02T13:59:39Z","createdAt":"2026-08-02T13:49:49Z","number":6843,"state":"merged","title":"Submit the most recent access records in chargeback evidence, not the oldest"},{"closedAt":"2026-08-02T10:10:21Z","createdAt":"2026-08-01T21:05:12Z","number":6806,"state":"merged","title":"Put the download log back in a bundle sale's chargeback evidence"},{"closedAt":"2026-08-02T14:43:46Z","createdAt":"2026-08-02T14:29:42Z","number":6846,"state":"merged","title":"Enforce entitlement checks on the mobile download and stream API"},{"closedAt":"2025-11-18T17:24:11Z","createdAt":"2025-11-14T20:21:32Z","number":2026,"state":"closed","title":"Implement per-page view analytics for multi-page content (#1833)"},{"closedAt":"2025-10-10T19:57:42Z","createdAt":"2025-10-10T18:36:21Z","number":1622,"state":"closed","title":"feat: Add customer download counts in the Customers dashboard drawer"},{"closedAt":"2025-10-13T17:38:00Z","createdAt":"2025-10-10T13:22:45Z","number":1615,"state":"closed","title":"feat: Add customer download counts in dashboard drawer"}]
+
+## ConsumptionAnalyticsController
+[{"closedAt":"2026-04-07T14:56:55Z","createdAt":"2026-04-06T18:08:26Z","number":4333,"state":"merged","title":"Allow suspended users to view most of the app"},{"closedAt":"2026-04-16T20:38:19Z","createdAt":"2026-04-16T18:06:19Z","number":4548,"state":"closed","title":"Block fraud-suspended users from logging in (revert #4520)"},{"closedAt":"2026-02-20T01:11:48Z","createdAt":"2026-02-13T08:16:50Z","number":3558,"state":"merged","title":"Allow suspended for TOS users to access Tax Center and Customer page"}]
+
+## CreateConsumptionEvent
+[{"closedAt":"2025-11-18T17:24:11Z","createdAt":"2025-11-14T20:21:32Z","number":2026,"state":"closed","title":"Implement per-page view analytics for multi-page content (#1833)"}]
+
+## dispute evidence access log
+[{"closedAt":"2026-08-02T13:29:42Z","createdAt":"2026-08-02T13:20:55Z","number":6841,"state":"merged","title":"Pin the bundle dispute access log byte-exactly"},{"closedAt":"2026-08-03T00:28:28Z","createdAt":"2026-08-02T21:53:54Z","number":6880,"state":"merged","title":"Fix the objective dispute-evidence defects: shipping slots, access log, source selection, idempotency"}]
+
+## GenerateAccessActivityLogsService
+[{"closedAt":"2026-08-04T21:40:10Z","createdAt":"2026-08-04T20:13:59Z","number":7043,"state":"merged","title":"Fix: dispute evidence could claim receipt opened before delivered"},{"closedAt":"2026-08-02T10:10:21Z","createdAt":"2026-08-01T21:05:12Z","number":6806,"state":"merged","title":"Put the download log back in a bundle sale's chargeback evidence"},{"closedAt":"2026-08-02T13:59:39Z","createdAt":"2026-08-02T13:49:49Z","number":6843,"state":"merged","title":"Submit the most recent access records in chargeback evidence, not the oldest"},{"closedAt":"2026-08-02T13:29:42Z","createdAt":"2026-08-02T13:20:55Z","number":6841,"state":"merged","title":"Pin the bundle dispute access log byte-exactly"},{"closedAt":"2026-08-04T04:38:28Z","createdAt":"2026-07-31T21:19:36Z","number":6741,"state":"merged","title":"Keep each receipt send on its own row so a resend stops erasing delivery history"},{"closedAt":"2026-08-03T00:28:28Z","createdAt":"2026-08-02T21:53:54Z","number":6880,"state":"merged","title":"Fix the objective dispute-evidence defects: shipping slots, access log, source selection, idempotency"}]
+
+## purchase_id unauthenticated
+[{"closedAt":"2026-09-08T14:22:36Z","createdAt":"2026-09-07T17:37:14Z","number":7529,"state":"merged","title":"Require signed-in purchaser for Discord join/leave"}]
+
+## fabricated access
+[]
+
+## url_redirect_id purchase_id mismatch
+[]
+
+## issues: consumption_analytics
+[]
+
+## issues: consumption event
+[]
+
+## issues: ConsumptionEvent
+[]
+
+## issues: dispute evidence access log
+[]
+
+## issues: fabricated access
+[]
+
+## issues: purchase_id spoof
+[]
+
+## issues: url_redirect_id purchase_id
+[]
+
+## git log on the analytics files
+cbe43b832 2025-04-03 Initial commit
+## 6846 diff touches
+787c50615 2026-08-02 Enforce entitlement checks on the mobile download and stream API (#6846)
+
+ .../api/mobile/url_redirects_controller.rb         |  20 +++-
+ config/initializers/rack_attack.rb                 |   9 ++
+ .../api/mobile/url_redirects_controller_spec.rb    | 121 +++++++++++++++++++++
+ spec/requests/rack_attack_spec.rb                  |  40 +++++++
+ 4 files changed, 189 insertions(+), 1 deletion(-)

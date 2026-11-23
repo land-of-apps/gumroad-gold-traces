@@ -1,0 +1,184 @@
+appmap mcp listening on stdio
+{
+  "rows": [
+    {
+      "method": "PUT",
+      "route": "/api/v2/sales/{id}/revoke_access",
+      "count": 3,
+      "avg_ms": 214.91194633335908,
+      "p95_ms": 613.6997659999679,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "",
+      "count": 2,
+      "avg_ms": 837.7272980000612,
+      "p95_ms": 952.8408390000322,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/login",
+      "count": 2,
+      "avg_ms": 72.26256449996526,
+      "p95_ms": 120.83409899992148,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/sellers/switch",
+      "count": 2,
+      "avg_ms": 29.539034000094944,
+      "p95_ms": 31.747782000138614,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/settings/team/invitations.:format",
+      "count": 2,
+      "avg_ms": 79.03208049992827,
+      "p95_ms": 136.59706899989033,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/two-factor",
+      "count": 2,
+      "avg_ms": 44.595482499971695,
+      "p95_ms": 71.7983719998756,
+      "err_pct": 0
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v2/user",
+      "count": 2,
+      "avg_ms": 101.31556049987012,
+      "p95_ms": 120.17092599990065,
+      "err_pct": 0
+    },
+    {
+      "method": "PUT",
+      "route": "/settings/payments",
+      "count": 2,
+      "avg_ms": 799.5346790000895,
+      "p95_ms": 1565.2270269999917,
+      "err_pct": 0
+    },
+    {
+      "method": "DELETE",
+      "route": "/links/{id}",
+      "count": 1,
+      "avg_ms": 911.1327159999973,
+      "p95_ms": 911.1327159999973,
+      "err_pct": 0
+    },
+    {
+      "method": "DELETE",
+      "route": "/mobile/purchases/{id}",
+      "count": 1,
+      "avg_ms": 19.95260799992593,
+      "p95_ms": 19.95260799992593,
+      "err_pct": 0
+    },
+    {
+      "method": "GET",
+      "route": "/media_urls/{id}",
+      "count": 1,
+      "avg_ms": 106.21882200007349,
+      "p95_ms": 106.21882200007349,
+      "err_pct": 0
+    },
+    {
+      "method": "GET",
+      "route": "/r/{id}",
+      "count": 1,
+      "avg_ms": 1018.2512530000167,
+      "p95_ms": 1018.2512530000167,
+      "err_pct": 0
+    },
+    {
+      "method": "GET",
+      "route": "/r/{id}/{product_file_id}/stream.smil",
+      "count": 1,
+      "avg_ms": 331.59584199995606,
+      "p95_ms": 331.59584199995606,
+      "err_pct": 0
+    },
+    {
+      "method": "GET",
+      "route": "/settings/team/invitations/{id}/accept",
+      "count": 1,
+      "avg_ms": 648.6386199999288,
+      "p95_ms": 648.6386199999288,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/consumption_analytics",
+      "count": 1,
+      "avg_ms": 42.718917000001966,
+      "p95_ms": 42.718917000001966,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/internal/admin/payouts/pause",
+      "count": 1,
+      "avg_ms": 160.94118299997717,
+      "p95_ms": 160.94118299997717,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/internal/admin/users/suspend_for_fraud",
+      "count": 1,
+      "avg_ms": 42.75110499997936,
+      "p95_ms": 42.75110499997936,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/mobile/purchases/{id}/archive",
+      "count": 1,
+      "avg_ms": 525.2022259999194,
+      "p95_ms": 525.2022259999194,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/purchase_custom_fields",
+      "count": 1,
+      "avg_ms": 269.79114299999196,
+      "p95_ms": 269.79114299999196,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/users/deactivate",
+      "count": 1,
+      "avg_ms": 652.3768180000218,
+      "p95_ms": 652.3768180000218,
+      "err_pct": 0
+    },
+    {
+      "method": "PUT",
+      "route": "/checkout/discounts/{id}",
+      "count": 1,
+      "avg_ms": 212.40392100003191,
+      "p95_ms": 212.40392100003191,
+      "err_pct": 0
+    },
+    {
+      "method": "PUT",
+      "route": "/purchases/{id}/revoke_access",
+      "count": 1,
+      "avg_ms": 61.57870399999865,
+      "p95_ms": 61.57870399999865,
+      "err_pct": 0
+    }
+  ],
+  "total": 22,
+  "limit": 80,
+  "offset": 0
+}

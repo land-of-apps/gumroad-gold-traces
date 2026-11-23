@@ -1,0 +1,12 @@
+Gold trace: download page writes records a consumption event for the download page | 89 ConsumptionAnalyticsController create | SHOW FULL FIELDS FROM `consumption_events`
+Gold trace: download page writes records a consumption event for the download page | 142 ConsumptionEvent create_event! | INSERT INTO `consumption_events` (`product_file_id`, `url_re
+Gold trace: download page writes records a consumption event for the download page | 163 null null | SELECT `consumption_events`.`event_type` FROM `consumption_e
+Gold trace: download page writes records a consumption event for the download page | 188 DisputeEvidence::GenerateAccessActivityLogsService perform | SELECT ? AS one FROM `consumption_events` WHERE `consumption
+Gold trace: download page writes records a consumption event for the download page | 190 DisputeEvidence::GenerateAccessActivityLogsService perform | SELECT COUNT(*) FROM `consumption_events` WHERE `consumption
+Gold trace: download page writes records a consumption event for the download page | 192 DisputeEvidence::GenerateAccessActivityLogsService perform | SELECT `consumption_events`.* FROM `consumption_events` WHER
+Gold trace: download page writes records a consumption event for the download page | 206 DisputeEvidence::GenerateAccessActivityLogsService perform | SELECT `consumption_events`.* FROM `consumption_events` WHER
+Probe: content delivery after refund refuses the streaming manifest for a refunded purchas | 164 null null | SHOW FULL FIELDS FROM `consumption_events`
+Probe: content delivery after refund refuses the streaming manifest for a refunded purchas | 169 ConsumptionEvent create_event! | SELECT column_name
+FROM information_schema.statistics
+WHERE 
+Probe: content delivery after refund refuses the streaming manifest for a refunded purchas | 191 ConsumptionEvent create_event! | INSERT INTO `consumption_events` (`product_file_id`, `url_re

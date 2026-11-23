@@ -1,0 +1,33 @@
+diff --git a/Gemfile.lock b/Gemfile.lock
+index dc645e9a6..d157c3241 100644
+--- a/Gemfile.lock
++++ b/Gemfile.lock
+@@ -155,6 +155,11 @@ GEM
+       json-jwt (~> 1.15.2)
+       openid_connect (~> 1.3.0)
+       rack-oauth2 (~> 1.21.2)
++    appmap (1.1.1)
++      activesupport
++      method_source
++      rack
++      reverse_markdown
+     archive-zip (0.12.0)
+       io-like (~> 0.3.0)
+     ast (2.4.3)
+@@ -829,6 +834,8 @@ GEM
+       mime-types (>= 1.16, < 4.0)
+       netrc (~> 0.8)
+     retriable (3.1.2)
++    reverse_markdown (3.0.2)
++      nokogiri
+     rexml (3.4.4)
+     rinku (2.0.6)
+     rotp (6.3.0)
+@@ -1127,6 +1134,7 @@ DEPENDENCIES
+   ancestry (~> 4.2)
+   anycable-rails (~> 1.5)
+   apple_id (~> 1.5)
++  appmap
+   aws-sdk-autoscaling (~> 1.84)
+   aws-sdk-dynamodb (~> 1.100)
+   aws-sdk-elastictranscoder (~> 1.39)

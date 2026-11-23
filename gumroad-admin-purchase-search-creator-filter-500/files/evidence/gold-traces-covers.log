@@ -1,0 +1,7 @@
+1 example, 0 failures
+
+Checked 2 trace(s): suitable and stable across two recordings.
+== covers (identical on BASE and HEAD, 2 baselines each)
+No baseline runs a code object matching 'AdminSearchService' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'search_purchases' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'Admin::PurchasesController' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.

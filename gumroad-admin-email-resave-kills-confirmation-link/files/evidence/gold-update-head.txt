@@ -1,0 +1,39 @@
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-8176-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-8176-head/config/boot.rb:18)
+Run options: include {full_description: /(?-mix:Settings:\ re\-saving\ the\ pending\ address\ keeps\ the\ token\ and\ the\ mailed\ link\ still\ confirms\ it)|(?-mix:a\ different\ address\ still\ rotates\ the\ token\ and\ retires\ the\ mailed\ link)/}
+Pending email change, re-submitted: 2026-10-06T20:21:56.316Z pid=80465 tid=1o0h INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-8176-head/config/routes.rb:588)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+. [7.81s]
+
+
+Top 2 slowest examples (7.8 seconds, 98.2% of total time):
+  Pending email change, re-submitted Settings: re-saving the pending address keeps the token and the mailed link still confirms it
+    7.35 seconds 
+  Pending email change, re-submitted admin API a different address still rotates the token and retires the mailed link
+    0.45786 seconds 
+
+Finished in 7.95 seconds (files took 6.83 seconds to load)
+2 examples, 0 failures
+
+  WARN Settings: re-saving the pending address keeps the token and the mailed link still confirms it: 753.0 KiB, 2474 events, 181 code objects, 160 SQL, 3 HTTP, 23 labels
+       warning: is large (753.0 KiB)
+       warning: has 2474 events
+  OK   a different address still rotates the token and retires the mailed link: 324.0 KiB, 952 events, 100 code objects, 70 SQL, 3 HTTP, 19 labels
+  seed   Settings: re-saving the pending address keeps the token and the mailed link still confirms it
+  seed   a different address still rotates the token and retires the mailed link
+Blessed 0, seeded 2, unchanged 0 (of 2).

@@ -1,0 +1,52 @@
+== Probe_download-page_POSTs_keyed_by_a_purchase_id_B_neighbour_a_stranger_logs_con
+   SQL SHOW FULL FIELDS FROM `consumption_events`
+   SQL SELECT COUNT(*) FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ?
+    DisputeEvidence::GenerateAccessActivityLogsService#perform
+   SQL SHOW FULL FIELDS FROM `charge_purchases`
+   SQL SELECT `charges`.* FROM `charges` INNER JOIN `charge_purchases` ON `charges`.`id` = `charge_purchases`.`charge_id` WHERE `charge_p
+   SQL SELECT ? AS one FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? LIMIT ?
+   SQL SELECT `consumption_events`.* FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? ORDER BY `consumption_events`
+HTTP POST <v31>
+    CurrentSeller#current_seller
+    CurrentSeller#current_seller
+    CurrentSeller#current_seller
+    LoggedInUser#logged_in_user
+    CurrentApiUser#current_api_user
+    LoggedInUser#logged_in_user
+    CurrentApiUser#current_api_user
+    ConsumptionAnalyticsController#create
+    ObfuscateIds.decrypt
+    ObfuscateIds.decrypt
+   SQL SELECT `purchases`.* FROM `purchases` WHERE `purchases`.`id` = ? LIMIT ?
+    ConsumptionEvent.create_event!
+    ConsumptionEvent#folder_id=
+    ConsumptionEvent#ip_address=
+   SQL INSERT INTO `consumption_events` (`product_file_id`, `url_redirect_id`, `purchase_id`, `event_type`, `platform`, `flags`, `json_da
+  -> 200
+HTTP POST <v31>
+    CurrentSeller#current_seller
+    CurrentSeller#current_seller
+    CurrentSeller#current_seller
+    LoggedInUser#logged_in_user
+    CurrentApiUser#current_api_user
+    LoggedInUser#logged_in_user
+    CurrentApiUser#current_api_user
+    ConsumptionAnalyticsController#create
+    ObfuscateIds.decrypt
+    ObfuscateIds.decrypt
+   SQL SELECT `purchases`.* FROM `purchases` WHERE `purchases`.`id` = ? LIMIT ?
+    ConsumptionEvent.create_event!
+    ConsumptionEvent#folder_id=
+    ConsumptionEvent#ip_address=
+   SQL INSERT INTO `consumption_events` (`product_file_id`, `url_redirect_id`, `purchase_id`, `event_type`, `platform`, `flags`, `json_da
+  -> 200
+   SQL SELECT `consumption_events`.* FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? ORDER BY `consumption_events`
+    ConsumptionEvent#ip_address
+    ConsumptionEvent#ip_address
+    DisputeEvidence::GenerateAccessActivityLogsService#perform
+   SQL SELECT ? AS one FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? LIMIT ?
+   SQL SELECT COUNT(*) FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ?
+   SQL SELECT `consumption_events`.* FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? ORDER BY `consumption_events`
+    ConsumptionEvent#ip_address
+    ConsumptionEvent#ip_address
+   SQL SELECT `consumption_events`.* FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? ORDER BY `consumption_events`

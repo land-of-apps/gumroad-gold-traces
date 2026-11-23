@@ -1,0 +1,16 @@
+Archiving base (2 gold trace(s))...
+Archiving head (3 gold trace(s))...
+Comparing...
+Base: appmap-head-8176 = afc434853 goldtrace: HEAD traces (the claim example fails on HEAD and is not blessed here) (2 gold traces)
+Head: appmap-fix-8176 = 1120f668a goldtrace: fix traces (3 gold traces)
+
+Traces: 1 changed, 1 new, 0 removed.
+  changed  rspec/Pending_email_change_re-submitted_admin_API_a_different_address_still_rotates_the_token_and_retires_the_mailed_link  (diff/rspec/Pending_email_change_re-submitted_admin_API_a_different_address_still_rotates_the_token_and_retires_the_mailed_link.diff.sequence.json)
+  new      rspec/Pending_email_change_re-submitted_admin_API_re-submitting_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it
+SQL: 3 new queries, 1 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 2 new, 0 resolved.
+
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   git diff afc434853..1120f668a

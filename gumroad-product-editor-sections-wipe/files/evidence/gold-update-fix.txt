@@ -1,0 +1,5 @@
+  OK   ignores a section id that does not decode instead of deleting every section: 144.3 KiB, 416 events, 61 code objects, 9 SQL, 2 HTTP, 15 labels
+  bless  reorders the product's own sections
+  seed   does not take another seller's section id and does not drop the product's own sections
+  seed   ignores a section id that does not decode instead of deleting every section
+Blessed 1, seeded 2, unchanged 0 (of 3).

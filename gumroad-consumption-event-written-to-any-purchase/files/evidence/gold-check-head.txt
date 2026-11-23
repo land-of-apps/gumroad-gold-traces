@@ -1,0 +1,4 @@
+Finished in 6.67 seconds (files took 6.76 seconds to load)
+2 examples, 0 failures
+
+Checked 6 trace(s): suitable and stable across two recordings.

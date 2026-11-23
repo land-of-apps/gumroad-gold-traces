@@ -1,0 +1,104 @@
+appmap mcp listening on stdio
+{
+  "rows": [
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 243,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT ? AS one FROM `team_invitations` WHERE `team_invitations`.`email` = ? AND `team_invitations`.`seller_id` = ? AND `team_invitations`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 251,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_at`, `updated_at`, `expires_at`, `accepted_at`, `deleted_at`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 611,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "accept",
+      "sql_text": "SELECT `team_invitations`.* FROM `team_invitations` WHERE `team_invitations`.`id` = ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 706,
+      "elapsed_ms": 0,
+      "caller_class": "TeamInvitation",
+      "caller_method": "update_as_accepted!",
+      "sql_text": "UPDATE `team_invitations` SET `team_invitations`.`accepted_at` = ?, `team_invitations`.`deleted_at` = ? WHERE `team_invitations`.`id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations creates the membership when the invitee accepts",
+      "event_id": 879,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT `team_invitations`.* FROM `team_invitations` WHERE `team_invitations`.`id` = ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member invite",
+      "event_id": 861,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT COUNT(*) FROM `team_invitations` WHERE `team_invitations`.`seller_id` = ? AND `team_invitations`.`email` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations lets the owner invite a new team member",
+      "event_id": 167,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "create",
+      "sql_text": "SHOW FULL FIELDS FROM `team_invitations`"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations lets the owner invite a new team member",
+      "event_id": 215,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "create",
+      "sql_text": "SELECT ? AS one FROM `team_invitations` WHERE `team_invitations`.`email` = ? AND `team_invitations`.`seller_id` = ? AND `team_invitations`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations lets the owner invite a new team member",
+      "event_id": 246,
+      "elapsed_ms": 0,
+      "caller_class": "TeamInvitationThrottle",
+      "caller_method": "unreviewed_limit_reached?",
+      "sql_text": "SELECT COUNT(*) FROM `team_invitations` WHERE `team_invitations`.`seller_id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations lets the owner invite a new team member",
+      "event_id": 269,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "create",
+      "sql_text": "SELECT ? AS one FROM `team_invitations` WHERE `team_invitations`.`email` = ? AND `team_invitations`.`seller_id` = ? AND `team_invitations`.`deleted_at` IS ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations lets the owner invite a new team member",
+      "event_id": 277,
+      "elapsed_ms": 0,
+      "caller_class": "Settings::Team::InvitationsController",
+      "caller_method": "create",
+      "sql_text": "INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_at`, `updated_at`, `expires_at`, `accepted_at`, `deleted_at`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations lets the owner invite a new team member",
+      "event_id": 337,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT COUNT(*) FROM `team_invitations` WHERE `team_invitations`.`seller_id` = ? AND `team_invitations`.`deleted_at` IS ? AND `team_invitations`.`email` = ?"
+    }
+  ],
+  "total": 12,
+  "limit": 50,
+  "offset": 0
+}

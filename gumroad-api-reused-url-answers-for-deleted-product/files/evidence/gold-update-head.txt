@@ -1,0 +1,3 @@
+  bless  soft-deletes the product and leaves the sibling alive
+  seed   shows the live product by external id
+Blessed 4, seeded 1, unchanged 0 (of 5).

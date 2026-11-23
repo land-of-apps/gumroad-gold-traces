@@ -1,0 +1,6 @@
+probe account token recommendations: {status: 200, channels: ["x", "instagram", "youtube", "tiktok"]}
+probe account token approve+execute: {approve: 200, execute: 200, action: "posted", tweets: 1}
+probe controls: {edit_emails: {approve: 200, execute: 200, action: "posted", tweets: 1}, edit_products: 403, no_token: 401}
+     Failure/Error: expect(r.status).to eq(403)
+     Failure/Error: expect(result).to include(approve: 403, execute: 403, action: "recommended", tweets: 0)
+3 examples, 2 failures

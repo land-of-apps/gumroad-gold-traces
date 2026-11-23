@@ -1,0 +1,3 @@
+  seed   shows the live product for its own custom permalink
+  seed   updates the live product, not the deleted one, by that permalink
+Blessed 4, seeded 3, unchanged 0 (of 7).

@@ -1,0 +1,119 @@
+{
+  "rows": [
+    {
+      "method": "PUT",
+      "route": "/api/v2/sales/{id}/revoke_access",
+      "count": 3,
+      "avg_ms": 214.91194633335908,
+      "p95_ms": 613.6997659999679,
+      "err_pct": 0
+    },
+    {
+      "method": "DELETE",
+      "route": "/links/{id}",
+      "count": 1,
+      "avg_ms": 911.1327159999973,
+      "p95_ms": 911.1327159999973,
+      "err_pct": 0
+    },
+    {
+      "method": "DELETE",
+      "route": "/mobile/purchases/{id}",
+      "count": 1,
+      "avg_ms": 19.95260799992593,
+      "p95_ms": 19.95260799992593,
+      "err_pct": 0
+    },
+    {
+      "method": "GET",
+      "route": "/media_urls/{id}",
+      "count": 1,
+      "avg_ms": 106.21882200007349,
+      "p95_ms": 106.21882200007349,
+      "err_pct": 0
+    },
+    {
+      "method": "GET",
+      "route": "/r/{id}",
+      "count": 1,
+      "avg_ms": 1018.2512530000167,
+      "p95_ms": 1018.2512530000167,
+      "err_pct": 0
+    },
+    {
+      "method": "GET",
+      "route": "/r/{id}/{product_file_id}/stream.smil",
+      "count": 1,
+      "avg_ms": 331.59584199995606,
+      "p95_ms": 331.59584199995606,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "",
+      "count": 1,
+      "avg_ms": 952.8408390000322,
+      "p95_ms": 952.8408390000322,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/consumption_analytics",
+      "count": 1,
+      "avg_ms": 42.718917000001966,
+      "p95_ms": 42.718917000001966,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/internal/admin/users/suspend_for_fraud",
+      "count": 1,
+      "avg_ms": 42.75110499997936,
+      "p95_ms": 42.75110499997936,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/mobile/purchases/{id}/archive",
+      "count": 1,
+      "avg_ms": 525.2022259999194,
+      "p95_ms": 525.2022259999194,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/purchase_custom_fields",
+      "count": 1,
+      "avg_ms": 269.79114299999196,
+      "p95_ms": 269.79114299999196,
+      "err_pct": 0
+    },
+    {
+      "method": "POST",
+      "route": "/users/deactivate",
+      "count": 1,
+      "avg_ms": 652.3768180000218,
+      "p95_ms": 652.3768180000218,
+      "err_pct": 0
+    },
+    {
+      "method": "PUT",
+      "route": "/checkout/discounts/{id}",
+      "count": 1,
+      "avg_ms": 212.40392100003191,
+      "p95_ms": 212.40392100003191,
+      "err_pct": 0
+    },
+    {
+      "method": "PUT",
+      "route": "/purchases/{id}/revoke_access",
+      "count": 1,
+      "avg_ms": 61.57870399999865,
+      "p95_ms": 61.57870399999865,
+      "err_pct": 0
+    }
+  ],
+  "total": 14,
+  "limit": 50,
+  "offset": 0
+}

@@ -1,0 +1,47 @@
+# Gold-traces manifest (managed by the appmap-gold-traces skill).
+# Paths are derived from the layout: commands run from the repo root, and
+# recordings are read from appmap.yml's appmap_dir (tmp/appmap).
+#
+# Entry selection traps (each one made check --record fail as nondeterministic):
+# - controller specs (spec/controllers) record the route as "POST #<Route:0x...>", an object id
+# - Capybara request specs (spec/requests/*Scenario*) drift in ordering
+# - spec/requests/admin/impersonate_spec.rb fails at this commit (Devise mapping in sign_in)
+# - tests that create a taxonomy hit closure_tree's GET_LOCK with a random alias
+# - rows updated in the second they were created drop updated_at from the UPDATE; freeze time (spec/gold_traces)
+
+schema_version: 2
+
+commands:
+  framework: rspec
+  runner: bin/rspec
+  record_env:
+    APPMAP: "true"
+    APPMAP_DISPLAY_PARAMS: "true"
+    # Feature specs boot a Capybara server; without this it also writes one giant request recording.
+    APPMAP_RECORD_REQUESTS: "false"
+    DISABLE_SPRING: "1"
+
+entries:
+  - feature: license-lookup
+    test_file: spec/requests/license_key_lookup_spec.rb
+    test_name: emails only the queried product's license key when the product name is given
+    appmap_path: rspec/License_key_lookup_emails_only_the_queried_product_s_license_key_when_the_product_name_is_given.appmap.json
+    summary: Plain request spec (no Capybara). GET license_key_lookup_data through routing, controller, purchase lookup and the enqueued mail, against real MySQL.
+
+  - feature: refund
+    test_file: spec/gold_traces/refund_gold_trace_spec.rb
+    test_name: refunds a successful purchase and moves the seller balance
+    appmap_path: rspec/Gold_trace_refund_refunds_a_successful_purchase_and_moves_the_seller_balance.appmap.json
+    summary: Purchase#refund_and_save! end to end under frozen time (Stripe replayed from the project's cassette), refund row, BalanceTransaction.create!, find_or_create_balance, seller balance and paid count.
+
+  - feature: account-closure
+    test_file: spec/gold_traces/account_closure_gold_trace_spec.rb
+    test_name: soft-deletes the seller and the owned records and frees the username
+    appmap_path: rspec/Gold_trace_account_closure_soft-deletes_the_seller_and_the_owned_records_and_frees_the_username.appmap.json
+    summary: POST /users/deactivate for a seller with a live product, a purchase, a bank account, a custom domain and a draft post; User#deactivate! and the owned-record soft deletes, against real MySQL. Added for coverage (covers found no baseline running deactivate!/mark_deleted!).
+
+  - feature: product-deletion
+    test_file: spec/gold_traces/product_deletion_gold_trace_spec.rb
+    test_name: soft-deletes the product and leaves the sibling alive
+    appmap_path: rspec/Gold_trace_product_deletion_soft-deletes_the_product_and_leaves_the_sibling_alive.appmap.json
+    summary: DELETE /links/:id for one of two products listed in a profile products section; Link#delete!, the section update and the sibling untouched. Added for coverage (covers found no baseline running Link#delete!).

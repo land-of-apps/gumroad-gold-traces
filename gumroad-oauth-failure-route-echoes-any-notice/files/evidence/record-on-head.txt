@@ -1,0 +1,68 @@
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-8157-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+Run options: exclude {benchmark: true}
+OAuth failure route hit without a strategy: 2026-10-06T20:33:11.518Z pid=85943 tid=1wdz INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+FRequest headers does not contain rack.version. HTTP_ prefix is not expected.
+FRequest headers does not contain rack.version. HTTP_ prefix is not expected.
+. [4.11s]
+
+
+Failures:
+
+  1) OAuth failure route hit without a strategy a request carrying only an error_description is sent to login and the text is not shown
+     Got 2 failures:
+
+     1.1) Failure/Error: expect(response).to redirect_to(login_path)
+
+            Expected response to be a redirect to <http://127.0.0.1/login> but was a redirect to <http://127.0.0.1/settings/payments>.
+            Expected "http://127.0.0.1/login" to be === "http://127.0.0.1/settings/payments".
+          # ./spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb:17:in 'block (2 levels) in <main>'
+          # ./spec/spec_helper.rb:454:in 'block (2 levels) in <top (required)>'
+          # ./spec/spec_helper.rb:426:in 'block (3 levels) in <top (required)>'
+          # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+          # ./spec/spec_helper.rb:425:in 'block (2 levels) in <top (required)>'
+          # ./spec/spec_helper.rb:418:in 'block (2 levels) in <top (required)>'
+
+     1.2) Failure/Error: expect(flash[:notice]).to be_nil
+            Expected "Your payouts are on hold until you verify at evil.example" to be nil.
+          # ./spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb:18:in 'block (2 levels) in <main>'
+          # ./spec/spec_helper.rb:454:in 'block (2 levels) in <top (required)>'
+          # ./spec/spec_helper.rb:426:in 'block (3 levels) in <top (required)>'
+          # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+          # ./spec/spec_helper.rb:425:in 'block (2 levels) in <top (required)>'
+          # ./spec/spec_helper.rb:418:in 'block (2 levels) in <top (required)>'
+
+  2) OAuth failure route hit without a strategy a request carrying only the async Twitter state is sent to login, not a blank self-closing page
+     Failure/Error: expect(response).to redirect_to(login_path)
+       Expected response to be a <3XX: redirect>, but was a <200: OK>
+     # ./spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb:24:in 'block (2 levels) in <main>'
+     # ./spec/spec_helper.rb:454:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:426:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:425:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:418:in 'block (2 levels) in <top (required)>'
+
+Top 4 slowest examples (4.11 seconds, 96.9% of total time):
+  OAuth failure route hit without a strategy a bare request is sent to login
+    3.55 seconds 
+  OAuth failure route hit without a strategy a request carrying only the async Twitter state is sent to login, not a blank self-closing page
+    0.49985 seconds 
+  OAuth failure route hit without a strategy a request carrying only an error_description is sent to login and the text is not shown
+    0.03303 seconds 
+  OAuth failure route hit without a strategy a real Stripe Connect failure still carries its error_description to payments settings
+    0.02607 seconds 
+
+Finished in 4.24 seconds (files took 6.69 seconds to load)
+4 examples, 2 failures
+
+Failed examples:
+
+rspec ./spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb[1:2] # OAuth failure route hit without a strategy a request carrying only an error_description is sent to login and the text is not shown
+rspec ./spec/gold_traces/oauth_failure_without_strategy_gold_trace_spec.rb[1:3] # OAuth failure route hit without a strategy a request carrying only the async Twitter state is sent to login, not a blank self-closing page
+

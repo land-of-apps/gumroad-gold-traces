@@ -1,0 +1,113 @@
+# appmap-scan findings for antiwork/gumroad. Appended by the scan, resolved by people.
+# Status changes only through `appmap-scan accept <id>` or `appmap-scan dismiss <id>`.
+- id: refunded-purchase-media-urls-still-served
+  severity: high
+  found_by: appmap-scan
+  revision: e33840b
+  introduced_in: cbe43b832 (public initial commit, 2025-04-03, predates the open history)
+  title: A refunded purchase must be refused on the media URL route as it is on the download page
+  where:
+    - app/controllers/url_redirects_controller.rb:15 (check_permissions before_action list)
+    - app/controllers/url_redirects_controller.rb:369 UrlRedirectsController#media_urls
+  expected: After a refund, GET /media_urls/:id answers like GET /r/:id, with no signed file location in the body.
+  actual: The route runs UrlRedirectsController#media_urls without check_permissions, calls UrlRedirect#signed_location_for_file and SignedUrlHelper#signed_download_url_for_s3_key_and_filename, and returns 200 with a signed download URL for the refunded purchase.
+  evidence:
+    recording: gold_traces/evidence/probe/Probe_content_delivery_after_refund_refuses_the_media_urls_for_a_refunded_purchase/run1.appmap.json
+    shows: "#342 UrlRedirectsController#media_urls -> #397 UrlRedirect#signed_location_for_file -> #434 signed_download_url_for_s3_key_and_filename, HTTP 200, no check_permissions frame"
+    sibling: gold_traces/baseline/appmaps/rspec/Probe_content_delivery_after_refund_refuses_the_file_download_page_for_a_refunded_purchase.appmap.json shows GET /r/{id} -> 404
+    rule: R1.1
+    mcp: list_endpoints, find_requests, find_calls, get_call_tree
+  done_when: The probe "refuses the media urls for a refunded purchase" passes and its recording shows no call to UrlRedirect#signed_location_for_file and a non-200 response, while the download page recording still shows 404.
+  status: open
+  chain: finding
+  next_action: accept or dismiss
+
+- id: refunded-purchase-streaming-manifest-still-served
+  severity: high
+  found_by: appmap-scan
+  revision: e33840b
+  introduced_in: cbe43b832 (public initial commit, 2025-04-03, predates the open history)
+  title: A refunded purchase must be refused on the streaming manifest route as it is on the download page
+  where:
+    - app/controllers/url_redirects_controller.rb:15 (check_permissions before_action list)
+    - app/controllers/url_redirects_controller.rb:213 UrlRedirectsController#smil
+    - app/controllers/url_redirects_controller.rb:25 after_action create_consumption_event! for smil
+  expected: After a refund, GET /r/:id/:file/stream.smil answers like GET /r/:id and writes nothing.
+  actual: The route runs UrlRedirectsController#smil without check_permissions, renders the SMIL manifest with the media location, and the after_action inserts a consumption_events row for the refunded purchase.
+  evidence:
+    recording: gold_traces/evidence/probe/Probe_content_delivery_after_refund_refuses_the_streaming_manifest_for_a_refunded_purchase/run1.appmap.json
+    shows: "#104 UrlRedirectsController#smil -> #141 UrlRedirect#smil_xml_for_product_file, HTTP 200, then #168 ConsumptionEvent.create_event! -> #191 INSERT INTO consumption_events"
+    sibling: gold_traces/baseline/appmaps/rspec/Probe_content_delivery_after_refund_refuses_the_file_download_page_for_a_refunded_purchase.appmap.json shows GET /r/{id} -> 404
+    scanner: update-in-get-request on GET /r/{id}/{product_file_id}/stream.smil
+    rule: R1.1
+    mcp: list_endpoints, find_requests, find_queries, find_calls, get_call_tree
+  done_when: The probe "refuses the streaming manifest for a refunded purchase" passes and its recording shows a non-200 response and no INSERT INTO consumption_events, while the download page recording still shows 404.
+  status: open
+  chain: finding
+  next_action: accept or dismiss
+
+- id: api-v2-ownership-refusal-answers-200
+  severity: low
+  found_by: appmap-scan
+  revision: e33840b
+  introduced_in: cbe43b832 (public initial commit, 2025-04-03, predates the open history)
+  title: The v2 API should refuse another seller's sale with an error status as the scope check does
+  where:
+    - app/controllers/api/v2/sales_controller.rb#revoke_access
+    - app/controllers/api/v2/base_controller.rb:44 error_with_object
+  expected: An ownership refusal on PUT /api/v2/sales/:id/revoke_access carries an error status like the 403 the scope refusal carries.
+  actual: The ownership refusal renders success:false with HTTP 200 while the sibling scope refusal renders 403. No write happens. A TODO at base_controller.rb:44 records this as a known API contract.
+  evidence:
+    recording: gold_traces/baseline/appmaps/rspec/Probe_API_v2_sale_access_revocation_does_not_revoke_access_to_another_seller_s_sale.appmap.json
+    shows: PUT /api/v2/sales/{id}/revoke_access -> 200 with no UPDATE, sibling wrong-scope recording -> 403
+    rule: R2.2
+    mcp: list_endpoints, find_requests
+  done_when: The other-seller probe recording shows a 4xx status, or the team dismisses this as the documented v2 contract.
+  status: open
+  chain: finding
+  next_action: accept or dismiss
+
+# Pass 2 (2026-09-25).
+- id: team-invitation-accept-mail-enqueued-before-commit
+  severity: low
+  found_by: appmap-scan
+  revision: e33840b
+  introduced_in: d386b10a5 (2026-09-17, wrapped accept in User.transaction with the deliver_later left inside)
+  title: The acceptance email job is enqueued inside the transaction that creates the membership
+  where:
+    - app/controllers/settings/team/invitations_controller.rb:112 TeamMailer.invitation_accepted(team_membership).deliver_later inside User.transaction
+    - app/controllers/settings/team/invitations_controller.rb:39 TeamMailer.invite(team_invitation).deliver_later inside current_seller.with_lock
+  expected: The job that reads the new team_memberships row is published after the transaction commits, or the job class defers itself with enqueue_after_transaction_commit.
+  actual: ActiveJob::Enqueuing#enqueue runs after the INSERT INTO team_memberships and before RELEASE SAVEPOINT. ActiveJob::Base.enqueue_after_transaction_commit is false for MailDeliveryJob on this revision (checked with rails runner), so with the sidekiq adapter the job is pushed to Redis while the row is uncommitted. The create sibling has the same shape under with_lock.
+  evidence:
+    recording: gold_traces/baseline/appmaps/rspec/Probe_compliance_info_and_team_invitations_creates_the_membership_when_the_invitee_accepts.appmap.json
+    shows: "#669 SAVEPOINT -> #759 INSERT INTO team_memberships -> #761 ActiveJob::Enqueuing#enqueue -> #763 RELEASE SAVEPOINT"
+    sibling: gold_traces/baseline/appmaps/rspec/Probe_compliance_info_and_team_invitations_lets_the_owner_invite_a_new_team_member.appmap.json shows "#277 INSERT INTO team_invitations -> #279 enqueue -> #285 RELEASE SAVEPOINT"
+    rule: R3.10
+    mcp: get_call_tree, find_queries, find_calls
+  done_when: The accept recording shows the enqueue frame after RELEASE SAVEPOINT, or MailDeliveryJob sets enqueue_after_transaction_commit true and the recording shows the deferred enqueue.
+  status: open
+  chain: finding
+  next_action: accept or dismiss
+
+- id: team-invitation-accepted-check-outside-lock
+  severity: low
+  found_by: appmap-scan
+  revision: e33840b
+  introduced_in: d386b10a5 (2026-09-17, added the user locks after the eligibility checks)
+  title: The accepted and expired checks on the invitation run before the lock and are not repeated inside it
+  where:
+    - app/controllers/settings/team/invitations_controller.rb:83 team_invitation.accepted? before User.transaction
+    - app/controllers/settings/team/invitations_controller.rb:100 User.transaction with FOR UPDATE on users only
+    - app/controllers/settings/team/invitations_controller.rb:108 team_invitation.update_as_accepted!
+  expected: The state read that decides the write happens under the same lock as the write, or the invitation row is locked, or the write carries a predicate on accepted_at.
+  actual: TeamInvitation#accepted? runs at #647, the FOR UPDATE on users runs at #671, and update_as_accepted! at #693 writes with no re-read of the invitation and no predicate. Two accepts for one invitation serialize on the user locks and the second one reaches the uniqueness SELECT on team_memberships and raises instead of answering "already accepted".
+  evidence:
+    recording: gold_traces/baseline/appmaps/rspec/Probe_compliance_info_and_team_invitations_creates_the_membership_when_the_invitee_accepts.appmap.json
+    shows: "#647 TeamInvitation#accepted? -> #671 SELECT users FOR UPDATE -> #693 update_as_accepted! -> #706 UPDATE team_invitations with no accepted_at predicate -> #751 uniqueness SELECT on team_memberships -> #759 INSERT"
+    rule: R3.2
+    mcp: get_call_tree, find_queries
+  done_when: The accept recording shows the accepted? frame (or a lock on team_invitations) after the FOR UPDATE frame and before update_as_accepted!.
+  status: open
+  chain: finding
+  next_action: accept or dismiss

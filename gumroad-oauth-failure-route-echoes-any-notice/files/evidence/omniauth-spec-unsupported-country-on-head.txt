@@ -1,0 +1,48 @@
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-8157-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+Run options: include {full_description: /throws\ error\ if\ stripe\ account\ is\ from\ an\ unsupported\ country/}
+User::OmniauthCallbacksController: 2026-10-06T20:37:03.164Z pid=89375 tid=1swv INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+F [0.45s]
+
+
+Failures:
+
+  1) User::OmniauthCallbacksController#stripe_connect when referer is payments settings throws error if stripe account is from an unsupported country
+     Failure/Error: post :stripe_connect
+
+     AbstractController::ActionNotFound:
+       Could not find devise mapping for path "/users/auth/stripe_connect/callback".
+       This may happen for two reasons:
+
+       1) You forgot to wrap your route inside the scope block. For example:
+
+         devise_scope :user do
+           get "/some/route" => "some_devise_controller"
+         end
+
+       2) You are testing a Devise controller bypassing the router.
+          If so, you can explicitly tell Devise which mapping to use:
+
+          @request.env["devise.mapping"] = Devise.mappings[:user]
+     # ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:89:in 'block (4 levels) in <main>'
+     # ./spec/spec_helper.rb:454:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:426:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:425:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:418:in 'block (2 levels) in <top (required)>'
+
+Top 1 slowest examples (0.44666 seconds, 85.7% of total time):
+  User::OmniauthCallbacksController#stripe_connect when referer is payments settings throws error if stripe account is from an unsupported country
+    0.44666 seconds ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:84
+
+Finished in 0.52096 seconds (files took 3.33 seconds to load)
+1 example, 1 failure
+
+Failed examples:
+
+rspec ./spec/controllers/user/omniauth_callbacks_controller_spec.rb:84 # User::OmniauthCallbacksController#stripe_connect when referer is payments settings throws error if stripe account is from an unsupported country
+

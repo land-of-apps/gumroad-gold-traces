@@ -1,0 +1,22 @@
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-8176-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+Run options: exclude {benchmark: true}
+Pending email change, re-submitted: 2026-10-06T20:16:20.536Z pid=76035 tid=1qir INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+. [7.11s]
+
+
+Top 3 slowest examples (7.11 seconds, 98.0% of total time):
+  Pending email change, re-submitted Settings: re-saving the pending address keeps the token and the mailed link still confirms it
+    6.34 seconds 
+  Pending email change, re-submitted admin API re-submitting the pending address keeps the token and the mailed link still confirms it
+    0.60662 seconds 
+  Pending email change, re-submitted admin API a different address still rotates the token and retires the mailed link
+    0.16069 seconds 
+
+Finished in 7.25 seconds (files took 7.58 seconds to load)
+3 examples, 0 failures
+

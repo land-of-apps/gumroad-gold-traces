@@ -1,0 +1,7 @@
+       PurchaseCustomFieldsController#create
+1 of 6 baseline(s) run a code object matching 'PurchaseCustomFieldsController'.
+       ConsumptionAnalyticsController#create
+1 of 6 baseline(s) run a code object matching 'ConsumptionAnalyticsController'.
+No baseline runs a code object matching 'CreateConsumptionEvent' (6 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+       DisputeEvidence::GenerateAccessActivityLogsService#perform
+1 of 6 baseline(s) run a code object matching 'GenerateAccessActivityLogsService'.

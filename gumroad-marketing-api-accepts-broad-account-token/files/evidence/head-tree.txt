@@ -1,0 +1,58 @@
+== Probe_which_OAuth_scopes_may_drive_marketing_actions_PR_7749_does_not_approve_and_post_a_marketing_action_with_a_broad_account-only_token.appmap.json
+SQL INSERT INTO `marketing_actions` (`user_id`, `link_id`, `utm_link_id`, `channel`, `status`,
+Marketing::Action#api_idempotency_key
+Marketing::Action#confirmation_token
+  Marketing::Action#post_text
+HTTP POST /api/v2/marketing_actions/{id}/approve
+  Doorkeeper::Rails::Helpers#doorkeeper_authorize!
+  -> 403 POST /api/v2/marketing_actions/{id}/approve
+HTTP POST /api/v2/marketing_actions/{id}/execute
+  Doorkeeper::Rails::Helpers#doorkeeper_authorize!
+  -> 403 POST /api/v2/marketing_actions/{id}/execute
+== Probe_which_OAuth_scopes_may_drive_marketing_actions_PR_7749_does_not_read_recommendations_with_a_broad_account-only_token.appmap.json
+HTTP GET /api/v2/products/:param/marketing/recommendations
+  Doorkeeper::Rails::Helpers#doorkeeper_authorize!
+  -> 403 GET /api/v2/products/:param/marketing/recommendations
+== Probe_which_OAuth_scopes_may_drive_marketing_actions_PR_7749_posts_with_the_edit_emails_scope_and_refuses_edit_products_and_no_token_controls_same_on_both_sides.appmap.json
+SQL INSERT INTO `marketing_actions` (`user_id`, `link_id`, `utm_link_id`, `channel`, `status`,
+Marketing::Action#api_idempotency_key
+Marketing::Action#confirmation_token
+  Marketing::Action#post_text
+HTTP POST /api/v2/marketing_actions/{id}/approve
+  Doorkeeper::Rails::Helpers#doorkeeper_authorize!
+  Marketing::Action#api_idempotency_key
+  Api::V2::MarketingActionsController#approve
+    Marketing::Action#approve_copy
+      Marketing::Action#verify_confirmation!
+        Marketing::Action#confirmation_token
+          Marketing::Action#post_text
+      SQL UPDATE `marketing_actions` SET `marketing_actions`.`status` = ?, `marketing_actions`.`appr
+    Marketing::Action#as_json
+      Marketing::Action#api_idempotency_key
+      Marketing::Action#confirmation_token
+        Marketing::Action#post_text
+      Marketing::Action#post_text
+  -> 200 POST /api/v2/marketing_actions/{id}/approve
+HTTP POST /api/v2/marketing_actions/{id}/execute
+  Doorkeeper::Rails::Helpers#doorkeeper_authorize!
+  Marketing::Action#api_idempotency_key
+  Api::V2::MarketingActionsController#execute
+    Marketing::Action#verify_confirmation!
+      Marketing::Action#confirmation_token
+        Marketing::Action#post_text
+    SQL UPDATE `marketing_actions` SET `marketing_actions`.`status` = ?, `marketing_actions`.`queu
+    Marketing::Action#post_text
+    Marketing::XApi.post_tweet
+    SQL UPDATE `marketing_actions` SET `marketing_actions`.`status` = ?, `marketing_actions`.`exte
+    Marketing::Action#as_json
+      Marketing::Action#api_idempotency_key
+      Marketing::Action#confirmation_token
+        Marketing::Action#post_text
+      Marketing::Action#post_text
+  -> 200 POST /api/v2/marketing_actions/{id}/execute
+HTTP GET /api/v2/products/{product_id}/marketing/recommendations
+  Doorkeeper::Rails::Helpers#doorkeeper_authorize!
+  -> 403 GET /api/v2/products/{product_id}/marketing/recommendations
+HTTP GET /api/v2/products/{product_id}/marketing/recommendations
+  Doorkeeper::Rails::Helpers#doorkeeper_authorize!
+  -> 401 GET /api/v2/products/{product_id}/marketing/recommendations

@@ -1,0 +1,109 @@
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+Run options: include {full_description: /soft\-deletes\ the\ seller\ and\ the\ owned\ records\ and\ frees\ the\ username/}
+Gold trace: account closure: 2026-09-24T00:14:56.000Z pid=19240 tid=ip4 INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+. [6.08s]
+
+
+Top 1 slowest examples (6.08 seconds, 97.5% of total time):
+  Gold trace: account closure soft-deletes the seller and the owned records and frees the username
+    6.08 seconds 
+
+Finished in 6.24 seconds (files took 5.98 seconds to load)
+1 example, 0 failures
+
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+Run options: include {full_description: /soft\-deletes\ the\ product\ and\ leaves\ the\ sibling\ alive/}
+Gold trace: product deletion: 2026-09-24T00:15:08.000Z pid=19388 tid=im4 INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+. [5.07s]
+
+
+Top 1 slowest examples (5.07 seconds, 97.2% of total time):
+  Gold trace: product deletion soft-deletes the product and leaves the sibling alive
+    5.07 seconds 
+
+Finished in 5.21 seconds (files took 5.86 seconds to load)
+1 example, 0 failures
+
+  OK   soft-deletes the seller and the owned records and frees the username: 295.1 KiB, 938 events, 130 code objects, 63 SQL, 1 HTTP, 18 labels
+       repeated: 63x SQL, 49x JSON::Ext::Generator::State.generate, 32x User#read_attribute_for_validation, 24x JsonData#json_data, 19x JSON::Ext::Parser.parse
+       labels: array.pack, crypto.encrypt, crypto.final, crypto.pkcs5, crypto.set_auth_data, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, format.json.parse, http.session.clear, http.session.write, job.create, lang.eval.safe, mvc.render, random.secure, serialize, string.html_safe
+       project code objects: AchAccount#bank_name, AchAccount.routing_number_check_digit_valid?, AchAccount.routing_number_valid?, AdultKeywordDetector.adult?, ApplicationController#is_mobile?, ApplicationController#set_is_mobile, ApplicationController.buyer_currency_footer_actions=, AttributeBlockable#reload, BankAccount#bank_name, BankAccount#mark_deleted!, BankAccount#routing_number, BasePrice#is_buy?, BasePrice::Shared#price_must_be_within_range, CdnUrlHelper#replace_s3_urls_with_cdn_urls, CsrfTokenInjector#inject_csrf_token, CurrencyHelper#get_usd_cents, CurrentApiUser#current_api_user, CurrentSeller#current_seller, CustomDomain#validate_domain_is_allowed, CustomDomain#validate_domain_uniqueness, CustomDomain.find_by_host, Deletable#deleted?, Deletable#mark_deleted!, EmailFormatValidator#validate_each, EmailFormatValidator.valid?, ForfeitBalanceService#balance_amount_cents_to_forfeit, GlobalConfig.get, GumroadDomainConstraint.matches?, HexColorValidator#validate_each, HexColorValidator.matches? (+76 more)
+  OK   soft-deletes the product and leaves the sibling alive: 173.7 KiB, 534 events, 94 code objects, 42 SQL, 1 HTTP, 16 labels
+       repeated: 42x SQL, 24x JSON::Ext::Generator::State.generate, 14x JSON::Ext::Parser.parse, 12x LoggedInUser#logged_in_user, 12x Impersonate#impersonated_user
+       labels: array.pack, crypto.encrypt, crypto.final, crypto.pkcs5, crypto.set_auth_data, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, format.json.parse, http.session.write, job.create, lang.eval.safe, mvc.render, random.secure, serialize
+       project code objects: ApplicationController#fetch_product_and_enforce_ownership, ApplicationController#is_mobile?, ApplicationController#set_is_mobile, ApplicationController.buyer_currency_footer_actions=, BasePrice#is_buy?, BasePrice::Shared#price_must_be_within_range, CdnUrlHelper#replace_s3_urls_with_cdn_urls, CsrfTokenInjector#inject_csrf_token, CurrencyHelper#get_usd_cents, CurrentApiUser#current_api_user, CurrentSeller#current_seller, Deletable#deleted?, Deletable#mark_deleted!, GumroadDomainConstraint.matches?, Impersonate#impersonated_user, JsonData#json_data, JsonData#json_data_for_attr, Link#alive?, Link#buyable?, Link#custom_and_unique_permalink_uniqueness, Link#custom_receipt_text, Link#custom_view_content_button_text, Link#default_offer_code_must_be_valid, Link#delete!, Link#description, Link#downcase_filetype, Link#free_trial_only_enabled_if_recurring_billing, Link#note_default_offer_code_assignment, Link#published?, Link#publishing? (+43 more)
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+Run options: include {full_description: /soft\-deletes\ the\ seller\ and\ the\ owned\ records\ and\ frees\ the\ username/}
+Gold trace: account closure: 2026-09-24T00:15:21.000Z pid=19530 tid=hqi INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+. [6.13s]
+
+
+Top 1 slowest examples (6.13 seconds, 97.7% of total time):
+  Gold trace: account closure soft-deletes the seller and the owned records and frees the username
+    6.13 seconds 
+
+Finished in 6.27 seconds (files took 5.85 seconds to load)
+1 example, 0 failures
+
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+Run options: include {full_description: /soft\-deletes\ the\ product\ and\ leaves\ the\ sibling\ alive/}
+Gold trace: product deletion: 2026-09-24T00:15:34.000Z pid=19630 tid=hm6 INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+. [5.12s]
+
+
+Top 1 slowest examples (5.12 seconds, 97.1% of total time):
+  Gold trace: product deletion soft-deletes the product and leaves the sibling alive
+    5.12 seconds 
+
+Finished in 5.27 seconds (files took 6.14 seconds to load)
+1 example, 0 failures
+
+Checked 2 trace(s): suitable and stable across two recordings.

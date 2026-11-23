@@ -1,0 +1,27 @@
+== Products_API_by_a_reused_slug_shows_the_live_product_by_external_id.appmap.json
+HTTP GET /api/v2/products/:param
+  SQL SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`id` = ? LIMIT ?
+  Api::V2::LinksController#show
+    <- String <v215>
+  -> 200
+== Products_API_by_a_reused_slug_shows_the_live_product_for_its_own_custom_permalink.appmap.json
+HTTP GET <v77>
+  SQL SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`id` IS ? LIMIT ?
+  SQL SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`deleted_at` IS ? AND (unique_permalink = ? OR custom_permalink = ?) O
+  Api::V2::LinksController#show
+    <- String <v175>
+  -> 200
+== Products_API_by_a_reused_slug_updates_the_live_product_not_the_deleted_one_by_that_permalink.appmap.json
+HTTP PUT <v78>
+  SQL SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`id` IS ? LIMIT ?
+  SQL SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`deleted_at` IS ? AND (unique_permalink = ? OR custom_permalink = ?) O
+  Api::V2::LinksController#update
+    SQL SELECT ? AS one FROM `links` WHERE `links`.`unique_permalink` = ? AND `links`.`id` != ? LIMIT ?
+    SQL SELECT ? AS one FROM `links` WHERE `links`.`custom_permalink` = ? AND `links`.`id` != ? AND `links`.`user_id` = ? LIMIT ?
+    SQL SELECT  ? AS one FROM `links` WHERE `links`.`user_id` = ? AND `links`.`id` != ? AND `links`.`deleted_at` IS ? AND `links`.`unique_permalink`
+    SQL UPDATE `links` SET `links`.`name` = ?, `links`.`updated_at` = ? WHERE `links`.`id` = ?
+    SQL SELECT `links`.* FROM `links` WHERE `links`.`id` = ? LIMIT ?
+    <- String <v204>
+  -> 200
+SQL SELECT `links`.* FROM `links` WHERE `links`.`id` = ? LIMIT ?
+SQL SELECT `links`.* FROM `links` WHERE `links`.`id` = ? LIMIT ?

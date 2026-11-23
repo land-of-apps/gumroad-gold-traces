@@ -1,0 +1,48 @@
+appmap mcp listening on stdio
+{
+  "rows": [
+    {
+      "appmap_name": "Probe: API v2 user, admin payouts, and two-factor login internal admin payouts pauses payouts with a valid admin token and records the reason",
+      "event_id": 487,
+      "elapsed_ms": 0,
+      "caller_class": "Api::Internal::Admin::PayoutsController",
+      "caller_method": "pause",
+      "sql_text": "SHOW FULL FIELDS FROM `comments`"
+    },
+    {
+      "appmap_name": "Probe: API v2 user, admin payouts, and two-factor login internal admin payouts pauses payouts with a valid admin token and records the reason",
+      "event_id": 497,
+      "elapsed_ms": 0,
+      "caller_class": "Api::Internal::Admin::PayoutsController",
+      "caller_method": "pause",
+      "sql_text": "INSERT INTO `comments` (`commentable_id`, `commentable_type`, `author_id`, `author_name`, `content`, `comment_type`, `json_data`, `created_at`, `updated_at`, `deleted_at`, `purchase_id`, `ancestry`, `ancestry_depth`, `idempotency_key`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: API v2 user, admin payouts, and two-factor login internal admin payouts pauses payouts with a valid admin token and records the reason",
+      "event_id": 595,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT COUNT(*) FROM `comments` WHERE `comments`.`commentable_id` = ? AND `comments`.`commentable_type` = ? AND `comments`.`comment_type` = ? AND `comments`.`content` = ?"
+    },
+    {
+      "appmap_name": "Probe: admin token and discount ownership suspends a user for fraud with a valid admin token",
+      "event_id": 898,
+      "elapsed_ms": 0,
+      "caller_class": "User::Risk",
+      "caller_method": "add_user_comment",
+      "sql_text": "SHOW FULL FIELDS FROM `comments`"
+    },
+    {
+      "appmap_name": "Probe: admin token and discount ownership suspends a user for fraud with a valid admin token",
+      "event_id": 908,
+      "elapsed_ms": 0,
+      "caller_class": "User::Risk",
+      "caller_method": "add_user_comment",
+      "sql_text": "INSERT INTO `comments` (`commentable_id`, `commentable_type`, `author_id`, `author_name`, `content`, `comment_type`, `json_data`, `created_at`, `updated_at`, `deleted_at`, `purchase_id`, `ancestry`, `ancestry_depth`, `idempotency_key`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    }
+  ],
+  "total": 5,
+  "limit": 50,
+  "offset": 0
+}

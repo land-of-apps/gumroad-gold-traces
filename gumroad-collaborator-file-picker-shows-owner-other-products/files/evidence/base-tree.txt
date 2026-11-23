@@ -1,0 +1,113 @@
+== Probe_the_existing-files_picker_as_seen_by_a_collaborator_PR_7780_answers_the_collaborator_s_picker_fetch_with_only_the_edited_product_s_files.appmap.json
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_toke
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `refund_policies` (`seller_id`, `product_id`, `title`, `fine
+SQL RELEASE SAVEPOINT active_record_1
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `user_compliance_info` (`user_id`, `full_name`, `street_addr
+SQL RELEASE SAVEPOINT active_record_1
+  SQL SAVEPOINT active_record_1
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `affiliates_links` (`affiliate_id`, `link_id`, `created_at`,
+SQL UPDATE `links` SET `links`.`updated_at` = ?, `links`.`flags` = ? WHERE `
+SQL RELEASE SAVEPOINT active_record_1
+HTTP GET /internal/products/{product_id}/existing_product_files
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+  Api::Internal::ExistingProductFilesController#index
+    !! ActionController::RoutingError
+  -> 404 GET /internal/products/{product_id}/existing_product_files
+== Probe_the_existing-files_picker_as_seen_by_a_collaborator_PR_7780_gives_the_owner_the_whole_library_and_refuses_everyone_else_controls_same_on_both_sides.appmap.json
+HTTP GET /internal/products/{product_id}/existing_product_files
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+  Api::Internal::ExistingProductFilesController#index
+    ProductPresenter#existing_files
+      User#alive_product_files_preferred_for_product
+          SQL SELECT `product_files`.* FROM `product_files` WHERE `product_files`.`link_id` = ? AND `product_files`.`deleted
+      SQL SELECT `product_files`.* FROM ( SELECT `product_files`.* FROM `product_files` INNER JOIN `links` ON `product_f
+  -> 200 GET /internal/products/{product_id}/existing_product_files
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_toke
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `refund_policies` (`seller_id`, `product_id`, `title`, `fine
+SQL RELEASE SAVEPOINT active_record_1
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `user_compliance_info` (`user_id`, `full_name`, `street_addr
+SQL RELEASE SAVEPOINT active_record_1
+  SQL SAVEPOINT active_record_1
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `affiliates_links` (`affiliate_id`, `link_id`, `created_at`,
+SQL UPDATE `links` SET `links`.`updated_at` = ?, `links`.`flags` = ? WHERE `
+SQL RELEASE SAVEPOINT active_record_1
+HTTP GET /internal/products/{product_id}/existing_product_files
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+  Api::Internal::ExistingProductFilesController#index
+    !! ActionController::RoutingError
+  -> 404 GET /internal/products/{product_id}/existing_product_files
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_toke
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `refund_policies` (`seller_id`, `product_id`, `title`, `fine
+SQL RELEASE SAVEPOINT active_record_1
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP GET /internal/products/{product_id}/existing_product_files
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+  Api::Internal::ExistingProductFilesController#index
+    !! ActionController::RoutingError
+  -> 404 GET /internal/products/{product_id}/existing_product_files
+== Probe_the_existing-files_picker_as_seen_by_a_collaborator_PR_7780_lists_only_the_edited_product_s_files_in_the_collaborator_s_edit_page_payload.appmap.json
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_toke
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `refund_policies` (`seller_id`, `product_id`, `title`, `fine
+SQL RELEASE SAVEPOINT active_record_1
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `user_compliance_info` (`user_id`, `full_name`, `street_addr
+SQL RELEASE SAVEPOINT active_record_1
+  SQL SAVEPOINT active_record_1
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `affiliates_links` (`affiliate_id`, `link_id`, `created_at`,
+SQL UPDATE `links` SET `links`.`updated_at` = ?, `links`.`flags` = ? WHERE `
+SQL RELEASE SAVEPOINT active_record_1
+HTTP GET /products/{id}/edit
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+    SQL INSERT INTO `dashboard_nav_promotions` (`user_id`,`nav_item`,`created_at
+  LinksController#edit
+    LinkPolicy#edit?
+      LinkPolicy#update?
+        User#collaborator_for?
+    ProductPresenter#edit_props
+        SQL SELECT `product_files`.`id`, `product_files`.`updated_at` FROM `product_files` WHERE `product_files`.`link_id`
+            SQL SELECT `product_files`.* FROM `product_files` WHERE `product_files`.`link_id` = ? AND `product_files`.`deleted
+        SQL SELECT `product_files`.* FROM `product_files` WHERE `product_files`.`link_id` = ? AND `product_files`.`deleted
+      ProductPresenter#existing_files
+        User#alive_product_files_preferred_for_product
+        SQL SELECT `product_files`.* FROM ( SELECT `product_files`.* FROM `product_files` INNER JOIN `links` ON `product_f
+          SQL SAVEPOINT active_record_1
+          SQL INSERT INTO `marketing_holdout_assignments` (`user_id`, `prior_sales_buc
+          SQL RELEASE SAVEPOINT active_record_1
+        LinkPolicy#create?
+          LinkPolicy#new?
+        UtmLinkPolicy#index?
+  -> 200 GET /products/{id}/edit

@@ -1,0 +1,12 @@
+diff --git a/Gemfile b/Gemfile
+index 3ece35469..4fb99c4bf 100644
+--- a/Gemfile
++++ b/Gemfile
+@@ -33,6 +33,7 @@ group :development, :test do
+ end
+ 
+ group :test do
++  gem "appmap"
+   gem "capybara", "~> 3.38"
+   gem "factory_bot_rails", "~> 6.4"
+   gem "faker", "~> 3.1"

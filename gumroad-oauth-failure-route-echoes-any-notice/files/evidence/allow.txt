@@ -1,0 +1,6 @@
+/users/auth/failure
+http://127.0.0.1/login
+http://127.0.0.1/settings/payments
+/login
+/settings/payments
+async_link_twitter_account

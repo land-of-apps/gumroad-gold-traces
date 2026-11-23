@@ -1,0 +1,16 @@
+== base
+  seed   refunds a successful purchase and moves the seller balance
+Blessed 0, seeded 2, unchanged 0 (of 2).
+2
+No baseline runs a code object matching 'ProductPresenter#existing_files' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'ExistingProductFilesController' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'collaborator_for?' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'LinksController#edit' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+== head
+  seed   refunds a successful purchase and moves the seller balance
+Blessed 0, seeded 2, unchanged 0 (of 2).
+2
+No baseline runs a code object matching 'ProductPresenter#existing_files' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'ExistingProductFilesController' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'collaborator_for?' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+No baseline runs a code object matching 'LinksController#edit' (2 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.

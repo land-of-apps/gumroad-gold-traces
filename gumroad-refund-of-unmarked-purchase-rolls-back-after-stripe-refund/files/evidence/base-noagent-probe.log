@@ -1,0 +1,56 @@
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad/config/boot.rb:18)
+[test-redis-isolation] slot 0 → Redis databases 14, 15, 16, 17 on localhost:6379
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad/config/boot.rb:18)
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad/config/boot.rb:18)
+[test-redis-isolation] slot 1 → Redis databases 22, 23, 24, 25 on localhost:6379
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad/config/boot.rb:18)
+Run options: exclude {benchmark: true}
+Probe: refund of a purchase never marked successful: 2026-09-23T00:09:03.000Z pid=89059 tid=1u1v INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/15"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad/config/routes.rb:590)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad/config/routes.rb:590)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad/config/routes.rb:590)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad/config/routes.rb:590)
+F [1.01s]
+
+
+Failures:
+
+  1) Probe: refund of a purchase never marked successful refunds and debits the seller's unpaid balance
+     Failure/Error: charge_processor = get_charge_processor(merchant_account.charge_processor_id)
+
+     NoMethodError:
+       undefined method 'charge_processor_id' for nil
+     # ./app/business/payments/charging/charge_processor.rb:150:in 'ChargeProcessor.create_payment_intent_or_charge!'
+     # ./app/models/purchase.rb:5059:in 'block in Purchase#create_charge_intent'
+     # ./app/models/purchase.rb:5095:in 'Purchase#with_charge_processor_error_handler'
+     # ./app/models/purchase.rb:5034:in 'Purchase#create_charge_intent'
+     # ./app/models/purchase.rb:2394:in 'Purchase#charge!'
+     # ./app/models/purchase.rb:2388:in 'Purchase#process!'
+     # ./spec/gold_traces/refund_unmarked_purchase_probe_spec.rb:15:in 'block (2 levels) in <main>'
+     # ./spec/spec_helper.rb:448:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:438:in 'block (3 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:437:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:420:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:419:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:412:in 'block (2 levels) in <top (required)>'
+
+Top 1 slowest examples (1.01 seconds, 94.4% of total time):
+  Probe: refund of a purchase never marked successful refunds and debits the seller's unpaid balance
+    1.01 seconds ./spec/gold_traces/refund_unmarked_purchase_probe_spec.rb:19
+
+Finished in 1.08 seconds (files took 8.97 seconds to load)
+1 example, 1 failure
+
+Failed examples:
+
+rspec ./spec/gold_traces/refund_unmarked_purchase_probe_spec.rb:19 # Probe: refund of a purchase never marked successful refunds and debits the seller's unpaid balance
+

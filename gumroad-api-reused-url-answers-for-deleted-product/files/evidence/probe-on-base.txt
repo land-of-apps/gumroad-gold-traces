@@ -1,0 +1,7 @@
+     Failure/Error: let!(:live) { create(:product, user: seller, name: "New course").tap { _1.update!(custom_permalink: "oldcourse") } }
+       Validation failed: Custom permalink is already used by another one of your products
+     Failure/Error: let!(:live) { create(:product, user: seller, name: "New course").tap { _1.update!(custom_permalink: "oldcourse") } }
+       Validation failed: Custom permalink is already used by another one of your products
+     Failure/Error: let!(:live) { create(:product, user: seller, name: "New course").tap { _1.update!(custom_permalink: "oldcourse") } }
+       Validation failed: Custom permalink is already used by another one of your products
+3 examples, 3 failures

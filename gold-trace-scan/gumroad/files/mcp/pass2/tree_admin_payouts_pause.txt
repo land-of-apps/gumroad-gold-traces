@@ -1,0 +1,314 @@
+#1 CALL  OpenSSL::Random.random_bytes (OpenSSL::Random.random_bytes) [0ms]  → <v3>
+#3 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+#5 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+#7 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+#9 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v10>
+#11 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v12>
+#13 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+#15 CALL  app/models/concerns/User#tiktok_pixel_id (app/models/concerns/json_data.rb:36) [0ms]
+  #16 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+    #17 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+      #18 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v15>
+      #20 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #23 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+#27 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v10>
+#29 SQL   SAVEPOINT active_record_1 [0ms]
+#31 SQL   SELECT ? AS one FROM `users` WHERE `users`.`username` = CAST(? AS BINARY) LIMIT ? [0ms]
+#33 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v10>
+#35 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v10>
+#37 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v10>
+#39 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+#41 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+#43 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+#45 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v12>
+#47 SQL   SELECT ? AS one FROM `users` WHERE `users`.`email` = ? LIMIT ? [0ms]
+#49 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v12>
+#51 CALL  app/validators/EmailFormatValidator#validate_each (app/validators/email_format_validator.rb:22) [0ms]
+  #52 CALL  app/validators/EmailFormatValidator.valid? (app/validators/email_format_validator.rb:16) [0ms]  → true
+#55 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v12>
+#57 CALL  app/validators/DisposableEmailValidator#validate_each (app/validators/disposable_email_validator.rb:32) [1ms]
+  #58 CALL  app/validators/DisposableEmailValidator.disposable? (app/validators/disposable_email_validator.rb:11) [1ms]
+    #59 CALL  app/validators/DisposableEmailValidator.disposable_domains (app/validators/disposable_email_validator.rb:7) [0ms]  → <v24>
+#63 CALL  app/models/concerns/User#tiktok_pixel_id (app/models/concerns/json_data.rb:36) [0ms]
+  #64 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+    #65 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+    #67 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+#71 CALL  app/models/concerns/User#payout_frequency (app/models/concerns/json_data.rb:36) [0ms]  → <v26>
+  #72 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]  → <v26>
+    #73 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+    #75 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+#79 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v28>
+#81 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v28>
+#83 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v28>
+#85 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v30>
+#87 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v32>
+#89 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v34>
+#91 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+  #92 CALL  app/models/concerns/User#custom_fee_per_thousand (app/models/concerns/json_data.rb:36) [0ms]
+    #93 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+      #94 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+      #96 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+#101 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+#103 CALL  app/modules/user/User::Validations#json_data_must_be_hash (app/modules/user/validations.rb:78) [0ms]
+  #104 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+#107 CALL  app/models/concerns/User#blocked_by_email_domain? (app/models/concerns/attribute_blockable.rb:223) [1ms]
+  #108 CALL  app/models/concerns/AttributeBlockable#blocked_object_by_method (app/models/concerns/attribute_blockable.rb:282) [1ms]
+    #109 CALL  app/models/concerns/AttributeBlockable#blocked_by_attributes (app/models/concerns/attribute_blockable.rb:80) [0ms]  → <v15>
+    #111 CALL  app/models/User#email_domain (app/models/user.rb:908) [0ms]  → <v38>
+    #113 SQL   SELECT `platform_blocks`.* FROM `platform_blocks` WHERE `platform_blocks`.`blocked_at` IS NOT ? AND (expires_at IS ? OR… [0ms]
+    #115 CALL  app/models/concerns/AttributeBlockable#blocked_by_attributes (app/models/concerns/attribute_blockable.rb:80) [0ms]  → <v15>
+#119 CALL  app/models/concerns/User#blocked_by_account_created_ip? (app/models/concerns/attribute_blockable.rb:223) [1ms]
+  #120 CALL  app/models/concerns/AttributeBlockable#blocked_object_by_method (app/models/concerns/attribute_blockable.rb:282) [1ms]
+    #121 CALL  app/models/concerns/AttributeBlockable#blocked_by_attributes (app/models/concerns/attribute_blockable.rb:80) [0ms]  → <v41>
+    #123 SQL   SELECT `platform_blocks`.* FROM `platform_blocks` WHERE `platform_blocks`.`blocked_at` IS NOT ? AND (expires_at IS ? OR… [0ms]
+    #125 CALL  app/models/concerns/AttributeBlockable#blocked_by_attributes (app/models/concerns/attribute_blockable.rb:80) [0ms]  → <v41>
+#129 CALL  app/services/GmailAbuseFilter.exists? (app/services/gmail_abuse_filter.rb:7) [0ms]
+#131 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v44>
+#133 CALL  app/validators/EmailFormatValidator#validate_each (app/validators/email_format_validator.rb:22) [0ms]
+  #134 CALL  app/validators/EmailFormatValidator.valid? (app/validators/email_format_validator.rb:16) [0ms]  → true
+#137 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v47>
+#139 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <int:v49>
+#141 CALL  app/models/User#save_external_id (app/models/user.rb:709) [1ms]
+  #142 SQL   SELECT `users`.* FROM `users` WHERE `users`.`external_id` = ? LIMIT ? [0ms]
+#145 CALL  app/modules/user/User::DeviseInternal#confirmation_required? (app/modules/user/devise_internal.rb:13) [0ms]
+#147 CALL  lib/utilities/Feature.active? (lib/utilities/feature.rb:38) [0ms]  → true
+#149 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v15>
+#151 SQL   INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_token`, `reset_password_sent_at`, `remember_created… [0ms]
+#153 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v15>
+#155 CALL  app/modules/user/User::DeviseInternal#confirmation_required? (app/modules/user/devise_internal.rb:13) [0ms]
+#157 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+#159 CALL  app/modules/Deletable#being_marked_as_deleted? (app/modules/deletable.rb:43) [0ms]
+#161 CALL  app/models/concerns/user/User::StripeConnect#has_brazilian_stripe_connect_account? (app/models/concerns/user/stripe_connect.rb:44) [2ms]
+  #162 CALL  app/business/payments/charging/implementations/stripe/StripeChargeProcessor.charge_processor_id (app/business/payments/charging/implementations/stripe/stripe_charge_processor.rb:54) [0ms]  → <v55>
+  #164 CALL  app/models/User#merchant_account (app/models/user.rb:642) [2ms]
+    #165 CALL  app/business/payments/charging/implementations/stripe/StripeChargeProcessor.charge_processor_id (app/business/payments/charging/implementations/stripe/stripe_charge_processor.rb:54) [0ms]  → <v55>
+    #167 CALL  app/modules/user/User::FeatureStatus#has_stripe_account_connected? (app/modules/user/feature_status.rb:114) [1ms]
+      #168 CALL  app/modules/user/User::FeatureStatus#merchant_migration_enabled? (app/modules/user/feature_status.rb:9) [1ms]
+        #169 CALL  lib/utilities/Feature.active? (lib/utilities/feature.rb:38) [1ms]
+          #170 CALL  app/models/User#username (app/models/user.rb:600) [0ms]  → <v10>
+          #172 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+            #173 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #179 CALL  app/business/payments/charging/implementations/stripe/StripeChargeProcessor.charge_processor_id (app/business/payments/charging/implementations/stripe/stripe_charge_processor.rb:54) [0ms]  → <v55>
+    #181 SQL   SELECT `merchant_accounts`.* FROM `merchant_accounts` WHERE `merchant_accounts`.`user_id` = ? AND `merchant_accounts`.`… [0ms]
+#185 SQL   SELECT ? AS one FROM `affiliates` WHERE `affiliates`.`type` = ? AND `affiliates`.`affiliate_user_id` = ? LIMIT ? [0ms]
+#187 SQL   INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_basis_points`, `created_at`, `updated_at`, `dele… [0ms]
+#189 SQL   SELECT `affiliates`.`id`, `affiliates`.`seller_id`, `affiliates`.`affiliate_user_id`, `affiliates`.`affiliate_basis_poi… [0ms]
+#191 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+#193 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+#195 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+#197 SQL   SELECT ? AS one FROM `refund_policies` WHERE `refund_policies`.`seller_id` = ? AND `refund_policies`.`product_id` IS ? … [0ms]
+#199 SQL   SELECT ? AS one FROM `users` WHERE `users`.`id` = ? AND (flags & ? != ?) LIMIT ? [0ms]
+#201 SQL   INSERT INTO `refund_policies` (`seller_id`, `product_id`, `title`, `fine_print`, `created_at`, `updated_at`, `max_refun… [0ms]
+#203 SQL   SELECT `refund_policies`.* FROM `refund_policies` WHERE `refund_policies`.`seller_id` = ? AND `refund_policies`.`produc… [0ms]
+#205 CALL  app/models/User#subdomain (app/models/user.rb:1152) [0ms]  → <v62>
+  #206 CALL  app/models/User#username (app/models/user.rb:600) [0ms]  → <v10>
+  #208 CALL  app/modules/Subdomain.from_username (app/modules/subdomain.rb:30) [0ms]  → <v62>
+#211 CALL  sidekiq/Sidekiq::Client#push (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/sidekiq-7.3.4/lib/sidekiq/client.rb:103) [0ms]  → <hex:v67>
+  #212 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v66>
+  #214 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v65>
+#217 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+#219 CALL  app/modules/user/User::DeviseInternal#confirmation_required? (app/modules/user/devise_internal.rb:13) [0ms]
+#221 SQL   UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ? [0ms]
+#223 SQL   UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ? [0ms]
+#225 SQL   UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ? [0ms]
+#227 SQL   SHOW FULL FIELDS FROM `admin_api_tokens` [0ms]
+#229 CALL  app/models/AdminApiToken.mint! (app/models/admin_api_token.rb:22) [8ms]  → <v71>
+  #230 CALL  app/models/AdminApiToken.mint_with_plaintext! (app/models/admin_api_token.rb:28) [8ms]  → <v75>
+    #231 CALL  app/models/AdminApiToken.generate_plaintext_token (app/models/admin_api_token.rb:64) [0ms]  → <v71>
+      #232 CALL  app/models/AdminApiToken.generate_token (app/models/admin_api_token.rb:68) [0ms]  → <v71>
+    #235 CALL  app/models/AdminApiToken.hash_token (app/models/admin_api_token.rb:60) [0ms]  → <hex:v72>
+    #237 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+    #239 CALL  app/models/AdminApiToken.generate_token (app/models/admin_api_token.rb:68) [0ms]  → <v74>
+    #241 SQL   SAVEPOINT active_record_1 [0ms]
+    #243 SQL   SELECT ? AS one FROM `admin_api_tokens` WHERE `admin_api_tokens`.`external_id` = ? LIMIT ? [0ms]
+    #245 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+    #247 SQL   SELECT ? AS one FROM `admin_api_tokens` WHERE `admin_api_tokens`.`external_id` = ? LIMIT ? [0ms]
+    #249 SQL   SELECT ? AS one FROM `admin_api_tokens` WHERE `admin_api_tokens`.`token_hash` = ? LIMIT ? [0ms]
+    #251 SQL   INSERT INTO `admin_api_tokens` (`external_id`, `actor_user_id`, `token_hash`, `last_used_at`, `revoked_at`, `expires_at… [0ms]
+    #253 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+#257 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v77>
+#259 HTTP→ POST /internal/admin/payouts/pause → HTTP 200 [161ms]
+  #260 CALL  actionpack/ActionDispatch::Cookies::CookieJar#update (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:361) [0ms]  → <v109>
+  #262 CALL  lib/ApiDomainConstraint.matches? (lib/api_domain_constraint.rb:4) [0ms]  → true
+  #264 CALL  app/services/UserCustomDomainRequestService.valid? (app/services/user_custom_domain_request_service.rb:5) [36ms]  → true
+    #265 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]
+    #267 CALL  lib/DiscoverDomainConstraint.matches? (lib/discover_domain_constraint.rb:4) [0ms]
+    #269 SQL   SHOW FULL FIELDS FROM `custom_domains` [0ms]
+    #271 SQL   SHOW CREATE TABLE `custom_domains` [0ms]
+    #273 CALL  app/models/CustomDomain.find_by_host (app/models/custom_domain.rb:120) [13ms]
+      #274 SQL   SELECT `custom_domains`.* FROM `custom_domains` WHERE `custom_domains`.`deleted_at` IS ? AND `custom_domains`.`domain` … [0ms]
+  #278 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v118>
+  #280 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v120>
+  #282 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v123>
+  #284 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v125>
+  #286 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v125>
+  #288 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #290 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #292 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #294 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [1ms]
+    #295 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [1ms]
+      #296 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [1ms]
+        #297 SQL   SELECT `oauth_access_tokens`.* FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = ? LIMIT ? [0ms]
+        #299 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #304 CALL  app/controllers/ApplicationController#set_is_mobile (app/controllers/application_controller.rb:77) [0ms]
+    #305 CALL  app/controllers/ApplicationController#is_mobile? (app/controllers/application_controller.rb:81) [0ms]
+  #308 CALL  app/services/SubdomainRedirectorService#redirect_url_for (app/services/subdomain_redirector_service.rb:37) [0ms]
+    #309 CALL  app/services/SubdomainRedirectorService#redirects (app/services/subdomain_redirector_service.rb:18) [0ms]  → <v15>
+  #312 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #313 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #314 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #315 SQL   SELECT `oauth_access_tokens`.* FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = ? LIMIT ? [0ms]
+        #317 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #322 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #323 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #324 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]
+        #325 SQL   SELECT `oauth_access_tokens`.* FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = ? LIMIT ? [0ms]
+        #327 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #332 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <uuid:v130>
+  #334 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v132>
+  #336 CALL  app/models/AdminApiToken.authenticate (app/models/admin_api_token.rb:48) [1ms]  → <v135>
+    #337 CALL  app/models/AdminApiToken.hash_token (app/models/admin_api_token.rb:60) [0ms]  → <hex:v72>
+    #339 SQL   SELECT `admin_api_tokens`.* FROM `admin_api_tokens` WHERE `admin_api_tokens`.`token_hash` = ? LIMIT ? [0ms]
+    #341 CALL  activesupport/ActiveSupport::SecurityUtils.secure_compare (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/security_utils.rb:33) [0ms]  → true
+    #343 CALL  app/models/AdminApiToken#active? (app/models/admin_api_token.rb:76) [0ms]  → true
+      #344 CALL  app/models/AdminApiToken#expired? (app/models/admin_api_token.rb:85) [0ms]
+  #348 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+  #350 CALL  app/models/AdminApiToken#record_used! (app/models/admin_api_token.rb:89) [1ms]  → true
+    #351 SQL   UPDATE `admin_api_tokens` SET `admin_api_tokens`.`last_used_at` = ? WHERE `admin_api_tokens`.`id` = ? [0ms]
+  #354 SQL   SELECT `users`.* FROM `users` WHERE `users`.`deleted_at` IS ? AND `users`.`external_id` = ? LIMIT ? [0ms]
+  #356 CALL  app/controllers/api/internal/admin/Api::Internal::Admin::PayoutsController#pause (app/controllers/api/internal/admin/payouts_controller.rb:24) [92ms]  → <v148>
+    #357 CALL  app/models/User#payouts_paused_by_source (app/models/user.rb:1318) [0ms]
+      #358 CALL  app/models/User#payouts_paused? (app/models/user.rb:1314) [0ms]
+    #361 CALL  app/models/concerns/User#payouts_paused_by= (app/models/concerns/json_data.rb:46) [0ms]  → <int:v68>
+      #362 CALL  app/models/concerns/JsonData#set_json_data_for_attr (app/models/concerns/json_data.rb:65) [0ms]  → <int:v68>
+        #363 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v15>
+          #364 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #369 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+    #371 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+    #373 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+    #375 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v138>
+    #377 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]  → <v139>
+    #379 CALL  app/models/concerns/StrippedFields::StrippedField.before_validation (app/models/concerns/stripped_fields.rb:64) [0ms]
+    #381 CALL  app/models/concerns/User#tiktok_pixel_id (app/models/concerns/json_data.rb:36) [0ms]
+      #382 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+        #383 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+        #385 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+    #389 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+    #391 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+    #393 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+    #395 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v139>
+    #397 CALL  app/models/concerns/User#tiktok_pixel_id (app/models/concerns/json_data.rb:36) [0ms]
+      #398 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+        #399 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+        #401 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+    #405 SQL   SAVEPOINT active_record_1 [0ms]
+    #407 SQL   SELECT `active_storage_attachments`.* FROM `active_storage_attachments` WHERE `active_storage_attachments`.`record_id` … [0ms]
+    #409 CALL  app/models/concerns/User#payout_frequency (app/models/concerns/json_data.rb:36) [0ms]  → <v26>
+      #410 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]  → <v26>
+        #411 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+        #413 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+    #417 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+    #419 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v30>
+    #421 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v32>
+    #423 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v34>
+    #425 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]
+      #426 CALL  app/models/concerns/User#custom_fee_per_thousand (app/models/concerns/json_data.rb:36) [0ms]
+        #427 CALL  app/models/concerns/JsonData#json_data_for_attr (app/models/concerns/json_data.rb:74) [0ms]
+          #428 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+          #430 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+    #435 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+    #437 CALL  app/modules/user/User::Validations#json_data_must_be_hash (app/modules/user/validations.rb:78) [0ms]
+      #438 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+    #441 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v141>
+    #443 CALL  app/validators/EmailFormatValidator#validate_each (app/validators/email_format_validator.rb:22) [0ms]
+      #444 CALL  app/validators/EmailFormatValidator.valid? (app/validators/email_format_validator.rb:16) [0ms]  → true
+    #447 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <v47>
+    #449 CALL  app/models/User#read_attribute_for_validation (app/models/user.rb:1188) [0ms]  → <int:v49>
+    #451 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v142>
+    #453 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #455 CALL  app/models/concerns/JsonData#json_data (app/models/concerns/json_data.rb:54) [0ms]  → <v140>
+    #457 SQL   SELECT `users`.`json_data` FROM `users` WHERE `users`.`id` = ? LIMIT ? FOR UPDATE [0ms]
+    #459 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #461 CALL  app/models/User#save_external_id (app/models/user.rb:709) [0ms]
+    #463 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #465 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v142>
+    #467 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v140>
+    #469 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v142>
+    #471 SQL   UPDATE `users` SET `users`.`flags` = ?, `users`.`json_data` = ? WHERE `users`.`id` = ? [0ms]
+    #473 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v142>
+    #475 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #477 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #479 CALL  app/models/User#clear_products_cache (app/models/user.rb:1003) [1ms]  → <v143>
+      #480 SQL   SELECT `links`.`id` FROM `links` WHERE `links`.`user_id` = ? [0ms]
+    #483 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #485 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #487 SQL   SHOW FULL FIELDS FROM `comments` [0ms]
+    #489 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+    #491 SQL   SELECT ? AS one FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+    #493 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+    #495 CALL  app/models/Comment.normalize_content (app/models/comment.rb:71) [0ms]  → <v79>
+    #497 SQL   INSERT INTO `comments` (`commentable_id`, `commentable_type`, `author_id`, `author_name`, `content`, `comment_type`, `j… [0ms]
+    #499 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+    #501 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #503 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v15>
+    #505 CALL  app/models/User#seller_profile (app/models/user.rb:937) [25ms]  → <v145>
+      #506 SQL   SHOW FULL FIELDS FROM `seller_profiles` [0ms]
+      #508 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+      #510 SQL   SELECT `seller_profiles`.* FROM `seller_profiles` WHERE `seller_profiles`.`seller_id` = ? LIMIT ? [0ms]
+    #513 CALL  actionpack/ActionController::Renderers#render_to_body (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_controller/metal/renderers.rb:154) [0ms]  → <v148>
+      #514 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v148>
+    #517 SQL   SHOW FULL FIELDS FROM `admin_api_audit_logs` [0ms]
+    #519 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+    #521 SQL   SAVEPOINT active_record_1 [0ms]
+    #523 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+    #525 SQL   SELECT `admin_api_tokens`.* FROM `admin_api_tokens` WHERE `admin_api_tokens`.`id` = ? LIMIT ? [0ms]
+    #527 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v150>
+    #529 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v149>
+    #531 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v150>
+    #533 SQL   INSERT INTO `admin_api_audit_logs` (`actor_user_id`, `admin_api_token_id`, `action`, `target_type`, `target_id`, `targe… [0ms]
+    #535 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v149>
+    #537 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+  #540 CALL  app/controllers/concerns/CsrfTokenInjector#inject_csrf_token (app/controllers/concerns/csrf_token_injector.rb:19) [0ms]
+    #541 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v152>
+  #544 CALL  app/modules/LogrageHelper#append_info_to_payload (app/modules/lograge_helper.rb:6) [1ms]
+    #545 SQL   SELECT `oauth_access_tokens`.* FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = ? LIMIT ? [0ms]
+    #547 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]
+  #550 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #552 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #554 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v157>
+  #556 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v159>
+  #558 CALL  activesupport/ActiveSupport::MessageEncryptor#encrypt_and_sign (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/message_encryptor.rb:220) [0ms]  → <v178>
+    #559 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v163>
+    #561 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v165>
+    #563 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v166>
+    #565 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v167>
+    #567 CALL  openssl/OpenSSL::Cipher#random_iv (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/cipher.rb:55) [0ms]  → <v169>
+      #568 CALL  OpenSSL::Random.random_bytes (OpenSSL::Random.random_bytes) [0ms]  → <v169>
+      #570 CALL  OpenSSL::Cipher#iv= (OpenSSL::Cipher#iv=) [0ms]  → <v169>
+    #573 CALL  OpenSSL::Cipher#auth_data= (OpenSSL::Cipher#auth_data=) [0ms]  →
+    #575 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  → <v171>
+    #577 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  →
+    #579 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v173>
+    #581 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v175>
+    #583 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v177>
+  #586 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <v178>
+#589 CALL  app/models/concerns/AttributeBlockable#reload (app/models/concerns/attribute_blockable.rb:84) [1ms]  → <v190>
+  #590 CALL  app/models/concerns/user/User::DashboardNavItems#reload (app/models/concerns/user/dashboard_nav_items.rb:22) [1ms]  → <v190>
+    #591 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+#595 SQL   SELECT COUNT(*) FROM `comments` WHERE `comments`.`commentable_id` = ? AND `comments`.`commentable_type` = ? AND `commen… [0ms]

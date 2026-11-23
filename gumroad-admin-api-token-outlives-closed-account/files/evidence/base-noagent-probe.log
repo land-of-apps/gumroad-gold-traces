@@ -1,0 +1,77 @@
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-7784-base/config/boot.rb:18)
+[test-redis-isolation] slot 0 → Redis databases 14, 15, 16, 17 on localhost:6379
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-7784-base/config/boot.rb:18)
+Run options: exclude {benchmark: true}
+Account closure and staff state: 2026-09-23T01:33:50.092Z pid=135022 tid=2yge INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/15"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7784-base/config/routes.rb:574)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7784-base/config/routes.rb:574)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7784-base/config/routes.rb:574)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7784-base/config/routes.rb:574)
+probe A before closure: Gumroad(deleted=false team_member=true) Member(deleted=false team_member=true) Outsider(deleted=false team_member=true) member admin gate={status: 302, location: "/products", impersonating: true}
+probe A closure: {status: 200, success: true, message: nil}
+probe A after closure: Gumroad(deleted=true team_member=true) Member(deleted=false team_member=true) Outsider(deleted=false team_member=true) member admin gate={status: 302, location: "/products", impersonating: true} outsider gate={status: 302, location: "/products", impersonating: true}
+Fprobe B before closure: Staffer(deleted=false team_member=true) whoami=200 users/info=200 email_in_body=true
+probe B closure: {status: 200, success: true, message: nil} token_active=true
+probe B after closure: Staffer(deleted=true team_member=true) whoami=200 users/info=200 email_in_body=true
+probe B after revoke: whoami=401
+Fprobe C closure: {status: 200, success: true, message: nil} Erased(deleted=true team_member=true)
+probe C after erasure: [deleted](deleted=true team_member=true) email=deleted-N@deleted.gumroad.com name=[deleted]
+F [1.43s]
+
+
+Failures:
+
+  1) Account closure and staff state A: closing the Gumroad account and the staff flag of its team members
+     Failure/Error: expect(member.is_team_member?).to eq(false)
+       Expected true to eq false.
+     # ./spec/gold_traces/closed_staff_account_probe_spec.rb:67:in 'block (2 levels) in <main>'
+     # ./spec/gold_traces/closed_staff_account_probe_spec.rb:16:in 'block (2 levels) in <main>'
+     # ./spec/spec_helper.rb:448:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:420:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:419:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:412:in 'block (2 levels) in <top (required)>'
+
+  2) Account closure and staff state B: a staff member closes their own account while holding an admin API token
+     Failure/Error: expect(staff.is_team_member?).to eq(false)
+       Expected true to eq false.
+     # ./spec/gold_traces/closed_staff_account_probe_spec.rb:106:in 'block (2 levels) in <main>'
+     # ./spec/gold_traces/closed_staff_account_probe_spec.rb:16:in 'block (2 levels) in <main>'
+     # ./spec/spec_helper.rb:448:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:420:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:419:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:412:in 'block (2 levels) in <top (required)>'
+
+  3) Account closure and staff state C: GDPR erasure of a staff account that was closed earlier
+     Failure/Error: expect(staff.is_team_member?).to eq(false)
+       Expected true to eq false.
+     # ./spec/gold_traces/closed_staff_account_probe_spec.rb:121:in 'block (2 levels) in <main>'
+     # ./spec/gold_traces/closed_staff_account_probe_spec.rb:16:in 'block (2 levels) in <main>'
+     # ./spec/spec_helper.rb:448:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:420:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:419:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:412:in 'block (2 levels) in <top (required)>'
+
+Top 3 slowest examples (1.43 seconds, 95.0% of total time):
+  Account closure and staff state A: closing the Gumroad account and the staff flag of its team members
+    0.82617 seconds ./spec/gold_traces/closed_staff_account_probe_spec.rb:47
+  Account closure and staff state B: a staff member closes their own account while holding an admin API token
+    0.46704 seconds ./spec/gold_traces/closed_staff_account_probe_spec.rb:72
+  Account closure and staff state C: GDPR erasure of a staff account that was closed earlier
+    0.13593 seconds ./spec/gold_traces/closed_staff_account_probe_spec.rb:110
+
+Finished in 1.5 seconds (files took 2.99 seconds to load)
+3 examples, 3 failures
+
+Failed examples:
+
+rspec ./spec/gold_traces/closed_staff_account_probe_spec.rb:47 # Account closure and staff state A: closing the Gumroad account and the staff flag of its team members
+rspec ./spec/gold_traces/closed_staff_account_probe_spec.rb:72 # Account closure and staff state B: a staff member closes their own account while holding an admin API token
+rspec ./spec/gold_traces/closed_staff_account_probe_spec.rb:110 # Account closure and staff state C: GDPR erasure of a staff account that was closed earlier
+

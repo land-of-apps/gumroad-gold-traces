@@ -1,0 +1,27 @@
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-8157-head/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+Run options: include {full_description: /(?-mix:a\ bare\ request\ is\ sent\ to\ login)|(?-mix:a\ real\ Stripe\ Connect\ failure\ still\ carries\ its\ error_description\ to\ payments\ settings)/}
+OAuth failure route hit without a strategy: 2026-10-06T20:37:10.907Z pid=89524 tid=1stw INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+. [3.45s]
+
+
+Top 2 slowest examples (3.44 seconds, 96.4% of total time):
+  OAuth failure route hit without a strategy a bare request is sent to login
+    3.42 seconds 
+  OAuth failure route hit without a strategy a real Stripe Connect failure still carries its error_description to payments settings
+    0.02604 seconds 
+
+Finished in 3.57 seconds (files took 6.59 seconds to load)
+2 examples, 0 failures
+
+  OK   a bare request is sent to login: 66.1 KiB, 158 events, 38 code objects, 0 SQL, 1 HTTP, 14 labels
+  OK   a real Stripe Connect failure still carries its error_description to payments settings: 60.6 KiB, 146 events, 36 code objects, 0 SQL, 1 HTTP, 12 labels
+  seed   a bare request is sent to login
+  seed   a real Stripe Connect failure still carries its error_description to payments settings
+Blessed 0, seeded 2, unchanged 0 (of 2).

@@ -1,0 +1,146 @@
+== Probe_team_invitations_from_an_unreviewed_seller_PR_7760_does_not_put_the_seller-written_display_name_in_the_mail_to_a_stranger.appmap.json
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_toke
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `refund_policies` (`seller_id`, `product_id`, `title`, `fine
+SQL RELEASE SAVEPOINT active_record_1
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP POST /settings/team/invitations.:format
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+  Settings::Team::InvitationsController#create
+    Settings::Team::TeamInvitationPolicy#create?
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    TeamInvitationThrottle.check
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    SQL SAVEPOINT active_record_1
+    SQL INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_a
+    SQL RELEASE SAVEPOINT active_record_1
+  -> 200 POST /settings/team/invitations.:format
+    TeamMailer#invite
+      User#display_name
+== Probe_team_invitations_from_an_unreviewed_seller_PR_7760_refuses_a_suspended_seller_s_resend_control_refused_on_both_sides.appmap.json
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_toke
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `refund_policies` (`seller_id`, `product_id`, `title`, `fine
+SQL RELEASE SAVEPOINT active_record_1
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP POST /settings/team/invitations.:format
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+  Settings::Team::InvitationsController#create
+    Settings::Team::TeamInvitationPolicy#create?
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    TeamInvitationThrottle.check
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    SQL SAVEPOINT active_record_1
+    SQL INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_a
+    SQL RELEASE SAVEPOINT active_record_1
+  -> 200 POST /settings/team/invitations.:format
+SQL SAVEPOINT active_record_1
+SQL UPDATE `users` SET `users`.`updated_at` = ?, `users`.`user_risk_state` =
+SQL INSERT INTO `seller_profiles` (`seller_id`, `highlight_color`, `backgrou
+SQL RELEASE SAVEPOINT active_record_1
+    TeamMailer#invite
+      User#display_name
+HTTP PUT /settings/team/invitations/{id}/resend_invitation.:format
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+  -> 200 PUT /settings/team/invitations/{id}/resend_invitation.:format
+== Probe_team_invitations_from_an_unreviewed_seller_PR_7760_stops_an_unreviewed_seller_at_three_invitations_in_total_revoked_ones_included.appmap.json
+SQL SAVEPOINT active_record_1
+SQL INSERT INTO `users` (`email`, `encrypted_password`, `reset_password_toke
+SQL INSERT INTO `affiliates` (`seller_id`, `affiliate_user_id`, `affiliate_b
+SQL INSERT INTO `refund_policies` (`seller_id`, `product_id`, `title`, `fine
+SQL RELEASE SAVEPOINT active_record_1
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+SQL UPDATE `users` SET `users`.`flags` = ? WHERE `users`.`id` = ?
+HTTP POST /settings/team/invitations.:format
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`current_sign_in
+  SQL RELEASE SAVEPOINT active_record_1
+  Settings::Team::InvitationsController#create
+    Settings::Team::TeamInvitationPolicy#create?
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    TeamInvitationThrottle.check
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    SQL SAVEPOINT active_record_1
+    SQL INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_a
+    SQL RELEASE SAVEPOINT active_record_1
+  -> 200 POST /settings/team/invitations.:format
+HTTP POST /settings/team/invitations.:format
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ?, `users`.`last_sign_in_ip
+  SQL INSERT INTO `seller_profiles` (`seller_id`, `highlight_color`, `backgrou
+  SQL RELEASE SAVEPOINT active_record_1
+  Settings::Team::InvitationsController#create
+    Settings::Team::TeamInvitationPolicy#create?
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    TeamInvitationThrottle.check
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    SQL SAVEPOINT active_record_1
+    SQL INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_a
+    SQL RELEASE SAVEPOINT active_record_1
+  -> 200 POST /settings/team/invitations.:format
+HTTP POST /settings/team/invitations.:format
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ? WHERE `users`.`id` = ?
+  SQL RELEASE SAVEPOINT active_record_1
+  Settings::Team::InvitationsController#create
+    Settings::Team::TeamInvitationPolicy#create?
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    TeamInvitationThrottle.check
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    SQL SAVEPOINT active_record_1
+    SQL INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_a
+    SQL RELEASE SAVEPOINT active_record_1
+  -> 200 POST /settings/team/invitations.:format
+TeamInvitation#update_as_deleted!
+  SQL SAVEPOINT active_record_1
+  TeamInvitation#not_deleted?
+  TeamInvitation#not_deleted?
+  SQL UPDATE `team_invitations` SET `team_invitations`.`updated_at` = ?, `team
+  SQL RELEASE SAVEPOINT active_record_1
+HTTP POST /settings/team/invitations.:format
+  SQL SAVEPOINT active_record_1
+  SQL UPDATE `users` SET `users`.`sign_in_count` = ? WHERE `users`.`id` = ?
+  SQL RELEASE SAVEPOINT active_record_1
+  Settings::Team::InvitationsController#create
+    Settings::Team::TeamInvitationPolicy#create?
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    TeamInvitationThrottle.check
+    TeamInvitation#not_deleted?
+    TeamInvitation#not_deleted?
+    SQL SAVEPOINT active_record_1
+    SQL INSERT INTO `team_invitations` (`seller_id`, `email`, `role`, `created_a
+    SQL RELEASE SAVEPOINT active_record_1
+  -> 200 POST /settings/team/invitations.:format
+    TeamMailer#invite
+      User#display_name
+    TeamMailer#invite
+      User#display_name
+    TeamMailer#invite
+      User#display_name
+    TeamMailer#invite
+      User#display_name
+TeamInvitation.not_deleted

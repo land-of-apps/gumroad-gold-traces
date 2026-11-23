@@ -1,0 +1,15 @@
+Archiving base (6 gold trace(s))...
+Archiving head (6 gold trace(s))...
+Comparing...
+Base: c47179e5a = c47179e5a gold traces: download page writes (custom field, consumption analytics), added for coverage (6 gold traces)
+Head: ddba3206d = ddba3206d gold traces: download page writes (custom field, consumption analytics), added for coverage (6 gold traces)
+
+Traces: 1 changed, 0 new, 0 removed.
+  changed  rspec/Gold_trace_download_page_writes_stores_the_buyer_s_answer_to_a_post-purchase_custom_field  (diff/rspec/Gold_trace_download_page_writes_stores_the_buyer_s_answer_to_a_post-purchase_custom_field.diff.sequence.json)
+SQL: 1 new queries, 0 removed; tables +url_redirects.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Change report: /home/ubuntu/gumroad-7928-evidence/review-ws/out/report/change-report.json
+Diff diagrams: /home/ubuntu/gumroad-7928-evidence/review-ws/out/report/diff
+Source diff:   git diff c47179e5a..ddba3206d

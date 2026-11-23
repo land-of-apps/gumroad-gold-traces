@@ -1,0 +1,47 @@
+
+[test-redis-isolation] slot 0 → Redis databases 14, 15, 16, 17 on localhost:6379
+sidekiq-pro is not installed
+Run options: exclude {benchmark: true}
+Probe: content delivery after refund: 2026-09-25T02:32:13.000Z pid=12690 tid=74q INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/15"}
+.** [2.2s]
+
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) Probe: content delivery after refund refuses the streaming manifest for a refunded purchase
+     # smil is not behind check_permissions on e33840b
+     Failure/Error: expect(response).not_to have_http_status(:ok)
+       expected the response not to have status code :ok (200) but it did
+     # ./spec/gold_traces/content_delivery_probe_spec.rb:30:in 'block (2 levels) in <main>'
+     # ./spec/spec_helper.rb:448:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:438:in 'block (3 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:437:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:420:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:419:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:412:in 'block (2 levels) in <top (required)>'
+
+  2) Probe: content delivery after refund refuses the media urls for a refunded purchase
+     # media_urls is not behind check_permissions on e33840b
+     Failure/Error: expect(response).not_to have_http_status(:ok)
+       expected the response not to have status code :ok (200) but it did
+     # ./spec/gold_traces/content_delivery_probe_spec.rb:38:in 'block (2 levels) in <main>'
+     # ./spec/spec_helper.rb:448:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:438:in 'block (3 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:437:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:420:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:419:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:412:in 'block (2 levels) in <top (required)>'
+
+Top 3 slowest examples (2.2 seconds, 95.9% of total time):
+  Probe: content delivery after refund refuses the file download page for a refunded purchase
+    1.64 seconds ./spec/gold_traces/content_delivery_probe_spec.rb:20
+  Probe: content delivery after refund refuses the media urls for a refunded purchase
+    0.30216 seconds ./spec/gold_traces/content_delivery_probe_spec.rb:34
+  Probe: content delivery after refund refuses the streaming manifest for a refunded purchase
+    0.25839 seconds ./spec/gold_traces/content_delivery_probe_spec.rb:26
+
+Finished in 2.3 seconds (files took 2.68 seconds to load)
+3 examples, 0 failures, 2 pending
+

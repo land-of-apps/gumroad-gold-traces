@@ -1,0 +1,69 @@
+DEPRECATION WARNING: ActiveSupport::Configurable is deprecated without replacement, and will be removed in Rails 8.2.
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+[test-redis-isolation] no free Redis database block on localhost:6379 (16 databases = 0 concurrent runs); falling back to the shared databases in .env.test.
+[test-redis-isolation] Concurrent runs will flush each other's keys mid-test. Start Redis with more databases (docker/docker-compose-local.yml passes --databases 64), or free a slot: a spring server holds its lease until `bin/spring stop`, so idle checkouts keep one.
+sidekiq-pro is not installed
+DEPRECATION WARNING: Setting action_controller.escape_json_responses = true is deprecated and will have no effect in Rails 8.2. Set it to `false`, or remove the config. (called from Kernel#require at /home/ubuntu/repos/gumroad-7889-base/config/boot.rb:18)
+Run options: exclude {benchmark: true}
+Account closure and owned records: 2026-09-23T22:32:35.357Z pid=25797 tid=mdh INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/11"}
+DEPRECATION WARNING: resource received a hash argument only. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument path_names. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+DEPRECATION WARNING: resource received a hash argument controller. Please use a keyword instead. Support to hash argument will be removed in Rails 8.2. (called from block (2 levels) in <main> at /home/ubuntu/repos/gumroad-7889-base/config/routes.rb:591)
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+close: {status: 200, success: false, message: "We could not delete your account. Please try again later."}
+user: {deleted: false, banned: false} username="closingseller"
+live={deleted: false, purchase_disabled: false, banned: false} disabled={deleted: false, purchase_disabled: true, banned: false} banned={deleted: false, purchase_disabled: false, banned: true} old={deleted: true, purchase_disabled: false, banned: false} invalid={deleted: false, purchase_disabled: false, banned: false}
+sections: products=[31, 35] featured=35
+post={deleted: false} bank={deleted: false} domain={deleted: false}
+jobs: ["CreateStripeApplePayDomainWorker(9)", "DeleteStripeApplePayDomainWorker(9,closingseller.test.gumroad.com:31337)", "InvalidateProductCacheWorker(31)", "InvalidateProductCacheWorker(32)", "InvalidateProductCacheWorker(33)", "InvalidateProductCacheWorker(34)", "InvalidateProductCacheWorker(35)"]
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+product page: 301
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+profile by old username: 301
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+custom domain root: 200 location=nil
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+product page wanted: 301
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+purchase attempt: 404 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, 
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+close: {status: 200, success: false, message: "We could not delete your account. Please try again later."}
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+GET /api/v2/user: 200 {"name" => "Seller", "email" => "edgar751299a4_3@gumroad.com", "user_id" => "99xAu12m24YYF71OHDNg3g=="}
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+GET /api/v2/products: 200 count=4 names=["", "Banned", "Disabled", "Live"]
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+GET /api/v2/sales: 200 {"success" => true}
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+POST /api/v2/products: 200 success=false message="The property '#/default_product_sort' value \"obsolete\" did not match one of the following values: page_layout, newest, highest_rated, most_reviewed, price_asc, price_desc" published=
+created row: id=40 name="" deleted=false draft=false alive_count=4
+token still usable: true jobs: ["CreateStripeApplePayDomainWorker(10)", "CreateStripeApplePayDomainWorker(11)", "DeleteStripeApplePayDomainWorker(10,closingseller.test.gumroad.com:31337)", "InvalidateProductCacheWorker(36)", "InvalidateProductCacheWorker(37)", "InvalidateProductCacheWorker(38)", "InvalidateProductCacheWorker(39)", "InvalidateProductCacheWorker(40)"]
+.Request headers does not contain rack.version. HTTP_ prefix is not expected.
+API create: 200 success=false message="The property '#/default_product_sort' value \"obsolete\" did not match one of the following values: page_layout, newest, highest_rated, most_reviewed, price_asc, price_desc"
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+UI create: 302 location="/products/new" alert=nil
+products created: 0, section shown_products=[42, 46]
+Request headers does not contain rack.version. HTTP_ prefix is not expected.
+API create with the section repaired: 200 success=true created=1
+. [10.29s]
+
+
+Top 3 slowest examples (10.29 seconds, 11.7% of total time):
+  Account closure and owned records A: closing a seller with every kind of owned record, then the public pages
+    8.49 seconds 
+  Account closure and owned records B: a third-party OAuth token issued before closure, used after closure
+    0.92798 seconds 
+  Account closure and owned records C: a seller who has not closed, with the same invalid profile section, creates a product
+    0.87867 seconds 
+
+Finished in 1 minute 27.87 seconds (files took 9.23 seconds to load)
+3 examples, 0 failures
+
+exit=0

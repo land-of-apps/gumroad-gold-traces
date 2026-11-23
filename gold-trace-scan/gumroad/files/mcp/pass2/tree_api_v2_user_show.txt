@@ -1,0 +1,132 @@
+#1 SQL   SHOW FULL FIELDS FROM `oauth_access_tokens` [0ms]
+#3 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+#5 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v3>
+#7 SQL   SAVEPOINT active_record_1 [0ms]
+#9 SQL   SELECT ? AS one FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = CAST(? AS BINARY) LIMIT ? [0ms]
+#11 SQL   INSERT INTO `oauth_access_tokens` (`resource_owner_id`, `application_id`, `token`, `refresh_token`, `expires_in`, `revo… [0ms]
+#13 SQL   RELEASE SAVEPOINT active_record_1 [0ms]
+#15 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v6>
+#17 HTTP→ POST  → HTTP 200 [723ms]
+  #18 CALL  actionpack/ActionDispatch::Cookies::CookieJar#update (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:361) [0ms]  → <v38>
+  #20 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [0ms]  → <v44>
+  #22 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [0ms]  → <v45>
+  #24 CALL  openssl/OpenSSL::PKCS5.pbkdf2_hmac (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/pkcs5.rb:13) [1ms]  → <v47>
+  #26 CALL  activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb:75) [0ms]  → <v51>
+  #28 CALL  activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb:75) [0ms]  → <v51>
+  #30 CALL  app/controllers/concerns/ApplicationController.buyer_currency_footer_actions= (app/controllers/concerns/inertia_rendering.rb:12) [0ms]  → <v54>
+  #32 CALL  lib/DiscoverDomainConstraint.matches? (lib/discover_domain_constraint.rb:4) [0ms]  → true
+  #34 CALL  lib/DiscoverTaxonomyConstraint.matches? (lib/discover_taxonomy_constraint.rb:4) [53ms]
+    #35 CALL  lib/DiscoverTaxonomyConstraint.valid_taxonomy_paths (lib/discover_taxonomy_constraint.rb:8) [53ms]  → <v59>
+      #36 SQL   SHOW FULL FIELDS FROM `taxonomies` [0ms]
+      #38 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+      #40 SQL   SELECT `taxonomies`.`id` AS t0_r0, `taxonomies`.`parent_id` AS t0_r1, `taxonomies`.`slug` AS t0_r2, `self_and_ancestors… [0ms]
+  #44 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #46 CALL  activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb:75) [29ms]  → <v63>
+  #48 CALL  activesupport/ActiveSupport::LazyLoadHooks.run_load_hooks (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb:75) [0ms]  → <v51>
+  #50 CALL  app/services/UserCustomDomainRequestService.valid? (app/services/user_custom_domain_request_service.rb:5) [0ms]
+    #51 CALL  lib/GumroadDomainConstraint.matches? (lib/gumroad_domain_constraint.rb:4) [0ms]  → true
+  #54 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v68>
+  #56 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v70>
+  #58 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [33ms]  → <v73>
+  #60 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v75>
+  #62 CALL  app/controllers/concerns/page_meta/PageMeta::Base#image_path (app/controllers/concerns/page_meta/base.rb:8) [0ms]  → <v75>
+  #64 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #66 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #68 CALL  app/controllers/concerns/CurrentSeller#current_seller (app/controllers/concerns/current_seller.rb:12) [0ms]
+  #70 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [11ms]
+    #71 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [11ms]
+      #72 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [11ms]  → <v78>
+        #73 SQL   SELECT `oauth_access_tokens`.* FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = ? LIMIT ? [0ms]
+        #75 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+        #77 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+        #79 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+  #84 CALL  app/controllers/ApplicationController#set_is_mobile (app/controllers/application_controller.rb:77) [0ms]
+    #85 CALL  app/controllers/ApplicationController#is_mobile? (app/controllers/application_controller.rb:81) [0ms]
+  #88 CALL  app/services/SubdomainRedirectorService#redirect_url_for (app/services/subdomain_redirector_service.rb:37) [1ms]
+    #89 CALL  app/services/SubdomainRedirectorService#redirects (app/services/subdomain_redirector_service.rb:18) [1ms]  → <v37>
+  #92 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #93 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #94 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]  → <v78>
+        #95 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #100 CALL  app/controllers/concerns/LoggedInUser#logged_in_user (app/controllers/concerns/logged_in_user.rb:11) [0ms]
+    #101 CALL  app/controllers/concerns/Impersonate#impersonated_user (app/controllers/concerns/impersonate.rb:22) [0ms]
+      #102 CALL  app/controllers/concerns/CurrentApiUser#current_api_user (app/controllers/concerns/current_api_user.rb:12) [0ms]  → <v78>
+        #103 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #108 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <uuid:v82>
+  #110 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v84>
+  #112 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #114 CALL  app/controllers/api/v2/Api::V2::UsersController#show (app/controllers/api/v2/users_controller.rb:26) [15ms]  → <v109>
+    #115 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+    #117 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+    #119 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+    #121 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+    #123 CALL  app/models/concerns/user/User::AsJson#as_json (app/models/concerns/user/as_json.rb:6) [14ms]  → <v106>
+      #124 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]  → <v90>
+      #126 CALL  lib/utilities/GlobalConfig.get (lib/utilities/global_config.rb:10) [0ms]
+      #128 CALL  app/modules/ObfuscateIds.encrypt (app/modules/obfuscate_ids.rb:11) [0ms]  → <v100>
+        #129 CALL  app/modules/ObfuscateIds.cipher (app/modules/obfuscate_ids.rb:17) [0ms]  → <v94>
+        #131 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v94>
+        #133 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v95>
+        #135 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  →
+        #137 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  → <v97>
+        #139 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v99>
+      #142 CALL  app/models/User#profile_url (app/models/user.rb:729) [0ms]  → <v104>
+        #143 CALL  app/models/User#subdomain_with_protocol (app/models/user.rb:1156) [0ms]  → <v104>
+          #144 CALL  app/models/User#subdomain (app/models/user.rb:1152) [0ms]  → <v103>
+            #145 CALL  app/models/User#username (app/models/user.rb:600) [0ms]  → <v101>
+            #147 CALL  app/modules/Subdomain.from_username (app/modules/subdomain.rb:30) [0ms]  → <v103>
+      #152 CALL  app/models/User#avatar_url (app/models/user.rb:577) [3ms]  → <v105>
+        #153 SQL   SHOW FULL FIELDS FROM `active_storage_attachments` [0ms]
+        #155 SQL   SELECT `active_storage_attachments`.* FROM `active_storage_attachments` WHERE `active_storage_attachments`.`record_id` … [0ms]
+      #158 SQL   SELECT column_name
+FROM information_schema.statistics
+WHERE index_name = ?
+  AND table_schema = database()
+  AND table_… [0ms]
+      #160 SQL   SHOW FULL FIELDS FROM `links` [0ms]
+      #162 SQL   SHOW CREATE TABLE `links` [0ms]
+      #164 SQL   SHOW CREATE TABLE `links` [0ms]
+      #166 SQL   SHOW CREATE TABLE `links` [0ms]
+      #168 SQL   SHOW CREATE TABLE `links` [0ms]
+      #170 SQL   SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? [0ms]
+    #173 CALL  actionpack/ActionController::Renderers#render_to_body (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_controller/metal/renderers.rb:154) [0ms]  → <v109>
+      #174 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v109>
+  #178 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #180 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #182 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+  #184 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #186 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #188 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #190 SQL   SELECT `users`.* FROM `users` WHERE `users`.`id` = ? LIMIT ? [0ms]
+  #192 CALL  app/services/muse/Muse::DynamicClientOauth.token_for_request (app/services/muse/dynamic_client_oauth.rb:101) [0ms]  → <v76>
+  #194 CALL  app/controllers/concerns/CsrfTokenInjector#inject_csrf_token (app/controllers/concerns/csrf_token_injector.rb:19) [0ms]
+    #195 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v111>
+  #198 CALL  app/modules/LogrageHelper#append_info_to_payload (app/modules/lograge_helper.rb:6) [0ms]
+  #200 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #202 CALL  actionpack/ActionDispatch::Request::Session#delete (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:194) [0ms]
+  #204 CALL  actionpack/ActionDispatch::Request::Session#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb:154) [0ms]  → <v116>
+  #206 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v118>
+  #208 CALL  activesupport/ActiveSupport::MessageEncryptor#encrypt_and_sign (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/activesupport-8.1.3.1/lib/active_support/message_encryptor.rb:220) [0ms]  → <v137>
+    #209 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v122>
+    #211 CALL  JSON::Ext::Generator::State.generate (JSON::Ext::Generator::State.generate) [0ms]  → <v124>
+    #213 CALL  OpenSSL::Cipher#encrypt (OpenSSL::Cipher#encrypt) [0ms]  → <v125>
+    #215 CALL  OpenSSL::Cipher#key= (OpenSSL::Cipher#key=) [0ms]  → <v44>
+    #217 CALL  openssl/OpenSSL::Cipher#random_iv (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/openssl-3.2.0/lib/openssl/cipher.rb:55) [0ms]  → <v128>
+      #218 CALL  OpenSSL::Random.random_bytes (OpenSSL::Random.random_bytes) [0ms]  → <v128>
+      #220 CALL  OpenSSL::Cipher#iv= (OpenSSL::Cipher#iv=) [0ms]  → <v128>
+    #223 CALL  OpenSSL::Cipher#auth_data= (OpenSSL::Cipher#auth_data=) [0ms]  →
+    #225 CALL  OpenSSL::Cipher#update (OpenSSL::Cipher#update) [0ms]  → <v130>
+    #227 CALL  OpenSSL::Cipher#final (OpenSSL::Cipher#final) [0ms]  →
+    #229 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v132>
+    #231 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v134>
+    #233 CALL  ruby/Array#pack (<internal:pack>:7) [0ms]  → <v136>
+  #236 CALL  actionpack/ActionDispatch::Cookies::CookieJar#[]= (/home/ubuntu/.local/share/mise/installs/ruby/3.4.3/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb:379) [0ms]  → <v137>
+#239 CALL  JSON::Ext::Parser.parse (JSON::Ext::Parser.parse) [0ms]  → <v140>

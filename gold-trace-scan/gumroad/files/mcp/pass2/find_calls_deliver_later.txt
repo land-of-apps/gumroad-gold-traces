@@ -1,0 +1,11 @@
+appmap mcp listening on stdio
+{
+  "rows": [],
+  "total": 0,
+  "limit": 50,
+  "offset": 0,
+  "diagnostic": {
+    "did_you_mean": [],
+    "hint": "No functions matching 'deliver_later' fired in any recording. Possible reasons: function not invoked in this trace; class not in package coverage scope (check appmap.yml); typo in identifier."
+  }
+}

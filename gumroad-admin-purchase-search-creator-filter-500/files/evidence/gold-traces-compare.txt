@@ -1,0 +1,14 @@
+Archiving base (2 gold trace(s))...
+Archiving head (2 gold trace(s))...
+Comparing...
+Base: appmap/base-7880 = ee0885daf gold traces: baseline recordings and admin purchase search probe (base) (2 gold traces)
+Head: appmap/head-7880 = f42d8043f gold traces: baseline recordings and admin purchase search probe (head) (2 gold traces)
+
+Traces: 0 changed, 0 new, 0 removed.
+SQL: 0 new queries, 0 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   git diff ee0885daf..f42d8043f

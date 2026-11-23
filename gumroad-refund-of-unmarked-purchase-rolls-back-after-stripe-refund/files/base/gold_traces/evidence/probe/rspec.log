@@ -1,0 +1,39 @@
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad/config/boot.rb:18)
+[test-redis-isolation] slot 0 → Redis databases 14, 15, 16, 17 on localhost:6379
+sidekiq-pro is not installed
+Run options: exclude {benchmark: true}
+Probe: refund of a purchase never marked successful: 2026-09-22T23:08:23.000Z pid=54600 tid=122w INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/15"}
+F [6.16s]
+
+
+Failures:
+
+  1) Probe: refund of a purchase never marked successful refunds and debits the seller's unpaid balance
+     Failure/Error: expect(result).to be(true), -> { "#{result.class}: #{result.message}\n#{result.backtrace.grep(/app\//).first(3).join("\n")}" }
+
+       NoMethodError: undefined method 'to_date' for nil
+       /home/ubuntu/repos/gumroad/app/models/balance_transaction.rb:268:in 'block in BalanceTransaction#find_or_create_balance'
+       /home/ubuntu/repos/gumroad/app/models/balance_transaction.rb:254:in 'BalanceTransaction#find_or_create_balance'
+       /home/ubuntu/repos/gumroad/app/models/balance_transaction.rb:218:in 'block in BalanceTransaction#update_balance!'
+     # ./spec/gold_traces/refund_unmarked_purchase_probe_spec.rb:45:in 'block (2 levels) in <main>'
+     # ./spec/spec_helper.rb:448:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:438:in 'block (3 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:437:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:420:in 'block (3 levels) in <top (required)>'
+     # ./app/modules/product/creation_limit.rb:14:in 'Product::CreationLimit::ClassMethods#bypass_product_creation_limit'
+     # ./spec/spec_helper.rb:419:in 'block (2 levels) in <top (required)>'
+     # ./spec/spec_helper.rb:412:in 'block (2 levels) in <top (required)>'
+
+Top 1 slowest examples (6.15 seconds, 97.8% of total time):
+  Probe: refund of a purchase never marked successful refunds and debits the seller's unpaid balance
+    6.15 seconds 
+
+Finished in 6.29 seconds (files took 6.19 seconds to load)
+1 example, 1 failure
+
+Failed examples:
+
+rspec ./spec/gold_traces/refund_unmarked_purchase_probe_spec.rb:7 # Probe: refund of a purchase never marked successful refunds and debits the seller's unpaid balance
+

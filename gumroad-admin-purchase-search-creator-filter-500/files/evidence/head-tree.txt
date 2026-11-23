@@ -1,0 +1,43 @@
+== Admin_purchase_search_with_a_creator_filter_controls_each_filter_works_alone.appmap.json
+HTTP GET /internal/admin/purchases/search
+  AdminApiToken.authenticate
+  Api::Internal::Admin::PurchasesController#search
+    AdminSearchService#search_purchases
+    SQL SELECT purchases JOIN links WHERE `links`.`user_id` = 101 ORDER BY `purchases`.`created_at` DESC LIMIT 26
+    SQL SELECT purchases JOIN links WHERE `links`.`user_id` = 101 AND `purchases`.`id` = 65 ORDER BY `purchases`.`created_at` DESC
+    Radar::ChargeRiskLevelService.fetch_bulk
+  -> 200 GET /internal/admin/purchases/search
+HTTP GET /internal/admin/purchases/search
+  AdminApiToken.authenticate
+  Api::Internal::Admin::PurchasesController#search
+    AdminSearchService#search_purchases
+    SQL SELECT purchases WHERE `purchases`.`stripe_fingerprint` IS NOT NULL AND (purchases.price_cents between '7401' and '12336') ORDER BY `purchases`.`created_at` DESC LIMIT 26
+    Radar::ChargeRiskLevelService.fetch_bulk
+  -> 200 GET /internal/admin/purchases/search
+HTTP GET /internal/admin/purchases/search
+  AdminApiToken.authenticate
+  Api::Internal::Admin::PurchasesController#search
+    AdminSearchService#search_purchases
+    SQL SELECT purchases WHERE `purchases`.`stripe_fingerprint` IS NOT NULL AND (purchases.created_at between '2026-09-20 00:00:00' and '2026-09-22 23:59:59') ORDER BY `purchases`.`created_at` DESC LIMIT 26
+    Radar::ChargeRiskLevelService.fetch_bulk
+  -> 200 GET /internal/admin/purchases/search
+HTTP GET /internal/admin/purchases/search
+  -> 401 GET /internal/admin/purchases/search
+== Admin_purchase_search_with_a_creator_filter_finds_the_creator_s_purchase_by_charge_amount.appmap.json
+HTTP GET /internal/admin/purchases/search
+  AdminApiToken.authenticate
+  Api::Internal::Admin::PurchasesController#search
+    AdminSearchService#search_purchases
+    SQL SELECT purchases JOIN links WHERE `links`.`user_id` = 95 AND `purchases`.`stripe_fingerprint` IS NOT NULL AND (purchases.price_cents between '7401' and '12336') ORDER BY `purchases`.`created_at` DESC LIMIT 26
+    SQL SELECT purchases JOIN links WHERE `links`.`user_id` = 95 AND `purchases`.`stripe_fingerprint` IS NOT NULL AND (purchases.price_cents between '7401' and '12336') AND `purchases`.`id` = 61 ORDER BY `purchases`.`created_at` DESC
+    Radar::ChargeRiskLevelService.fetch_bulk
+  -> 200 GET /internal/admin/purchases/search
+== Admin_purchase_search_with_a_creator_filter_finds_the_creator_s_purchase_by_purchase_date.appmap.json
+HTTP GET /internal/admin/purchases/search
+  AdminApiToken.authenticate
+  Api::Internal::Admin::PurchasesController#search
+    AdminSearchService#search_purchases
+    SQL SELECT purchases JOIN links WHERE `links`.`user_id` = 98 AND `purchases`.`stripe_fingerprint` IS NOT NULL AND (purchases.created_at between '2026-09-20 00:00:00' and '2026-09-22 23:59:59') ORDER BY `purchases`.`created_at` DESC LIMIT 26
+    SQL SELECT purchases JOIN links WHERE `links`.`user_id` = 98 AND `purchases`.`stripe_fingerprint` IS NOT NULL AND (purchases.created_at between '2026-09-20 00:00:00' and '2026-09-22 23:59:59') AND `purchases`.`id` = 63 ORDER BY `purchases`.`created_at` DESC
+    Radar::ChargeRiskLevelService.fetch_bulk
+  -> 200 GET /internal/admin/purchases/search

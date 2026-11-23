@@ -1,0 +1,17 @@
+
+You can emulate the previous behavior with `class_attribute`.
+ (called from Kernel#require at /home/ubuntu/repos/gumroad-head-7861/config/boot.rb:18)
+[test-redis-isolation] slot 0 → Redis databases 14, 15, 16, 17 on localhost:6379
+sidekiq-pro is not installed
+Run options: exclude {benchmark: true}
+Probe: refund of a purchase never marked successful: 2026-09-22T23:08:49.000Z pid=54909 tid=12pp INFO: Sidekiq 7.3.4 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6379/15"}
+. [6.33s]
+
+
+Top 1 slowest examples (6.33 seconds, 98.0% of total time):
+  Probe: refund of a purchase never marked successful refunds and debits the seller's unpaid balance
+    6.33 seconds 
+
+Finished in 6.46 seconds (files took 5.82 seconds to load)
+1 example, 0 failures
+

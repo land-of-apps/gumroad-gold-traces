@@ -1,0 +1,28 @@
+diff --git a/app/controllers/user/omniauth_callbacks_controller.rb b/app/controllers/user/omniauth_callbacks_controller.rb
+index fac1fc9d8..67ea2b2a3 100644
+--- a/app/controllers/user/omniauth_callbacks_controller.rb
++++ b/app/controllers/user/omniauth_callbacks_controller.rb
+@@ -240,7 +240,10 @@ class User::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+   end
+ 
+   def failure
+-    connect_provider = request.env["omniauth.error.strategy"]&.name.to_s
++    # A real route, so a request that never started an OmniAuth flow lands here with no strategy.
++    return redirect_to login_path if request.env["omniauth.error.strategy"].blank?
++
++    connect_provider = request.env["omniauth.error.strategy"].name.to_s
+     twitter_link_failure = connect_provider == "twitter" && SocialConnectFunnel::TWITTER_LINK_STATES.include?(params[REQ_PARAM_STATE].to_s)
+     if %w[youtube instagram tiktok].include?(connect_provider) || twitter_link_failure
+       extra = sanitize_oauth_error_param(params[:error].presence || request.env["omniauth.error.type"].to_s.presence)
+@@ -256,11 +259,6 @@ class User::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+     elsif params[:error_description].present?
+       redirect_to settings_payments_path, notice: params[:error_description]
+     elsif params[REQ_PARAM_STATE] != :async_link_twitter_account.to_s
+-      if connect_provider.blank?
+-        # This route is reachable without an OmniAuth flow; super (Devise's #failure) reads
+-        # failed_strategy.name and 500s when the request carries no strategy.
+-        return redirect_to login_path
+-      end
+       Rails.logger.info("OAuth failure and request state unexpected: #{params}")
+       Rails.logger.info("OAuth failure message: #{failure_message}")
+       Rails.logger.info("OAuth failure kind: #{request.env['omniauth.error.type']}")

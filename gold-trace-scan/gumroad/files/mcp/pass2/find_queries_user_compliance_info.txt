@@ -1,0 +1,224 @@
+appmap mcp listening on stdio
+{
+  "rows": [
+    {
+      "appmap_name": "Gold trace: account closure soft-deletes the seller and the owned records and frees the username",
+      "event_id": 479,
+      "elapsed_ms": 0,
+      "caller_class": "User",
+      "caller_method": "soft_delete_owned_records!",
+      "sql_text": "SHOW FULL FIELDS FROM `user_compliance_info`"
+    },
+    {
+      "appmap_name": "Gold trace: account closure soft-deletes the seller and the owned records and frees the username",
+      "event_id": 481,
+      "elapsed_ms": 0,
+      "caller_class": "User",
+      "caller_method": "soft_delete_owned_records!",
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compliance_info`.`deleted_at` IS ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 855,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`id` = ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations does not let a marketing team member update compliance info",
+      "event_id": 864,
+      "elapsed_ms": 0,
+      "caller_class": "User::Compliance",
+      "caller_method": "alive_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compliance_info`.`deleted_at` IS ? ORDER BY `user_compliance_info`.`id` DESC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 199,
+      "elapsed_ms": 0,
+      "caller_class": "User::Compliance",
+      "caller_method": "alive_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compliance_info`.`deleted_at` IS ? ORDER BY `user_compliance_info`.`id` DESC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 206,
+      "elapsed_ms": 0,
+      "caller_class": "User::Compliance",
+      "caller_method": "alive_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compliance_info`.`deleted_at` IS ? ORDER BY `user_compliance_info`.`id` DESC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 227,
+      "elapsed_ms": 0,
+      "caller_class": "User::Compliance",
+      "caller_method": "alive_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compliance_info`.`deleted_at` IS ? ORDER BY `user_compliance_info`.`id` DESC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 288,
+      "elapsed_ms": 0,
+      "caller_class": "User::Compliance",
+      "caller_method": "alive_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compliance_info`.`deleted_at` IS ? ORDER BY `user_compliance_info`.`id` DESC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 300,
+      "elapsed_ms": 0,
+      "caller_class": "UpdateUserComplianceInfo",
+      "caller_method": "process",
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`id` = ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 343,
+      "elapsed_ms": 0,
+      "caller_class": "Deletable",
+      "caller_method": "mark_deleted",
+      "sql_text": "UPDATE `user_compliance_info` SET `user_compliance_info`.`deleted_at` = ? WHERE `user_compliance_info`.`id` = ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 388,
+      "elapsed_ms": 0,
+      "caller_class": "UpdateUserComplianceInfo",
+      "caller_method": "process",
+      "sql_text": "INSERT INTO `user_compliance_info` (`user_id`, `full_name`, `street_address`, `city`, `state`, `zip_code`, `country`, `telephone_number`, `vertical`, `is_business`, `has_sold_before`, `individual_tax_id`, `json_data`, `flags`, `created_at`, `updated_at`, `business_name`, `business_street_address`, `business_city`, `business_state`, `business_zip_code`, `business_country`, `business_type`, `business_tax_id`, `birthday`, `deleted_at`, `dba`, `verticals`, `first_name`, `last_name`, `stripe_identity_document_id`, `guardian_id`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, x?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 521,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 535,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 549,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 565,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? AND (flags & ? = ?) ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 589,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 603,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 617,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 631,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 645,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 673,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 689,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 705,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 721,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 737,
+      "elapsed_ms": 0,
+      "caller_class": "UserComplianceInfoRequest",
+      "caller_method": "handle_new_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info_requests`.* FROM `user_compliance_info_requests` WHERE `user_compliance_info_requests`.`user_id` = ? AND `user_compliance_info_requests`.`state` = ? AND `user_compliance_info_requests`.`field_needed` = ? ORDER BY `user_compliance_info_requests`.`id` ASC LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 935,
+      "elapsed_ms": 0,
+      "caller_class": null,
+      "caller_method": null,
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`id` = ? LIMIT ?"
+    },
+    {
+      "appmap_name": "Probe: compliance info and team invitations replaces the owner's compliance info with a new alive row",
+      "event_id": 944,
+      "elapsed_ms": 0,
+      "caller_class": "User::Compliance",
+      "caller_method": "alive_user_compliance_info",
+      "sql_text": "SELECT `user_compliance_info`.* FROM `user_compliance_info` WHERE `user_compliance_info`.`user_id` = ? AND `user_compliance_info`.`deleted_at` IS ? ORDER BY `user_compliance_info`.`id` DESC LIMIT ?"
+    }
+  ],
+  "total": 27,
+  "limit": 50,
+  "offset": 0
+}
