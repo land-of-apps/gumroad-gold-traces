@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:1129px">
+<main style="max-width:1549px">
   <h1>After the fix (HEAD 047adeb83, PR 7760)</h1>
   <p class="sub">New checks for unreviewed senders; the mail leaves out the seller-written name.</p>
   <div class="card diagram">
-<svg viewBox="0 0 1069 422" role="img" aria-label="After the fix (HEAD 047adeb83, PR 7760)">
+<svg viewBox="0 0 1489 578" role="img" aria-label="After the fix (HEAD 047adeb83, PR 7760)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,25 +106,35 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="392" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="548" class="lifeline"/>
 <rect x="316" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="386" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
-<line x1="386" y1="50" x2="386" y2="392" class="lifeline"/>
+<line x1="386" y1="50" x2="386" y2="548" class="lifeline"/>
 <rect x="506" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="576" y="35" class="t-head">services</text>
-<line x1="576" y1="50" x2="576" y2="392" class="lifeline"/>
+<line x1="576" y1="50" x2="576" y2="548" class="lifeline"/>
 <rect x="729" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="799" y="35" class="t-head">settings/team</text>
-<line x1="799" y1="50" x2="799" y2="392" class="lifeline"/>
+<line x1="799" y1="50" x2="799" y2="548" class="lifeline"/>
 <rect x="919" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="989" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">policies/settings/team</text>
-<line x1="989" y1="50" x2="989" y2="392" class="lifeline"/>
+<line x1="989" y1="50" x2="989" y2="548" class="lifeline"/>
+<rect x="1109" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1179" y="35" class="t-head">activejob</text>
+<line x1="1179" y1="50" x2="1179" y2="548" class="lifeline"/>
+<rect x="1299" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1369" y="35" class="t-head">mailers</text>
+<line x1="1369" y1="50" x2="1369" y2="548" class="lifeline"/>
 <rect x="983" y="180" width="12" height="14" class="act act-call"/>
 <rect x="576" y="250" width="12" height="14" class="act act-call"/>
 <rect x="570" y="220" width="12" height="42" class="act act-call"/>
 <rect x="570" y="296" width="12" height="14" class="act act-call"/>
 <rect x="793" y="146" width="12" height="218" class="act act-call"/>
 <rect x="380" y="86" width="12" height="284" class="act act-call"/>
+<rect x="570" y="502" width="12" height="14" class="act act-call"/>
+<rect x="1369" y="468" width="12" height="46" class="act act-call"/>
+<rect x="1363" y="438" width="12" height="82" class="act act-call"/>
+<rect x="1173" y="404" width="12" height="122" class="act act-call"/>
 <text x="233" y="78" text-anchor="middle" class="t-label mono c-call">POST /settings/team/invitations.:format</text>
 <line x1="86" y1="86" x2="379" y2="86" class="s-call" marker-end="url(#m-call)"/>
 <text x="10" y="112" class="t-step">Unreviewed seller invites a stranger</text>
@@ -141,7 +151,15 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="506" y="314" width="269.7" height="44" rx="7" class="note note-ok"/>
 <text x="518" y="332" class="t-note c-ok">New: trusted_sender? and a cap of three</text>
 <text x="518" y="348" class="t-note c-ok">invitations for unreviewed sellers</text>
-<text x="534.5" y="414" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="629.5" y="396" text-anchor="middle" class="t-label mono c-call">perform_now()</text>
+<line x1="86" y1="404" x2="1172" y2="404" class="s-call" marker-end="url(#m-call)"/>
+<text x="1274" y="430" text-anchor="middle" class="t-label mono c-call">process()</text>
+<line x1="1185" y1="438" x2="1362" y2="438" class="s-call" marker-end="url(#m-call)"/>
+<path d="M1375,458 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="1423" y="471" class="t-label mono">invite()</text>
+<text x="972.5" y="494" text-anchor="middle" class="t-label mono c-call">trusted_sender?()</text>
+<line x1="1369" y1="502" x2="583" y2="502" class="s-call" marker-end="url(#m-call)"/>
+<text x="744.5" y="570" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span></div>
   </div>

@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:959px">
+<main style="max-width:1339px">
   <h1>With the bug (HEAD 9d933df8b, PR 8162)</h1>
   <p class="sub">The lookup by slug has no deleted_at term: the deleted product is found and renamed.</p>
   <div class="card diagram">
-<svg viewBox="0 0 899 334" role="img" aria-label="With the bug (HEAD 9d933df8b, PR 8162)">
+<svg viewBox="0 0 1279 450" role="img" aria-label="With the bug (HEAD 9d933df8b, PR 8162)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,31 +106,46 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="304" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="420" class="lifeline"/>
 <rect x="219" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="289" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
-<line x1="289" y1="50" x2="289" y2="304" class="lifeline"/>
+<line x1="289" y1="50" x2="289" y2="420" class="lifeline"/>
 <rect x="409" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="479" y="35" class="t-head">api/v2</text>
-<line x1="479" y1="50" x2="479" y2="304" class="lifeline"/>
-<rect x="749" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="819" y="35" class="t-head">Database</text>
-<line x1="819" y1="50" x2="819" y2="304" class="lifeline"/>
-<rect x="473" y="236" width="12" height="40" class="act act-call"/>
-<rect x="283" y="86" width="12" height="196" class="act act-call"/>
+<text x="479" y="35" class="t-head">product</text>
+<line x1="479" y1="50" x2="479" y2="420" class="lifeline"/>
+<rect x="599" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="669" y="35" class="t-head">modules</text>
+<line x1="669" y1="50" x2="669" y2="420" class="lifeline"/>
+<rect x="789" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="859" y="35" class="t-head">api/v2</text>
+<line x1="859" y1="50" x2="859" y2="420" class="lifeline"/>
+<rect x="1129" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1199" y="35" class="t-head">Database</text>
+<line x1="1199" y1="50" x2="1199" y2="420" class="lifeline"/>
+<rect x="669" y="368" width="12" height="14" class="act act-call"/>
+<rect x="663" y="338" width="12" height="42" class="act act-call"/>
+<rect x="473" y="304" width="12" height="82" class="act act-call"/>
+<rect x="853" y="236" width="12" height="156" class="act act-call"/>
+<rect x="283" y="86" width="12" height="312" class="act act-call"/>
 <text x="184.5" y="78" text-anchor="middle" class="t-label mono c-call">PUT /api/v2/products/{id}</text>
 <line x1="86" y1="86" x2="282" y2="86" class="s-call" marker-end="url(#m-call)"/>
-<text x="554" y="112" text-anchor="middle" class="t-label mono c-sql"><title>SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`unique_permalink` = ? LIMIT ?</title>SELECT `links`.* FROM `links` WHERE `links`…</text>
-<line x1="295" y1="120" x2="812" y2="120" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="744" y="112" text-anchor="middle" class="t-label mono c-sql"><title>SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`unique_permalink` = ? LIMIT ?</title>SELECT `links`.* FROM `links` WHERE `links`…</text>
+<line x1="295" y1="120" x2="1192" y2="120" class="s-sql" marker-end="url(#m-sql)"/>
 <rect x="305" y="132" width="294.9" height="44" rx="7" class="note note-error"/>
 <text x="317" y="150" class="t-note c-error">No deleted_at IS NULL, no custom_permalink:</text>
 <text x="317" y="166" class="t-note c-error">returns the deleted row</text>
 <text x="10" y="202" class="t-step">Rename by URL slug</text>
-<text x="384" y="228" text-anchor="middle" class="t-label mono c-call">update()</text>
-<line x1="295" y1="236" x2="472" y2="236" class="s-call" marker-end="url(#m-call)"/>
-<text x="649" y="262" text-anchor="middle" class="t-label mono c-sql"><title>UPDATE `links` SET `links`.`name` = ?, `links`.`updated_at` = ? WHERE `links`.`id` = ?</title>UPDATE `links` SET `links`.`name` = …, `lin…</text>
-<line x1="485" y1="270" x2="812" y2="270" class="s-sql" marker-end="url(#m-sql)"/>
-<text x="449.5" y="326" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="574" y="228" text-anchor="middle" class="t-label mono c-call">update()</text>
+<line x1="295" y1="236" x2="852" y2="236" class="s-call" marker-end="url(#m-call)"/>
+<text x="1029" y="262" text-anchor="middle" class="t-label mono c-sql"><title>UPDATE `links` SET `links`.`name` = ?, `links`.`updated_at` = ? WHERE `links`.`id` = ?</title>UPDATE `links` SET `links`.`name` = …, `lin…</text>
+<line x1="865" y1="270" x2="1192" y2="270" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="669" y="296" text-anchor="middle" class="t-label mono c-call">as_json()</text>
+<line x1="859" y1="304" x2="486" y2="304" class="s-call" marker-end="url(#m-call)"/>
+<text x="574" y="330" text-anchor="middle" class="t-label mono c-call">external_id()</text>
+<line x1="485" y1="338" x2="662" y2="338" class="s-call" marker-end="url(#m-call)"/>
+<path d="M675,358 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="723" y="371" class="t-label mono">encrypt()</text>
+<text x="639.5" y="442" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
   </div>

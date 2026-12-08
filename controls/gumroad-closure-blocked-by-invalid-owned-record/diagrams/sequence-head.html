@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:920px">
+<main style="max-width:1004px">
   <h1>After the fix (HEAD eb57d3de6, PRs 7889/7892)</h1>
   <p class="sub">Closure completes; owned records soft-deleted; public pages 404.</p>
   <div class="card diagram">
-<svg viewBox="0 0 860 490" role="img" aria-label="After the fix (HEAD eb57d3de6, PRs 7889/7892)">
+<svg viewBox="0 0 944 772" role="img" aria-label="After the fix (HEAD eb57d3de6, PRs 7889/7892)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,46 +106,69 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="460" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="742" class="lifeline"/>
 <rect x="200" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="270" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
-<line x1="270" y1="50" x2="270" y2="460" class="lifeline"/>
+<line x1="270" y1="50" x2="270" y2="742" class="lifeline"/>
 <rect x="390" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="460" y="35" class="t-head">models</text>
-<line x1="460" y1="50" x2="460" y2="460" class="lifeline"/>
-<rect x="580" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="650" y="35" class="t-head">controllers</text>
-<line x1="650" y1="50" x2="650" y2="460" class="lifeline"/>
-<rect x="454" y="180" width="12" height="14" class="act act-call"/>
-<rect x="644" y="120" width="12" height="72" class="act act-call"/>
-<rect x="264" y="86" width="12" height="152" class="act act-call"/>
-<rect x="264" y="272" width="12" height="14" class="act act-call"/>
-<rect x="264" y="312" width="12" height="14" class="act act-call"/>
-<rect x="264" y="352" width="12" height="14" class="act act-call"/>
-<rect x="264" y="392" width="12" height="14" class="act act-call"/>
-<rect x="264" y="432" width="12" height="14" class="act act-call"/>
+<line x1="460" y1="50" x2="460" y2="742" class="lifeline"/>
+<rect x="664" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="734" y="35" class="t-head">controllers</text>
+<line x1="734" y1="50" x2="734" y2="742" class="lifeline"/>
+<rect x="478" y="294" width="455.70000000000005" height="92" rx="6" class="loopbox"/>
+<text x="486" y="308" class="t-muted t-note bold">loop ×2</text>
+<rect x="472" y="270" width="12" height="14" class="act act-call"/>
+<rect x="466" y="240" width="12" height="42" class="act act-call"/>
+<rect x="472" y="362" width="12" height="14" class="act act-call"/>
+<rect x="466" y="332" width="12" height="42" class="act act-call"/>
+<rect x="472" y="444" width="12" height="14" class="act act-call"/>
+<rect x="466" y="414" width="12" height="42" class="act act-call"/>
+<rect x="460" y="210" width="12" height="252" class="act act-call"/>
+<rect x="454" y="180" width="12" height="288" class="act act-call"/>
+<rect x="728" y="120" width="12" height="354" class="act act-call"/>
+<rect x="264" y="86" width="12" height="434" class="act act-call"/>
+<rect x="264" y="554" width="12" height="14" class="act act-call"/>
+<rect x="264" y="594" width="12" height="14" class="act act-call"/>
+<rect x="264" y="634" width="12" height="14" class="act act-call"/>
+<rect x="264" y="674" width="12" height="14" class="act act-call"/>
+<rect x="264" y="714" width="12" height="14" class="act act-call"/>
 <text x="175" y="78" text-anchor="middle" class="t-label mono c-call">POST /users/deactivate</text>
 <line x1="86" y1="86" x2="263" y2="86" class="s-call" marker-end="url(#m-call)"/>
-<text x="460" y="112" text-anchor="middle" class="t-label mono c-call">deactivate()</text>
-<line x1="276" y1="120" x2="643" y2="120" class="s-call" marker-end="url(#m-call)"/>
+<text x="502" y="112" text-anchor="middle" class="t-label mono c-call">deactivate()</text>
+<line x1="276" y1="120" x2="727" y2="120" class="s-call" marker-end="url(#m-call)"/>
 <text x="10" y="146" class="t-step">Seller tries to close their account</text>
-<text x="555" y="172" text-anchor="middle" class="t-label mono c-call">deactivate!()</text>
-<line x1="650" y1="180" x2="467" y2="180" class="s-call" marker-end="url(#m-call)"/>
-<rect x="580" y="204" width="269.7" height="28" rx="7" class="note note-ok"/>
-<text x="592" y="222" class="t-note c-ok">Closed: success: true, pages answer 404</text>
-<text x="175" y="264" text-anchor="middle" class="t-label mono c-call">GET /l/{id}</text>
-<line x1="86" y1="272" x2="263" y2="272" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="304" text-anchor="middle" class="t-label mono c-call">GET /{username}</text>
-<line x1="86" y1="312" x2="263" y2="312" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="344" text-anchor="middle" class="t-label mono c-call">GET /(*path)</text>
-<line x1="86" y1="352" x2="263" y2="352" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="384" text-anchor="middle" class="t-label mono c-call">GET /l/{id}</text>
-<line x1="86" y1="392" x2="263" y2="392" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="424" text-anchor="middle" class="t-label mono c-call">POST /purchases</text>
-<line x1="86" y1="432" x2="263" y2="432" class="s-call" marker-end="url(#m-call)"/>
-<text x="430" y="482" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="597" y="172" text-anchor="middle" class="t-label mono c-call">deactivate!()</text>
+<line x1="734" y1="180" x2="467" y2="180" class="s-call" marker-end="url(#m-call)"/>
+<path d="M466,200 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="514" y="213" class="t-label mono">soft_delete_owned_records!()</text>
+<path d="M472,230 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="520" y="243" class="t-label mono">delete!()</text>
+<path d="M478,260 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="526" y="273" class="t-label mono">with_profile_sections_lock()</text>
+<path d="M472,322 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="520" y="335" class="t-label mono">delete!()</text>
+<path d="M478,352 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="526" y="365" class="t-label mono">with_profile_sections_lock()</text>
+<path d="M472,404 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="520" y="417" class="t-label mono">delete!()</text>
+<path d="M478,434 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="526" y="447" class="t-label mono">with_profile_sections_lock()</text>
+<rect x="664" y="486" width="269.7" height="28" rx="7" class="note note-ok"/>
+<text x="676" y="504" class="t-note c-ok">Closed: success: true, pages answer 404</text>
+<text x="175" y="546" text-anchor="middle" class="t-label mono c-call">GET /l/{id}</text>
+<line x1="86" y1="554" x2="263" y2="554" class="s-call" marker-end="url(#m-call)"/>
+<text x="175" y="586" text-anchor="middle" class="t-label mono c-call">GET /{username}</text>
+<line x1="86" y1="594" x2="263" y2="594" class="s-call" marker-end="url(#m-call)"/>
+<text x="175" y="626" text-anchor="middle" class="t-label mono c-call">GET /(*path)</text>
+<line x1="86" y1="634" x2="263" y2="634" class="s-call" marker-end="url(#m-call)"/>
+<text x="175" y="666" text-anchor="middle" class="t-label mono c-call">GET /l/{id}</text>
+<line x1="86" y1="674" x2="263" y2="674" class="s-call" marker-end="url(#m-call)"/>
+<text x="175" y="706" text-anchor="middle" class="t-label mono c-call">POST /purchases</text>
+<line x1="86" y1="714" x2="263" y2="714" class="s-call" marker-end="url(#m-call)"/>
+<text x="472" y="764" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
-  <div class="legend"><span class="lg lg-call">function call (recorded)</span></div>
+  <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-loop">loop</span></div>
   </div>
 </main>
 </body>

@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:1515px">
+<main style="max-width:1705px">
   <h1>Before the fix (BASE 7035b28e6)</h1>
   <p class="sub">The collaborator's editor is given the owner's files from every product.</p>
   <div class="card diagram">
-<svg viewBox="0 0 1455 456" role="img" aria-label="Before the fix (BASE 7035b28e6)">
+<svg viewBox="0 0 1645 652" role="img" aria-label="Before the fix (BASE 7035b28e6)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,50 +106,68 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="426" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="622" class="lifeline"/>
 <rect x="205" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="275" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
-<line x1="275" y1="50" x2="275" y2="426" class="lifeline"/>
+<line x1="275" y1="50" x2="275" y2="622" class="lifeline"/>
 <rect x="395" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="465" y="35" class="t-head">models</text>
-<line x1="465" y1="50" x2="465" y2="426" class="lifeline"/>
+<line x1="465" y1="50" x2="465" y2="622" class="lifeline"/>
 <rect x="585" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="655" y="35" class="t-head">controllers</text>
-<line x1="655" y1="50" x2="655" y2="426" class="lifeline"/>
+<text x="655" y="35" class="t-head">actionpack</text>
+<line x1="655" y1="50" x2="655" y2="622" class="lifeline"/>
 <rect x="775" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="845" y="35" class="t-head">policies</text>
-<line x1="845" y1="50" x2="845" y2="426" class="lifeline"/>
+<text x="845" y="35" class="t-head">controllers</text>
+<line x1="845" y1="50" x2="845" y2="622" class="lifeline"/>
 <rect x="965" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="1035" y="35" class="t-head">presenters</text>
-<line x1="1035" y1="50" x2="1035" y2="426" class="lifeline"/>
-<rect x="1305" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="1375" y="35" class="t-head">Database</text>
-<line x1="1375" y1="50" x2="1375" y2="426" class="lifeline"/>
-<rect x="839" y="154" width="12" height="14" class="act act-call"/>
-<rect x="459" y="284" width="12" height="14" class="act act-call"/>
-<rect x="1035" y="250" width="12" height="136" class="act act-call"/>
-<rect x="1029" y="194" width="12" height="198" class="act act-call"/>
-<rect x="649" y="120" width="12" height="278" class="act act-call"/>
-<rect x="269" y="86" width="12" height="318" class="act act-call"/>
+<text x="1035" y="35" class="t-head">policies</text>
+<line x1="1035" y1="50" x2="1035" y2="622" class="lifeline"/>
+<rect x="1155" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1225" y="35" class="t-head">presenters</text>
+<line x1="1225" y1="50" x2="1225" y2="622" class="lifeline"/>
+<rect x="1495" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1565" y="35" class="t-head">Database</text>
+<line x1="1565" y1="50" x2="1565" y2="622" class="lifeline"/>
+<rect x="459" y="218" width="12" height="14" class="act act-call"/>
+<rect x="1035" y="184" width="12" height="46" class="act act-call"/>
+<rect x="1029" y="154" width="12" height="82" class="act act-call"/>
+<rect x="459" y="360" width="12" height="14" class="act act-call"/>
+<rect x="1225" y="326" width="12" height="136" class="act act-call"/>
+<rect x="1219" y="270" width="12" height="198" class="act act-call"/>
+<rect x="1029" y="570" width="12" height="14" class="act act-call"/>
+<rect x="1219" y="536" width="12" height="46" class="act act-call"/>
+<rect x="649" y="502" width="12" height="86" class="act act-call"/>
+<rect x="839" y="120" width="12" height="474" class="act act-call"/>
+<rect x="269" y="86" width="12" height="514" class="act act-call"/>
 <text x="177.5" y="78" text-anchor="middle" class="t-label mono c-call">GET /products/{id}/edit</text>
 <line x1="86" y1="86" x2="268" y2="86" class="s-call" marker-end="url(#m-call)"/>
-<text x="465" y="112" text-anchor="middle" class="t-label mono c-call">edit()</text>
-<line x1="281" y1="120" x2="648" y2="120" class="s-call" marker-end="url(#m-call)"/>
-<text x="750" y="146" text-anchor="middle" class="t-label mono c-call">edit?()</text>
-<line x1="661" y1="154" x2="838" y2="154" class="s-call" marker-end="url(#m-call)"/>
-<text x="845" y="186" text-anchor="middle" class="t-label mono c-call">edit_props()</text>
-<line x1="661" y1="194" x2="1028" y2="194" class="s-call" marker-end="url(#m-call)"/>
-<text x="10" y="220" class="t-step">Collaborator opens the product editor</text>
-<path d="M1041,240 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
-<text x="1089" y="253" class="t-label mono">existing_files()</text>
-<text x="750" y="276" text-anchor="middle" class="t-label mono c-call">alive_product_files_preferred_for_product()</text>
-<line x1="1035" y1="284" x2="472" y2="284" class="s-call" marker-end="url(#m-call)"/>
-<text x="1205" y="316" text-anchor="middle" class="t-label mono c-sql"><title>SELECT `product_files`.* FROM ( SELECT `product_files`.* FROM `product_files` INNER JOIN `links` ON `product_files`.`link_id` = `links`.`id` WHERE `links`.`user_id` = ? AND `product_files`.`deleted_at` IS ? AND `links`.`purchase_disabled_at` IS ? AND `links`.`banned_at` IS ? AND `links`.`deleted_at` IS ? AND `product_files`.`link_id` != ? AND `product_files`.`url` != ? UNION SELECT `product_files`.* FROM `product_files` WHERE `product_files`.`deleted_at` IS ? AND `product_files`.`link_id` = ? ) AS product_files GROUP BY `product_files`.`url` ORDER BY `product_files`.`id` DESC</title>SELECT `product_files`.* FROM ( SELECT `pro…</text>
-<line x1="1041" y1="324" x2="1368" y2="324" class="s-sql" marker-end="url(#m-sql)"/>
-<rect x="1057" y="336" width="364.2" height="44" rx="7" class="note note-error"/>
-<text x="1069" y="354" class="t-note c-error">Owner's whole alive library (UNION, no link_id filter)</text>
-<text x="1069" y="370" class="t-note c-error">→ OWNER-PRIVATE-ledger.pdf in the props</text>
-<text x="727.5" y="448" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="560" y="112" text-anchor="middle" class="t-label mono c-call">edit()</text>
+<line x1="281" y1="120" x2="838" y2="120" class="s-call" marker-end="url(#m-call)"/>
+<text x="940" y="146" text-anchor="middle" class="t-label mono c-call">edit?()</text>
+<line x1="851" y1="154" x2="1028" y2="154" class="s-call" marker-end="url(#m-call)"/>
+<path d="M1041,174 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="1089" y="187" class="t-label mono">update?()</text>
+<text x="750" y="210" text-anchor="middle" class="t-label mono c-call">collaborator_for?()</text>
+<line x1="1035" y1="218" x2="472" y2="218" class="s-call" marker-end="url(#m-call)"/>
+<text x="1035" y="262" text-anchor="middle" class="t-label mono c-call">edit_props()</text>
+<line x1="851" y1="270" x2="1218" y2="270" class="s-call" marker-end="url(#m-call)"/>
+<text x="10" y="296" class="t-step">Collaborator opens the product editor</text>
+<path d="M1231,316 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="1279" y="329" class="t-label mono">existing_files()</text>
+<text x="845" y="352" text-anchor="middle" class="t-label mono c-call">alive_product_files_preferred_for_product()</text>
+<line x1="1225" y1="360" x2="472" y2="360" class="s-call" marker-end="url(#m-call)"/>
+<text x="1395" y="392" text-anchor="middle" class="t-label mono c-sql"><title>SELECT `product_files`.* FROM ( SELECT `product_files`.* FROM `product_files` INNER JOIN `links` ON `product_files`.`link_id` = `links`.`id` WHERE `links`.`user_id` = ? AND `product_files`.`deleted_at` IS ? AND `links`.`purchase_disabled_at` IS ? AND `links`.`banned_at` IS ? AND `links`.`deleted_at` IS ? AND `product_files`.`link_id` != ? AND `product_files`.`url` != ? UNION SELECT `product_files`.* FROM `product_files` WHERE `product_files`.`deleted_at` IS ? AND `product_files`.`link_id` = ? ) AS product_files GROUP BY `product_files`.`url` ORDER BY `product_files`.`id` DESC</title>SELECT `product_files`.* FROM ( SELECT `pro…</text>
+<line x1="1231" y1="400" x2="1558" y2="400" class="s-sql" marker-end="url(#m-sql)"/>
+<rect x="1247" y="412" width="364.2" height="44" rx="7" class="note note-error"/>
+<text x="1259" y="430" class="t-note c-error">Owner's whole alive library (UNION, no link_id filter)</text>
+<text x="1259" y="446" class="t-note c-error">→ OWNER-PRIVATE-ledger.pdf in the props</text>
+<text x="750" y="494" text-anchor="middle" class="t-label mono c-call">render_to_body()</text>
+<line x1="845" y1="502" x2="662" y2="502" class="s-call" marker-end="url(#m-call)"/>
+<text x="940" y="528" text-anchor="middle" class="t-label mono c-call">custom_context()</text>
+<line x1="661" y1="536" x2="1218" y2="536" class="s-call" marker-end="url(#m-call)"/>
+<text x="1130" y="562" text-anchor="middle" class="t-label mono c-call">update?()</text>
+<line x1="1225" y1="570" x2="1042" y2="570" class="s-call" marker-end="url(#m-call)"/>
+<text x="822.5" y="644" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
   </div>

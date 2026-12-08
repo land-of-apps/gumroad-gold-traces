@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:1189px">
+<main style="max-width:1379px">
   <h1>Before the fix (BASE 7ec34b44b)</h1>
   <p class="sub">Stripe refunds; the balance debit raises; Gumroad rolls back its record of the refund.</p>
   <div class="card diagram">
-<svg viewBox="0 0 1129 542" role="img" aria-label="Before the fix (BASE 7ec34b44b)">
+<svg viewBox="0 0 1319 576" role="img" aria-label="Before the fix (BASE 7ec34b44b)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,24 +106,27 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="512" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="546" class="lifeline"/>
 <rect x="200" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="270" y="35" class="t-head">purchase</text>
-<line x1="270" y1="50" x2="270" y2="512" class="lifeline"/>
+<line x1="270" y1="50" x2="270" y2="546" class="lifeline"/>
 <rect x="547" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="617" y="35" class="t-head">models</text>
-<line x1="617" y1="50" x2="617" y2="512" class="lifeline"/>
+<line x1="617" y1="50" x2="617" y2="546" class="lifeline"/>
 <rect x="979" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="1049" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">business/payments/charging</text>
-<line x1="1049" y1="50" x2="1049" y2="512" class="lifeline"/>
+<line x1="1049" y1="50" x2="1049" y2="546" class="lifeline"/>
+<rect x="1169" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1239" y="35" class="t-head">Database</text>
+<line x1="1239" y1="50" x2="1239" y2="546" class="lifeline"/>
 <rect x="1043" y="146" width="12" height="14" class="act act-call"/>
 <rect x="635" y="336" width="12" height="14" class="act act-err"/>
 <rect x="629" y="306" width="12" height="42" class="act act-err"/>
 <rect x="623" y="276" width="12" height="78" class="act act-err"/>
 <rect x="617" y="246" width="12" height="170" class="act act-err"/>
 <rect x="611" y="216" width="12" height="234" class="act act-err"/>
-<rect x="270" y="182" width="12" height="274" class="act act-err"/>
-<rect x="264" y="112" width="12" height="378" class="act act-err"/>
+<rect x="270" y="182" width="12" height="308" class="act act-err"/>
+<rect x="264" y="112" width="12" height="412" class="act act-err"/>
 <text x="10" y="78" class="t-step">Seller refunds a charged but unmarked purchase</text>
 <text x="175" y="104" text-anchor="middle" class="t-label mono c-call">refund_and_save!()</text>
 <line x1="86" y1="112" x2="263" y2="112" class="s-call" marker-end="url(#m-call)"/>
@@ -146,11 +149,13 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <text x="651" y="400" class="t-note c-error">NoMethodError; the refund and debit roll back</text>
 <text x="443.5" y="442" text-anchor="middle" class="t-label c-err bold">raises NoMethodError</text>
 <line x1="611" y1="450" x2="277" y2="450" class="s-err" marker-end="url(#m-err)"/>
-<text x="175" y="482" text-anchor="middle" class="t-label c-err bold">raises NoMethodError</text>
-<line x1="264" y1="490" x2="87" y2="490" class="s-err" marker-end="url(#m-err)"/>
-<text x="564.5" y="534" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="754.5" y="476" text-anchor="middle" class="t-label mono c-sql"><title>ROLLBACK TO SAVEPOINT active_record_1</title>ROLLBACK TO SAVEPOINT active_record_1</text>
+<line x1="276" y1="484" x2="1232" y2="484" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="175" y="516" text-anchor="middle" class="t-label c-err bold">raises NoMethodError</text>
+<line x1="264" y1="524" x2="87" y2="524" class="s-err" marker-end="url(#m-err)"/>
+<text x="659.5" y="568" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
-  <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-err">exception (recorded)</span></div>
+  <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span><span class="lg lg-err">exception (recorded)</span></div>
   </div>
 </main>
 </body>

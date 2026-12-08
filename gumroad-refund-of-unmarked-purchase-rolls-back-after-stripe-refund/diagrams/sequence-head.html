@@ -92,7 +92,7 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
   <h1>After the fix (HEAD b3a957a66, PR 7861)</h1>
   <p class="sub">The balance is found and debited; the refund record stays.</p>
   <div class="card diagram">
-<svg viewBox="0 0 1319 504" role="img" aria-label="After the fix (HEAD b3a957a66, PR 7861)">
+<svg viewBox="0 0 1319 686" role="img" aria-label="After the fix (HEAD b3a957a66, PR 7861)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,27 +106,31 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="474" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="656" class="lifeline"/>
 <rect x="200" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="270" y="35" class="t-head">purchase</text>
-<line x1="270" y1="50" x2="270" y2="474" class="lifeline"/>
+<line x1="270" y1="50" x2="270" y2="656" class="lifeline"/>
 <rect x="547" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="617" y="35" class="t-head">models</text>
-<line x1="617" y1="50" x2="617" y2="474" class="lifeline"/>
+<line x1="617" y1="50" x2="617" y2="656" class="lifeline"/>
 <rect x="979" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="1049" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">business/payments/charging</text>
-<line x1="1049" y1="50" x2="1049" y2="474" class="lifeline"/>
+<line x1="1049" y1="50" x2="1049" y2="656" class="lifeline"/>
 <rect x="1169" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="1239" y="35" class="t-head">Database</text>
-<line x1="1239" y1="50" x2="1239" y2="474" class="lifeline"/>
+<line x1="1239" y1="50" x2="1239" y2="656" class="lifeline"/>
 <rect x="1043" y="146" width="12" height="14" class="act act-call"/>
 <rect x="635" y="336" width="12" height="14" class="act act-call"/>
 <rect x="629" y="306" width="12" height="116" class="act act-call"/>
 <rect x="623" y="276" width="12" height="152" class="act act-call"/>
 <rect x="617" y="246" width="12" height="188" class="act act-call"/>
 <rect x="611" y="216" width="12" height="224" class="act act-call"/>
-<rect x="270" y="182" width="12" height="264" class="act act-call"/>
-<rect x="264" y="112" width="12" height="340" class="act act-call"/>
+<rect x="629" y="564" width="12" height="14" class="act act-call"/>
+<rect x="623" y="534" width="12" height="76" class="act act-call"/>
+<rect x="617" y="504" width="12" height="112" class="act act-call"/>
+<rect x="611" y="474" width="12" height="148" class="act act-call"/>
+<rect x="270" y="182" width="12" height="446" class="act act-call"/>
+<rect x="264" y="112" width="12" height="522" class="act act-call"/>
 <text x="10" y="78" class="t-step">Seller refunds a charged but unmarked purchase</text>
 <text x="175" y="104" text-anchor="middle" class="t-label mono c-call">refund_and_save!()</text>
 <line x1="86" y1="112" x2="263" y2="112" class="s-call" marker-end="url(#m-call)"/>
@@ -148,7 +152,17 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <line x1="623" y1="376" x2="1232" y2="376" class="s-sql" marker-end="url(#m-sql)"/>
 <rect x="651" y="388" width="326.4" height="28" rx="7" class="note note-ok"/>
 <text x="663" y="406" class="t-note c-ok">Seller's unpaid balance debited; refund recorded</text>
-<text x="659.5" y="496" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="443.5" y="466" text-anchor="middle" class="t-label mono c-call">create_for_refund_fee_retention!()</text>
+<line x1="276" y1="474" x2="610" y2="474" class="s-call" marker-end="url(#m-call)"/>
+<path d="M623,494 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="671" y="507" class="t-label mono">create!()</text>
+<path d="M629,524 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="677" y="537" class="t-label mono">update_balance!()</text>
+<path d="M635,554 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="683" y="567" class="t-label mono">find_or_create_balance()</text>
+<text x="928" y="596" text-anchor="middle" class="t-label mono c-sql"><title>UPDATE `balances` SET `balances`.`amount_cents` = ?, `balances`.`holding_amount_cents` = ? WHERE `balances`.`id` = ?</title>UPDATE `balances` SET `balances`.`amount_ce…</text>
+<line x1="623" y1="604" x2="1232" y2="604" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="659.5" y="678" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
   </div>

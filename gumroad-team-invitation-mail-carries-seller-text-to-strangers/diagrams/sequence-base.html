@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:1096px">
+<main style="max-width:1717px">
   <h1>Before the fix (BASE c9cc62fbf)</h1>
   <p class="sub">The invitation mail carries the seller-written display name to a stranger.</p>
   <div class="card diagram">
-<svg viewBox="0 0 1036 290" role="img" aria-label="Before the fix (BASE c9cc62fbf)">
+<svg viewBox="0 0 1657 462" role="img" aria-label="Before the fix (BASE c9cc62fbf)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,23 +106,32 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="260" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="432" class="lifeline"/>
 <rect x="316" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="386" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
-<line x1="386" y1="50" x2="386" y2="260" class="lifeline"/>
+<line x1="386" y1="50" x2="386" y2="432" class="lifeline"/>
 <rect x="506" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="576" y="35" class="t-head">services</text>
-<line x1="576" y1="50" x2="576" y2="260" class="lifeline"/>
+<line x1="576" y1="50" x2="576" y2="432" class="lifeline"/>
 <rect x="696" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="766" y="35" class="t-head">settings/team</text>
-<line x1="766" y1="50" x2="766" y2="260" class="lifeline"/>
+<line x1="766" y1="50" x2="766" y2="432" class="lifeline"/>
 <rect x="886" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="956" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">policies/settings/team</text>
-<line x1="956" y1="50" x2="956" y2="260" class="lifeline"/>
+<line x1="956" y1="50" x2="956" y2="432" class="lifeline"/>
+<rect x="1076" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1146" y="35" class="t-head">activejob</text>
+<line x1="1146" y1="50" x2="1146" y2="432" class="lifeline"/>
+<rect x="1266" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1336" y="35" class="t-head">mailers</text>
+<line x1="1336" y1="50" x2="1336" y2="432" class="lifeline"/>
 <rect x="950" y="180" width="12" height="14" class="act act-call"/>
 <rect x="570" y="220" width="12" height="14" class="act act-call"/>
 <rect x="760" y="146" width="12" height="86" class="act act-call"/>
 <rect x="380" y="86" width="12" height="152" class="act act-call"/>
+<rect x="1336" y="336" width="12" height="62" class="act act-call"/>
+<rect x="1330" y="306" width="12" height="98" class="act act-call"/>
+<rect x="1140" y="272" width="12" height="138" class="act act-call"/>
 <text x="233" y="78" text-anchor="middle" class="t-label mono c-call">POST /settings/team/invitations.:format</text>
 <line x1="86" y1="86" x2="379" y2="86" class="s-call" marker-end="url(#m-call)"/>
 <text x="10" y="112" class="t-step">Unreviewed seller invites a stranger</text>
@@ -132,7 +141,16 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <line x1="772" y1="180" x2="949" y2="180" class="s-call" marker-end="url(#m-call)"/>
 <text x="671" y="212" text-anchor="middle" class="t-label mono c-call">check()</text>
 <line x1="766" y1="220" x2="583" y2="220" class="s-call" marker-end="url(#m-call)"/>
-<text x="518" y="282" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="613" y="264" text-anchor="middle" class="t-label mono c-call">perform_now()</text>
+<line x1="86" y1="272" x2="1139" y2="272" class="s-call" marker-end="url(#m-call)"/>
+<text x="1241" y="298" text-anchor="middle" class="t-label mono c-call">process()</text>
+<line x1="1152" y1="306" x2="1329" y2="306" class="s-call" marker-end="url(#m-call)"/>
+<path d="M1342,326 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="1390" y="339" class="t-label mono">invite()</text>
+<rect x="1358" y="348" width="288.59999999999997" height="44" rx="7" class="note note-error"/>
+<text x="1370" y="366" class="t-note c-error">Subject: &quot;&lt;display name&gt; has invited you…&quot;</text>
+<text x="1370" y="382" class="t-note c-error">sent to any address the seller types</text>
+<text x="828.5" y="454" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span></div>
   </div>

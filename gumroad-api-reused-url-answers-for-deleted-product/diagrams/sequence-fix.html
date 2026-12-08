@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:959px">
+<main style="max-width:1529px">
   <h1>With the fix (local branch on HEAD)</h1>
   <p class="sub">The lookup excludes deleted rows and checks the custom permalink: the live product is renamed.</p>
   <div class="card diagram">
-<svg viewBox="0 0 899 334" role="img" aria-label="With the fix (local branch on HEAD)">
+<svg viewBox="0 0 1469 524" role="img" aria-label="With the fix (local branch on HEAD)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,31 +106,54 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="304" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="494" class="lifeline"/>
 <rect x="219" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="289" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
-<line x1="289" y1="50" x2="289" y2="304" class="lifeline"/>
+<line x1="289" y1="50" x2="289" y2="494" class="lifeline"/>
 <rect x="409" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="479" y="35" class="t-head">api/v2</text>
-<line x1="479" y1="50" x2="479" y2="304" class="lifeline"/>
-<rect x="749" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="819" y="35" class="t-head">Database</text>
-<line x1="819" y1="50" x2="819" y2="304" class="lifeline"/>
-<rect x="473" y="236" width="12" height="40" class="act act-call"/>
-<rect x="283" y="86" width="12" height="196" class="act act-call"/>
+<text x="479" y="35" class="t-head">product</text>
+<line x1="479" y1="50" x2="479" y2="494" class="lifeline"/>
+<rect x="599" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="669" y="35" class="t-head">models</text>
+<line x1="669" y1="50" x2="669" y2="494" class="lifeline"/>
+<rect x="789" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="859" y="35" class="t-head">modules</text>
+<line x1="859" y1="50" x2="859" y2="494" class="lifeline"/>
+<rect x="979" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1049" y="35" class="t-head">api/v2</text>
+<line x1="1049" y1="50" x2="1049" y2="494" class="lifeline"/>
+<rect x="1319" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1389" y="35" class="t-head">Database</text>
+<line x1="1389" y1="50" x2="1389" y2="494" class="lifeline"/>
+<rect x="663" y="270" width="12" height="40" class="act act-call"/>
+<rect x="859" y="442" width="12" height="14" class="act act-call"/>
+<rect x="853" y="412" width="12" height="42" class="act act-call"/>
+<rect x="473" y="378" width="12" height="82" class="act act-call"/>
+<rect x="1043" y="236" width="12" height="230" class="act act-call"/>
+<rect x="283" y="86" width="12" height="386" class="act act-call"/>
 <text x="184.5" y="78" text-anchor="middle" class="t-label mono c-call">PUT /api/v2/products/{id}</text>
 <line x1="86" y1="86" x2="282" y2="86" class="s-call" marker-end="url(#m-call)"/>
-<text x="554" y="112" text-anchor="middle" class="t-label mono c-sql"><title>SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`deleted_at` IS ? AND (unique_permalink = ? OR custom_permalink = ?) ORDER BY `links`.`created_at` ASC, `links`.`id` ASC LIMIT ?</title>SELECT `links`.* FROM `links` WHERE `links`…</text>
-<line x1="295" y1="120" x2="812" y2="120" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="839" y="112" text-anchor="middle" class="t-label mono c-sql"><title>SELECT `links`.* FROM `links` WHERE `links`.`user_id` = ? AND `links`.`deleted_at` IS ? AND (unique_permalink = ? OR custom_permalink = ?) ORDER BY `links`.`created_at` ASC, `links`.`id` ASC LIMIT ?</title>SELECT `links`.* FROM `links` WHERE `links`…</text>
+<line x1="295" y1="120" x2="1382" y2="120" class="s-sql" marker-end="url(#m-sql)"/>
 <rect x="305" y="132" width="276" height="44" rx="7" class="note note-ok"/>
 <text x="317" y="150" class="t-note c-ok">deleted_at IS NULL AND (unique_permalink</text>
 <text x="317" y="166" class="t-note c-ok">OR custom_permalink): the live product</text>
 <text x="10" y="202" class="t-step">Rename by URL slug</text>
-<text x="384" y="228" text-anchor="middle" class="t-label mono c-call">update()</text>
-<line x1="295" y1="236" x2="472" y2="236" class="s-call" marker-end="url(#m-call)"/>
-<text x="649" y="262" text-anchor="middle" class="t-label mono c-sql"><title>UPDATE `links` SET `links`.`name` = ?, `links`.`updated_at` = ? WHERE `links`.`id` = ?</title>UPDATE `links` SET `links`.`name` = …, `lin…</text>
-<line x1="485" y1="270" x2="812" y2="270" class="s-sql" marker-end="url(#m-sql)"/>
-<text x="449.5" y="326" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="669" y="228" text-anchor="middle" class="t-label mono c-call">update()</text>
+<line x1="295" y1="236" x2="1042" y2="236" class="s-call" marker-end="url(#m-call)"/>
+<text x="859" y="262" text-anchor="middle" class="t-label mono c-call">custom_and_unique_permalink_uniqueness()</text>
+<line x1="1049" y1="270" x2="676" y2="270" class="s-call" marker-end="url(#m-call)"/>
+<text x="1029" y="296" text-anchor="middle" class="t-label mono c-sql"><title>SELECT  ? AS one FROM `links` WHERE `links`.`user_id` = ? AND `links`.`id` != ? AND `links`.`deleted_at` IS ? AND `links`.`unique_permalink` = ? LIMIT ?</title>SELECT … AS one FROM `links` WHERE `links`.…</text>
+<line x1="675" y1="304" x2="1382" y2="304" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="1219" y="336" text-anchor="middle" class="t-label mono c-sql"><title>UPDATE `links` SET `links`.`name` = ?, `links`.`updated_at` = ? WHERE `links`.`id` = ?</title>UPDATE `links` SET `links`.`name` = …, `lin…</text>
+<line x1="1055" y1="344" x2="1382" y2="344" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="764" y="370" text-anchor="middle" class="t-label mono c-call">as_json()</text>
+<line x1="1049" y1="378" x2="486" y2="378" class="s-call" marker-end="url(#m-call)"/>
+<text x="669" y="404" text-anchor="middle" class="t-label mono c-call">external_id()</text>
+<line x1="485" y1="412" x2="852" y2="412" class="s-call" marker-end="url(#m-call)"/>
+<path d="M865,432 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="913" y="445" class="t-label mono">encrypt()</text>
+<text x="734.5" y="516" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
   </div>

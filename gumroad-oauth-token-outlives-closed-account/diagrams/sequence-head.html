@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:1258px">
+<main style="max-width:1470px">
   <h1>After (HEAD eb57d3de6, PRs 7889/7892)</h1>
   <p class="sub">Unchanged: the token still authenticates after closure.</p>
   <div class="card diagram">
-<svg viewBox="0 0 1198 616" role="img" aria-label="After (HEAD eb57d3de6, PRs 7889/7892)">
+<svg viewBox="0 0 1410 842" role="img" aria-label="After (HEAD eb57d3de6, PRs 7889/7892)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,54 +106,74 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="586" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="812" class="lifeline"/>
 <rect x="200" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="270" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
-<line x1="270" y1="50" x2="270" y2="586" class="lifeline"/>
+<line x1="270" y1="50" x2="270" y2="812" class="lifeline"/>
 <rect x="390" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="460" y="35" class="t-head">models</text>
-<line x1="460" y1="50" x2="460" y2="586" class="lifeline"/>
+<line x1="460" y1="50" x2="460" y2="812" class="lifeline"/>
 <rect x="671" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="741" y="35" class="t-head">controllers</text>
-<line x1="741" y1="50" x2="741" y2="586" class="lifeline"/>
-<rect x="861" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="931" y="35" class="t-head">Database</text>
-<line x1="931" y1="50" x2="931" y2="586" class="lifeline"/>
-<rect x="180" y="64" width="821" height="44" rx="6" class="setup"/>
+<text x="741" y="35" class="t-head">concerns</text>
+<line x1="741" y1="50" x2="741" y2="812" class="lifeline"/>
+<rect x="883" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="953" y="35" class="t-head">controllers</text>
+<line x1="953" y1="50" x2="953" y2="812" class="lifeline"/>
+<rect x="1073" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1143" y="35" class="t-head">Database</text>
+<line x1="1143" y1="50" x2="1143" y2="812" class="lifeline"/>
+<rect x="180" y="64" width="1033" height="44" rx="6" class="setup"/>
 <text x="192" y="83" class="t-muted t-note">1 setup query</text>
 <text x="192" y="99" class="mono c-sql t-note">SELECT</text>
 <rect x="460" y="308" width="12" height="14" class="act act-call"/>
 <rect x="454" y="244" width="12" height="148" class="act act-call"/>
-<rect x="735" y="184" width="12" height="214" class="act act-call"/>
+<rect x="947" y="184" width="12" height="214" class="act act-call"/>
 <rect x="264" y="150" width="12" height="254" class="act act-call"/>
-<rect x="264" y="438" width="12" height="14" class="act act-call"/>
-<rect x="264" y="478" width="12" height="14" class="act act-call"/>
-<rect x="264" y="518" width="12" height="14" class="act act-call"/>
-<rect x="264" y="558" width="12" height="14" class="act act-call"/>
+<rect x="735" y="472" width="12" height="14" class="act act-call"/>
+<rect x="264" y="438" width="12" height="46" class="act act-call"/>
+<rect x="747" y="612" width="12" height="40" class="act act-call"/>
+<rect x="741" y="582" width="12" height="76" class="act act-call"/>
+<rect x="735" y="552" width="12" height="112" class="act act-call"/>
+<rect x="264" y="518" width="12" height="152" class="act act-call"/>
+<rect x="735" y="738" width="12" height="14" class="act act-call"/>
+<rect x="264" y="704" width="12" height="46" class="act act-call"/>
+<rect x="264" y="784" width="12" height="14" class="act act-call"/>
 <text x="175" y="142" text-anchor="middle" class="t-label mono c-call">POST /users/deactivate</text>
 <line x1="86" y1="150" x2="263" y2="150" class="s-call" marker-end="url(#m-call)"/>
-<text x="505.5" y="176" text-anchor="middle" class="t-label mono c-call">deactivate()</text>
-<line x1="276" y1="184" x2="734" y2="184" class="s-call" marker-end="url(#m-call)"/>
+<text x="611.5" y="176" text-anchor="middle" class="t-label mono c-call">deactivate()</text>
+<line x1="276" y1="184" x2="946" y2="184" class="s-call" marker-end="url(#m-call)"/>
 <text x="10" y="210" class="t-step">1 · Seller closes their account</text>
-<text x="600.5" y="236" text-anchor="middle" class="t-label mono c-call">deactivate!()</text>
-<line x1="741" y1="244" x2="467" y2="244" class="s-call" marker-end="url(#m-call)"/>
-<text x="695.5" y="270" text-anchor="middle" class="t-label mono c-sql"><title>UPDATE `users` SET `users`.`deleted_at` = ?, `users`.`username` = ?, `users`.`flags` = ? WHERE `users`.`id` = ?</title>UPDATE `users` SET `users`.`deleted_at` = ……</text>
-<line x1="466" y1="278" x2="924" y2="278" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="706.5" y="236" text-anchor="middle" class="t-label mono c-call">deactivate!()</text>
+<line x1="953" y1="244" x2="467" y2="244" class="s-call" marker-end="url(#m-call)"/>
+<text x="801.5" y="270" text-anchor="middle" class="t-label mono c-sql"><title>UPDATE `users` SET `users`.`deleted_at` = ?, `users`.`username` = ?, `users`.`flags` = ? WHERE `users`.`id` = ?</title>UPDATE `users` SET `users`.`deleted_at` = ……</text>
+<line x1="466" y1="278" x2="1136" y2="278" class="s-sql" marker-end="url(#m-sql)"/>
 <path d="M466,298 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
 <text x="514" y="311" class="t-label mono">invalidate_active_sessions!()</text>
-<rect x="861" y="326" width="326.4" height="60" rx="7" class="note note-info"/>
-<text x="873" y="344" class="t-note c-info bold">user.rb invalidate_active_sessions!</text>
-<text x="873" y="360" class="t-note c-info">Revokes only the mobile app's tokens.</text>
-<text x="873" y="376" class="t-note c-info">Other OAuth apps' tokens: revoked_at stays NULL.</text>
+<rect x="1073" y="326" width="326.4" height="60" rx="7" class="note note-info"/>
+<text x="1085" y="344" class="t-note c-info bold">user.rb invalidate_active_sessions!</text>
+<text x="1085" y="360" class="t-note c-info">Revokes only the mobile app's tokens.</text>
+<text x="1085" y="376" class="t-note c-info">Other OAuth apps' tokens: revoked_at stays NULL.</text>
 <text x="175" y="430" text-anchor="middle" class="t-label mono c-call">GET /api/v2/user</text>
 <line x1="86" y1="438" x2="263" y2="438" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="470" text-anchor="middle" class="t-label mono c-call">GET /api/v2/products</text>
-<line x1="86" y1="478" x2="263" y2="478" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="510" text-anchor="middle" class="t-label mono c-call">GET /api/v2/sales</text>
+<text x="505.5" y="464" text-anchor="middle" class="t-label mono c-call">impersonating?()</text>
+<line x1="276" y1="472" x2="734" y2="472" class="s-call" marker-end="url(#m-call)"/>
+<text x="175" y="510" text-anchor="middle" class="t-label mono c-call">GET /api/v2/products</text>
 <line x1="86" y1="518" x2="263" y2="518" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="550" text-anchor="middle" class="t-label mono c-call">POST /api/v2/products</text>
-<line x1="86" y1="558" x2="263" y2="558" class="s-call" marker-end="url(#m-call)"/>
-<text x="599" y="608" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="505.5" y="544" text-anchor="middle" class="t-label mono c-call">impersonating?()</text>
+<line x1="276" y1="552" x2="734" y2="552" class="s-call" marker-end="url(#m-call)"/>
+<path d="M747,572 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="795" y="585" class="t-label mono">impersonated_user()</text>
+<path d="M753,602 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="801" y="615" class="t-label mono">current_api_user()</text>
+<text x="942" y="638" text-anchor="middle" class="t-label mono c-sql"><title>SELECT `oauth_access_tokens`.* FROM `oauth_access_tokens` WHERE `oauth_access_tokens`.`token` = ? LIMIT ?</title>SELECT `oauth_access_tokens`.* FROM `oauth_…</text>
+<line x1="747" y1="646" x2="1136" y2="646" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="175" y="696" text-anchor="middle" class="t-label mono c-call">GET /api/v2/sales</text>
+<line x1="86" y1="704" x2="263" y2="704" class="s-call" marker-end="url(#m-call)"/>
+<text x="505.5" y="730" text-anchor="middle" class="t-label mono c-call">impersonating?()</text>
+<line x1="276" y1="738" x2="734" y2="738" class="s-call" marker-end="url(#m-call)"/>
+<text x="175" y="776" text-anchor="middle" class="t-label mono c-call">POST /api/v2/products</text>
+<line x1="86" y1="784" x2="263" y2="784" class="s-call" marker-end="url(#m-call)"/>
+<text x="705" y="834" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
   </div>
