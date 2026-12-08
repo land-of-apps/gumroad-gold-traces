@@ -1,6 +1,37 @@
 # Gumroad: refunding a purchase that was never marked successful sends the Stripe refund, then rolls back the record of it
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Refunding a purchase that was charged but never marked successful sent the refund to Stripe, then crashed looking up the seller's balance (`to_date` on nil). The database rolled back the refund record and the balance debit, so the money left on Stripe while Gumroad recorded nothing. PR 7861 fixed it. **Payments, resiliency, SQL, outside service (Stripe).** Control: found blind on BASE; HEAD is the fix.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the fix** (BASE `7ec34b44b`): Stripe refunds, then the balance lookup raises and everything Gumroad wrote is rolled back.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the fix** (HEAD `b3a957a66`, PR 7861): the seller's balance is found and debited, and the refund is kept.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       antiwork/gumroad
     what it is     Creator commerce platform: products, purchases, payouts, refunds, seller balances
     stack          Ruby 3.4, Rails, MySQL 8, Redis, Elasticsearch, MinIO (all in Docker), rspec with

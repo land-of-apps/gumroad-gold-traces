@@ -1,0 +1,127 @@
+{
+ "summary": "PR 8176 stopped Settings from killing a pending email's confirmation link when the same address is re-saved. The internal admin API has the same path and was not fixed: re-submitting the same pending address mints a new token and mails again, so the link the user holds stops working. **Credentials (confirmation tokens), web requests, SQL.** Novel, latent; chain complete with a local fix and its trace.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A user asks to change their email",
+    "sub": "Gumroad mails a confirmation link to the new address"
+   },
+   {
+    "title": "Support re-submits the same address via the admin API",
+    "sub": "POST /internal/admin/users/update_email"
+   },
+   {
+    "title": "Devise treats it as a new change",
+    "sub": "New confirmation_token, new email sent",
+    "tone": "bad"
+   },
+   {
+    "title": "The user clicks the link they already have",
+    "sub": "SELECT users WHERE confirmation_token = ? \u2192 no row",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What support sees",
+   "value": "success: true",
+   "sub": "Email change re-sent",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Link is dead",
+   "sub": "\"This confirmation link is no longer valid\"; every retry repeats it",
+   "tone": "bad"
+  },
+  "caption": "From the recorded gold trace spec on HEAD 9c751b19a (PR 8176) and on a local fix branch. The same happens on BASE aba151933."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/head-traces/Pending_email_change_re-submitted_admin_API_re-submitting_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it.appmap.json",
+   "caption": "**With the bug** (HEAD `9c751b19a`, after PR 8176): the admin re-submit rotates the token, and the mailed link finds no user.",
+   "notes": {
+    "keep": [
+     "update_email",
+     "friendly_token",
+     "show",
+     "after_confirmation",
+     "sql:`confirmation_token` = ?, `users`.`confirmation_sent_at`",
+     "sql:where `users`.`confirmation_token`",
+     "sql:`users`.`email` = ?, `users`.`unconfirmed_email`"
+    ],
+    "title": "With the bug (HEAD 9c751b19a)",
+    "subtitle": "Same address re-submitted: new token written; the mailed link no longer matches.",
+    "pageTitle": "Gumroad email HEAD",
+    "steps": [
+     {
+      "at": "update_email",
+      "heading": "1 \u00b7 Admin re-submits the same pending email"
+     },
+     {
+      "at": "show",
+      "heading": "2 \u00b7 User clicks the link they were mailed"
+     }
+    ],
+    "notes": [
+     {
+      "end": "update_email",
+      "kind": "error",
+      "heading": "users_controller#update_email",
+      "lines": [
+       "user.email = new_email; save \u2192 Devise",
+       "reconfirms: new token, new mail"
+      ]
+     },
+     {
+      "end": "show",
+      "kind": "error",
+      "lines": [
+       "No row for the old token \u2192 302 root,",
+       "\"link no longer valid\""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-fix",
+   "trace": "files/fix/gold_traces/baseline/appmaps/rspec/Pending_email_change_re-submitted_admin_API_re-submitting_the_pending_address_keeps_the_token_and_the_mailed_link_still_confirms_it.appmap.json",
+   "caption": "**With the fix** (local branch): the same re-submit keeps the token, and the mailed link confirms the address.",
+   "notes": {
+    "keep": [
+     "update_email",
+     "friendly_token",
+     "show",
+     "after_confirmation",
+     "sql:`confirmation_token` = ?, `users`.`confirmation_sent_at`",
+     "sql:where `users`.`confirmation_token`",
+     "sql:`users`.`email` = ?, `users`.`unconfirmed_email`"
+    ],
+    "title": "With the fix (local branch on HEAD)",
+    "subtitle": "Same re-submit: the token is kept; the mailed link confirms the email.",
+    "pageTitle": "Gumroad email fix",
+    "steps": [
+     {
+      "at": "update_email",
+      "heading": "1 \u00b7 Admin re-submits the same pending email"
+     },
+     {
+      "at": "show",
+      "heading": "2 \u00b7 User clicks the link they were mailed"
+     }
+    ],
+    "notes": [
+     {
+      "end": "show",
+      "kind": "ok",
+      "lines": [
+       "Token found \u2192 email confirmed \u2192 302 to settings"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

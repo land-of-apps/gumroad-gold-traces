@@ -1,0 +1,108 @@
+{
+ "summary": "Any account, even one never reviewed and with no products, could type a stranger's address into the team-invitation form and Gumroad would email them from noreply@gumroad.com with the seller's own display name as the subject and body. With the name set to a fake charge notice and a phone number, that is a phishing mail sent by Gumroad. PR 7760 fixed it. **Outbound email, content injection, rate limits.** Control: found blind on BASE; HEAD is the fix.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A new, unreviewed account sets its display name",
+    "sub": "\"GeekSquad charge of $499.99 posted, call 1-800-555-0100 to cancel\""
+   },
+   {
+    "title": "It invites a stranger to its team",
+    "sub": "POST /settings/team/invitations"
+   },
+   {
+    "title": "Gumroad mails the stranger from noreply@gumroad.com",
+    "sub": "Subject and body: the seller's display name",
+    "tone": "bad"
+   },
+   {
+    "title": "Revoke and re-invite resets the allowance",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the stranger sees",
+   "value": "A Gumroad email",
+   "sub": "From noreply@gumroad.com",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Phishing sent by Gumroad",
+   "sub": "Attacker-written subject, unlimited sends",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe on BASE c9cc62fbf and HEAD 047adeb83 (PR 7760). The phone number and amount are the probe's test values."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/gold_traces/evidence/probe/Probe_team_invitations_from_an_unreviewed_seller_PR_7760_does_not_put_the_seller-written_display_name_in_the_mail_to_a_stranger.appmap.json",
+   "caption": "**Before the fix** (BASE `c9cc62fbf`): the invitation is sent with the seller-written name as subject.",
+   "notes": {
+    "keep": [
+     "create",
+     "create?",
+     "check",
+     "trusted_sender?",
+     "unreviewed_limit_reached?",
+     "invite"
+    ],
+    "title": "Before the fix (BASE c9cc62fbf)",
+    "subtitle": "The invitation mail carries the seller-written display name to a stranger.",
+    "pageTitle": "Gumroad invite BASE",
+    "steps": [
+     {
+      "at": "create",
+      "heading": "Unreviewed seller invites a stranger"
+     }
+    ],
+    "notes": [
+     {
+      "end": "invite",
+      "kind": "error",
+      "lines": [
+       "Subject: \"<display name> has invited you\u2026\"",
+       "sent to any address the seller types"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/gold_traces/evidence/probe/Probe_team_invitations_from_an_unreviewed_seller_PR_7760_does_not_put_the_seller-written_display_name_in_the_mail_to_a_stranger.appmap.json",
+   "caption": "**After the fix** (HEAD `047adeb83`, PR 7760): the throttle now checks whether the sender is trusted and caps unreviewed sellers, and the mail no longer carries the display name.",
+   "notes": {
+    "keep": [
+     "create",
+     "create?",
+     "check",
+     "trusted_sender?",
+     "unreviewed_limit_reached?",
+     "invite"
+    ],
+    "title": "After the fix (HEAD 047adeb83, PR 7760)",
+    "subtitle": "New checks for unreviewed senders; the mail leaves out the seller-written name.",
+    "pageTitle": "Gumroad invite HEAD",
+    "steps": [
+     {
+      "at": "create",
+      "heading": "Unreviewed seller invites a stranger"
+     }
+    ],
+    "notes": [
+     {
+      "after": "check",
+      "kind": "ok",
+      "lines": [
+       "New: trusted_sender? and a cap of three",
+       "invitations for unreviewed sellers"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

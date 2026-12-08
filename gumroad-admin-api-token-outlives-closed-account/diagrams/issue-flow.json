@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A Gumroad staff member holds an admin API token",
+   "sub": "Issued through the real sign-in exchange; it can look up any user by email"
+  },
+  {
+   "title": "They close their own account",
+   "sub": "deactivate! marks the user deleted and invalidates their sessions",
+   "tone": "good"
+  },
+  {
+   "title": "Closure only revokes the mobile app's tokens",
+   "sub": "AdminApiToken.authenticate checks the token hash and expiry, never the holder",
+   "tone": "bad"
+  },
+  {
+   "title": "The token is used again",
+   "sub": "GET /internal/admin/whoami, GET /internal/admin/users/info?email=\u2026",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the account shows",
+  "value": "Account closed",
+  "sub": "Sessions invalidated",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Admin token still works",
+  "sub": "200 OK; each use extends its expiry",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe (scenario B) on BASE efc357177 and HEAD c8daccf9d (PR 7784). Not reported upstream when checked on 23 Sep 2026."
+}

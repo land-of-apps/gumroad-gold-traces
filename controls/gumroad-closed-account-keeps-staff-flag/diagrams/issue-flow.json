@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "Gumroad staff are team members of the Gumroad account",
+   "sub": "is_team_member opens /admin, including impersonation"
+  },
+  {
+   "title": "The account is closed",
+   "sub": "POST /users/deactivate \u2192 deactivate!",
+   "tone": "good"
+  },
+  {
+   "title": "Closure never clears is_team_member",
+   "sub": "Not on the closed row, not on its team members",
+   "tone": "bad"
+  },
+  {
+   "title": "A former team member opens /admin/impersonate",
+   "sub": "The staff gate still passes",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the account shows",
+  "value": "Closed",
+  "sub": "deleted_at set",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Staff access kept",
+  "sub": "Impersonation key still written to Redis",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe (scenario A) on BASE efc357177 and HEAD c8daccf9d (PR 7784)."
+}

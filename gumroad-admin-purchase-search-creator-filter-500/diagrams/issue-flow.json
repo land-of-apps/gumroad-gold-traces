@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "Support searches purchases for one creator",
+   "sub": "GET /internal/admin/purchases/search?creator=\u2026&amount=\u2026"
+  },
+  {
+   "title": "The creator filter joins the products table",
+   "sub": "links also has price_cents and created_at"
+  },
+  {
+   "title": "The amount filter says price_cents BETWEEN ? AND ?",
+   "sub": "Unqualified: MySQL can't tell which table",
+   "tone": "bad"
+  },
+  {
+   "title": "ActiveRecord::StatementInvalid",
+   "sub": "Column 'price_cents' in where clause is ambiguous",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "Each filter alone",
+  "value": "Works",
+  "sub": "Creator, amount or date on its own returns the purchase",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Filters combined",
+  "value": "500 error",
+  "sub": "Support can't find the purchase",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe on BASE f7da3e720 and HEAD 33d51bbde (PR 7880)."
+}

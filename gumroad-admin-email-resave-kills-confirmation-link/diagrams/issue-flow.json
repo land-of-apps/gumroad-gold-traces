@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A user asks to change their email",
+   "sub": "Gumroad mails a confirmation link to the new address"
+  },
+  {
+   "title": "Support re-submits the same address via the admin API",
+   "sub": "POST /internal/admin/users/update_email"
+  },
+  {
+   "title": "Devise treats it as a new change",
+   "sub": "New confirmation_token, new email sent",
+   "tone": "bad"
+  },
+  {
+   "title": "The user clicks the link they already have",
+   "sub": "SELECT users WHERE confirmation_token = ? \u2192 no row",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What support sees",
+  "value": "success: true",
+  "sub": "Email change re-sent",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Link is dead",
+  "sub": "\"This confirmation link is no longer valid\"; every retry repeats it",
+  "tone": "bad"
+ },
+ "caption": "From the recorded gold trace spec on HEAD 9c751b19a (PR 8176) and on a local fix branch. The same happens on BASE aba151933."
+}

@@ -1,6 +1,37 @@
 # Gumroad: the OAuth failure route still turns any link into a site notice or a blank popup page
 
-    track          novel (latent, unchanged by HEAD), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace):
+<!-- cover:start -->
+## At a glance
+
+Anyone can craft a Gumroad link to `/users/auth/failure?error_description=<any text>` that lands a visitor on the payments settings page showing that text as Gumroad's own notice, or a link that answers a blank self-closing popup. PR 8157 fixed a 500 on this route but its guard sits after the branches that do this. **Web requests, content injection (phishing aid).** Novel, latent on both commits; chain complete with a local fix.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**With the bug** (HEAD `34b2b79e4`, PR 8157): the request goes to the payments branch and redirects with the caller's text as the notice.
+
+![sequence-head](diagrams/sequence-head.png)
+
+**With the fix** (local branch): a request without a strategy is sent to login, and the text is not shown.
+
+![sequence-fix](diagrams/sequence-fix.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce](#reproduce).
+
+---
+<!-- cover:end -->
+
+track          novel (latent, unchanged by HEAD), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace):
                    fails identically on BASE and HEAD, not reported or fixed upstream when checked
     upstream       antiwork/gumroad
     what it is     Creator commerce platform. `/users/auth/failure` is a real route (GET and POST) that OmniAuth

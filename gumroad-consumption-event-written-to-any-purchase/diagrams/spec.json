@@ -1,0 +1,142 @@
+{
+ "summary": "Anyone who knows a purchase's id (it appears in receipt and download links) can post fake download events against it, anonymously. Those events are later sent to Stripe as the buyer's access history when the buyer disputes the charge. PR 7928 protected the neighbouring endpoint and left this one. **Access control, web requests, SQL, payments evidence.** Novel, latent on both commits.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A buyer's purchase id is visible in their receipt and download links"
+   },
+   {
+    "title": "Anyone posts to /consumption_analytics with that id",
+    "sub": "No sign-in, no download token, any url_redirect_id",
+    "tone": "bad"
+   },
+   {
+    "title": "Gumroad writes the event against that purchase",
+    "sub": "INSERT INTO consumption_events",
+    "tone": "bad"
+   },
+   {
+    "title": "The buyer disputes the charge",
+    "sub": "DisputeEvidence::GenerateAccessActivityLogsService reads the events"
+   }
+  ],
+  "looks": {
+   "title": "What Stripe receives",
+   "value": "Access history",
+   "sub": "\"The buyer downloaded the product\"",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Fabricated evidence",
+   "sub": "Written by a stranger, used against the buyer",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe (scenario B) on BASE 01223f018 and HEAD e10f290ca (PR 7928), with the agent on and off."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/evidence/probe-appmaps-base/Probe_download-page_POSTs_keyed_by_a_purchase_id_B_neighbour_a_stranger_logs_consumption_events_against_another_buyer_s_purchase_and_they_reach_the_dispute_evidence.appmap.json",
+   "caption": "**Before** (BASE `01223f018`): an anonymous post writes events against another buyer's purchase, and they reach the dispute evidence.",
+   "notes": {
+    "keep": [
+     "create",
+     "create_event!",
+     "perform",
+     "sql:insert into `consumption_events`"
+    ],
+    "hide": [
+     "create#3",
+     "create#4",
+     "create#5",
+     "perform#1"
+    ],
+    "title": "Before PR 7928 (BASE 01223f018)",
+    "subtitle": "Anonymous events are written against another buyer's purchase and reach the dispute evidence.",
+    "pageTitle": "Gumroad events BASE",
+    "steps": [
+     {
+      "at": "create#1",
+      "heading": "1 \u00b7 Stranger posts fake events"
+     },
+     {
+      "at": "perform#2",
+      "heading": "2 \u00b7 Dispute evidence built"
+     }
+    ],
+    "notes": [
+     {
+      "end": "create_event!#1",
+      "kind": "error",
+      "heading": "consumption_analytics_controller#create",
+      "lines": [
+       "No session, no token, no url_redirect check:",
+       "the row is written against that purchase"
+      ]
+     },
+     {
+      "end": "perform#2",
+      "kind": "error",
+      "lines": [
+       "Fabricated access lands in the access log",
+       "sent to Stripe for the dispute"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/probe-appmaps-head/Probe_download-page_POSTs_keyed_by_a_purchase_id_B_neighbour_a_stranger_logs_consumption_events_against_another_buyer_s_purchase_and_they_reach_the_dispute_evidence.appmap.json",
+   "caption": "**After** (HEAD `e10f290ca`, PR 7928): unchanged. The PR protected `/purchase_custom_fields`, not this endpoint.",
+   "notes": {
+    "keep": [
+     "create",
+     "create_event!",
+     "perform",
+     "sql:insert into `consumption_events`"
+    ],
+    "hide": [
+     "create#3",
+     "create#4",
+     "create#5",
+     "perform#1"
+    ],
+    "title": "After PR 7928 (HEAD e10f290ca)",
+    "subtitle": "Unchanged: PR 7928 protected the neighbouring endpoint only.",
+    "pageTitle": "Gumroad events HEAD",
+    "steps": [
+     {
+      "at": "create#1",
+      "heading": "1 \u00b7 Stranger posts fake events"
+     },
+     {
+      "at": "perform#2",
+      "heading": "2 \u00b7 Dispute evidence built"
+     }
+    ],
+    "notes": [
+     {
+      "end": "create_event!#1",
+      "kind": "error",
+      "heading": "consumption_analytics_controller#create",
+      "lines": [
+       "No session, no token, no url_redirect check:",
+       "the row is written against that purchase"
+      ]
+     },
+     {
+      "end": "perform#2",
+      "kind": "error",
+      "lines": [
+       "Fabricated access lands in the access log",
+       "sent to Stripe for the dispute"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

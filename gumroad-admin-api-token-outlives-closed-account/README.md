@@ -1,6 +1,37 @@
 # Gumroad: an internal admin API token keeps working after its holder closes their account
 
-    track          novel (latent): the probe fails on BASE and on HEAD, and the defect was not reported
+<!-- cover:start -->
+## At a glance
+
+A staff member's internal admin API token keeps answering after they close their account, including looking up other users by email, until someone revokes it by hand. PR 7784 cleared the staff flag on closure but does not reach this token. **Access control, credentials, web requests, SQL.** Novel, low; latent on both commits.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `efc357177`): the account is closed, then the same admin token still authenticates for `whoami` and `users/info`.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `c8daccf9d`, PR 7784): closure now also clears the staff flag, but the token still authenticates. Same result.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce](#reproduce).
+
+---
+<!-- cover:end -->
+
+track          novel (latent): the probe fails on BASE and on HEAD, and the defect was not reported
                    or fixed upstream when checked (see "Is it known upstream")
     upstream       antiwork/gumroad
     what it is     Creator commerce platform with a staff admin area and an internal admin API

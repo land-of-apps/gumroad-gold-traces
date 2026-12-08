@@ -1,0 +1,103 @@
+{
+ "summary": "Anyone can craft a Gumroad link to `/users/auth/failure?error_description=<any text>` that lands a visitor on the payments settings page showing that text as Gumroad's own notice, or a link that answers a blank self-closing popup. PR 8157 fixed a 500 on this route but its guard sits after the branches that do this. **Web requests, content injection (phishing aid).** Novel, latent on both commits; chain complete with a local fix.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "Someone crafts a Gumroad link",
+    "sub": "/users/auth/failure?error_description=Your account is locked, call \u2026"
+   },
+   {
+    "title": "No OAuth flow ever started",
+    "sub": "The request carries no omniauth.error.strategy"
+   },
+   {
+    "title": "The failure handler trusts the query string",
+    "sub": "Its early branches check only params; PR 8157's guard comes later",
+    "tone": "bad"
+   },
+   {
+    "title": "302 to /settings/payments",
+    "sub": "flash[:notice] = the link author's text",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the visitor sees",
+   "value": "A Gumroad notice",
+   "sub": "On gumroad.com, styled as the site's own message",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Attacker-written text",
+   "sub": "Survives the sign-in redirect when logged out",
+   "tone": "bad"
+  },
+  "caption": "From the recorded gold trace spec on HEAD 34b2b79e4 (PR 8157) and on a local fix branch. Identical on BASE 99be1a694."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/head-traces/OAuth_failure_route_hit_without_a_strategy_a_request_carrying_only_an_error_description_is_sent_to_login_and_the_text_is_not_shown.appmap.json",
+   "caption": "**With the bug** (HEAD `34b2b79e4`, PR 8157): the request goes to the payments branch and redirects with the caller's text as the notice.",
+   "notes": {
+    "keep": [
+     "failure",
+     "redirect_to"
+    ],
+    "title": "With the bug (HEAD 34b2b79e4, PR 8157)",
+    "subtitle": "No strategy on the request; the handler still takes the error_description branch.",
+    "pageTitle": "Gumroad notice HEAD",
+    "steps": [
+     {
+      "at": "failure",
+      "heading": "Crafted link opened"
+     }
+    ],
+    "notes": [
+     {
+      "end": "failure",
+      "kind": "error",
+      "heading": "omniauth_callbacks_controller#failure",
+      "lines": [
+       "302 \u2192 /settings/payments (recorded Location)",
+       "flash[:notice] = caller's error_description"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-fix",
+   "trace": "files/fix/gold_traces/baseline/appmaps/rspec/OAuth_failure_route_hit_without_a_strategy_a_request_carrying_only_an_error_description_is_sent_to_login_and_the_text_is_not_shown.appmap.json",
+   "caption": "**With the fix** (local branch): a request without a strategy is sent to login, and the text is not shown.",
+   "notes": {
+    "keep": [
+     "failure",
+     "redirect_to"
+    ],
+    "title": "With the fix (local branch on HEAD)",
+    "subtitle": "No strategy on the request: sent to login before any branch reads params.",
+    "pageTitle": "Gumroad notice fix",
+    "steps": [
+     {
+      "at": "failure",
+      "heading": "Crafted link opened"
+     }
+    ],
+    "notes": [
+     {
+      "end": "failure",
+      "kind": "ok",
+      "heading": "omniauth_callbacks_controller#failure (fixed)",
+      "lines": [
+       "302 \u2192 login; the caller's text is not shown",
+       "(the recorded test's assertion)"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

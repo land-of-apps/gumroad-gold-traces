@@ -1,0 +1,110 @@
+{
+ "summary": "An OAuth app holding only Gumroad's broad legacy `account` scope could read a product's marketing recommendations, approve the drafted copy and post it to the seller's X account. PR 7749 requires the specific marketing scope. **Access control (OAuth scopes), web requests, outbound posting.** Control: found blind on BASE; HEAD is the fix.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A seller once authorized an app with the broad \"account\" scope",
+    "sub": "Nothing about marketing or posting"
+   },
+   {
+    "title": "The app approves drafted marketing copy",
+    "sub": "POST /api/v2/marketing_actions/:id/approve \u2192 200",
+    "tone": "bad"
+   },
+   {
+    "title": "The app executes it",
+    "sub": "POST \u2026/execute \u2192 Marketing::XApi#post_tweet",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the seller expects",
+   "value": "No marketing access",
+   "sub": "They never granted a marketing scope",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Post on the seller's X account",
+   "sub": "Approved and published by the app",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe on BASE 2907bb9f4 and HEAD 465a43051 (PR 7749)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/gold_traces/evidence/probe/Probe_which_OAuth_scopes_may_drive_marketing_actions_PR_7749_does_not_approve_and_post_a_marketing_action_with_a_broad_account-only_token.appmap.json",
+   "caption": "**Before the fix** (BASE `2907bb9f4`): the account-only token passes `doorkeeper_authorize!`; the copy is approved and the tweet is posted.",
+   "notes": {
+    "keep": [
+     "doorkeeper_authorize!",
+     "approve",
+     "approve_copy",
+     "execute",
+     "post_tweet"
+    ],
+    "title": "Before the fix (BASE 2907bb9f4)",
+    "subtitle": "An account-only token approves and posts to the seller's X account. 200, 200.",
+    "pageTitle": "Gumroad marketing BASE",
+    "steps": [
+     {
+      "at": "doorkeeper_authorize!#1",
+      "heading": "1 \u00b7 Approve with account scope"
+     },
+     {
+      "at": "doorkeeper_authorize!#2",
+      "heading": "2 \u00b7 Execute"
+     }
+    ],
+    "notes": [
+     {
+      "after": "execute",
+      "kind": "error",
+      "lines": [
+       "Posted to X with a token that never",
+       "had a marketing scope"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/gold_traces/evidence/probe/Probe_which_OAuth_scopes_may_drive_marketing_actions_PR_7749_does_not_approve_and_post_a_marketing_action_with_a_broad_account-only_token.appmap.json",
+   "caption": "**After the fix** (HEAD `465a43051`, PR 7749): `doorkeeper_authorize!` requires the marketing scope; both requests are refused with 403.",
+   "notes": {
+    "keep": [
+     "doorkeeper_authorize!",
+     "approve",
+     "approve_copy",
+     "execute",
+     "post_tweet"
+    ],
+    "title": "After the fix (HEAD 465a43051, PR 7749)",
+    "subtitle": "The marketing scope is required: approve and execute both answer 403.",
+    "pageTitle": "Gumroad marketing HEAD",
+    "steps": [
+     {
+      "at": "doorkeeper_authorize!#1",
+      "heading": "1 \u00b7 Approve with account scope"
+     },
+     {
+      "at": "doorkeeper_authorize!#2",
+      "heading": "2 \u00b7 Execute"
+     }
+    ],
+    "notes": [
+     {
+      "end": "doorkeeper_authorize!#2",
+      "kind": "ok",
+      "lines": [
+       "403: account scope is not enough; nothing posted"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

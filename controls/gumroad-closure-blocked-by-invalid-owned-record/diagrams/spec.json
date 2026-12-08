@@ -1,0 +1,109 @@
+{
+ "summary": "A seller whose profile section held a value the current schema refuses could never close their account: every attempt failed on the same row and nothing was deleted. PR 7889 lets closure skip validations on owned records. **Resiliency, data lifecycle, SQL, web requests.** Control: found blind on BASE; HEAD is the fix. The same probe found two novel neighbours (product creation and OAuth tokens).",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A seller has an old, now-invalid profile section"
+   },
+   {
+    "title": "They close their account",
+    "sub": "POST /users/deactivate \u2192 deactivate! \u2192 each product delete!"
+   },
+   {
+    "title": "Deleting a product re-saves the profile section",
+    "sub": "Validation fails: ActiveRecord::RecordInvalid",
+    "tone": "bad"
+   },
+   {
+    "title": "Closure aborts and rolls back",
+    "sub": "success: false; nothing deleted; every retry fails the same way",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the API says",
+   "value": "200 OK",
+   "sub": "With success: false",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Account can't be closed",
+   "sub": "Pages, products and username stay live",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe (scenario A) on BASE 63561f5c4 and HEAD eb57d3de6 (PRs 7889 and 7892)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/evidence/probe-appmap-base/Account_closure_and_owned_records_A_closing_a_seller_with_every_kind_of_owned_record_then_the_public_pages.appmap.json",
+   "caption": "**Before the fix** (BASE `63561f5c4`): a product delete inside closure raises `RecordInvalid` and the closure fails.",
+   "notes": {
+    "keep": [
+     "deactivate",
+     "deactivate!",
+     "delete!",
+     "with_profile_sections_lock"
+    ],
+    "hide": [
+     "deactivate?"
+    ],
+    "title": "Before the fix (BASE 63561f5c4)",
+    "subtitle": "Closure fails on the invalid profile section; nothing is deleted.",
+    "pageTitle": "Gumroad closure BASE",
+    "steps": [
+     {
+      "at": "deactivate!",
+      "heading": "Seller tries to close their account"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "error",
+      "lines": [
+       "RecordInvalid from with_profile_sections_lock",
+       "\u2192 success: false; public pages stay up"
+      ],
+      "after": "deactivate"
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/probe-appmap-head/Account_closure_and_owned_records_A_closing_a_seller_with_every_kind_of_owned_record_then_the_public_pages.appmap.json",
+   "caption": "**After the fix** (HEAD `eb57d3de6`): closure completes, owned records are soft-deleted and the public pages answer 404.",
+   "notes": {
+    "keep": [
+     "deactivate",
+     "deactivate!",
+     "delete!",
+     "with_profile_sections_lock"
+    ],
+    "hide": [
+     "deactivate?"
+    ],
+    "title": "After the fix (HEAD eb57d3de6, PRs 7889/7892)",
+    "subtitle": "Closure completes; owned records soft-deleted; public pages 404.",
+    "pageTitle": "Gumroad closure HEAD",
+    "steps": [
+     {
+      "at": "deactivate!",
+      "heading": "Seller tries to close their account"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "ok",
+      "lines": [
+       "Closed: success: true, pages answer 404"
+      ],
+      "after": "deactivate"
+     }
+    ]
+   }
+  }
+ ]
+}

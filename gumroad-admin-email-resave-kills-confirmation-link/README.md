@@ -1,6 +1,37 @@
 # Gumroad: re-submitting a pending email through the admin API still kills the confirmation link the user holds
 
-    track          novel (latent, unchanged by HEAD), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace):
+<!-- cover:start -->
+## At a glance
+
+PR 8176 stopped Settings from killing a pending email's confirmation link when the same address is re-saved. The internal admin API has the same path and was not fixed: re-submitting the same pending address mints a new token and mails again, so the link the user holds stops working. **Credentials (confirmation tokens), web requests, SQL.** Novel, latent; chain complete with a local fix and its trace.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**With the bug** (HEAD `9c751b19a`, after PR 8176): the admin re-submit rotates the token, and the mailed link finds no user.
+
+![sequence-head](diagrams/sequence-head.png)
+
+**With the fix** (local branch): the same re-submit keeps the token, and the mailed link confirms the address.
+
+![sequence-fix](diagrams/sequence-fix.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce](#reproduce).
+
+---
+<!-- cover:end -->
+
+track          novel (latent, unchanged by HEAD), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace):
                    fails identically on BASE and HEAD, not reported or fixed upstream when checked
     upstream       antiwork/gumroad
     what it is     Creator commerce platform. Changing an account email is reconfirmable (Devise): the new address

@@ -1,0 +1,35 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A seller has an old, now-invalid profile section"
+  },
+  {
+   "title": "They close their account",
+   "sub": "POST /users/deactivate \u2192 deactivate! \u2192 each product delete!"
+  },
+  {
+   "title": "Deleting a product re-saves the profile section",
+   "sub": "Validation fails: ActiveRecord::RecordInvalid",
+   "tone": "bad"
+  },
+  {
+   "title": "Closure aborts and rolls back",
+   "sub": "success: false; nothing deleted; every retry fails the same way",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the API says",
+  "value": "200 OK",
+  "sub": "With success: false",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Account can't be closed",
+  "sub": "Pages, products and username stay live",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe (scenario A) on BASE 63561f5c4 and HEAD eb57d3de6 (PRs 7889 and 7892)."
+}

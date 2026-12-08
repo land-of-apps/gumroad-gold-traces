@@ -1,6 +1,35 @@
 # Gumroad: anyone can write download events against another buyer's purchase, and they land in the dispute evidence
 
-    track          novel (latent): the code is the same on BASE and HEAD, the defect was not reported or
+<!-- cover:start -->
+## At a glance
+
+Anyone who knows a purchase's id (it appears in receipt and download links) can post fake download events against it, anonymously. Those events are later sent to Stripe as the buyer's access history when the buyer disputes the charge. PR 7928 protected the neighbouring endpoint and left this one. **Access control, web requests, SQL, payments evidence.** Novel, latent on both commits.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `01223f018`): an anonymous post writes events against another buyer's purchase, and they reach the dispute evidence.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `e10f290ca`, PR 7928): unchanged. The PR protected `/purchase_custom_fields`, not this endpoint.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+---
+<!-- cover:end -->
+
+track          novel (latent): the code is the same on BASE and HEAD, the defect was not reported or
                    fixed upstream when checked (see "Is it known upstream")
     upstream       antiwork/gumroad
     what it is     Creator commerce platform. After a purchase the buyer gets a download page at

@@ -1,0 +1,42 @@
+{
+ "title": "Download page: the refund check runs",
+ "subtitle": "GET /r/<token> for a refunded purchase: check_permissions refuses it.",
+ "pageTitle": "Gumroad scan: checked",
+ "notes": [
+  {
+   "end": "check_permissions",
+   "kind": "ok",
+   "lines": [
+    "purchase.stripe_refunded \u2192 404"
+   ]
+  }
+ ],
+ "hide": [
+  "[]=",
+  "append_info_to_payload",
+  "buyer_currency_footer_actions=",
+  "current_api_user",
+  "current_seller",
+  "dashboard_path?",
+  "find_all",
+  "image_path",
+  "impersonated_user",
+  "impersonating?",
+  "is_mobile?",
+  "logged_in_user",
+  "matches?",
+  "pack",
+  "pbkdf2_hmac",
+  "redirect_url_for",
+  "redirects",
+  "render",
+  "run_load_hooks",
+  "sanitize",
+  "set_is_mobile",
+  "sql:SELECT `purchases`.* FROM `purchases` WHERE `purchases`.`id` = ? LIMIT ?",
+  "sql:SELECT `url_redirects`.* FROM `url_redirects` WHERE `url_redirects`.`token` = ? LIMIT ?",
+  "token_for_request",
+  "update",
+  "valid?"
+ ]
+}

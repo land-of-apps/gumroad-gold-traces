@@ -1,6 +1,37 @@
 # Gumroad: the marketing API lets a broad `account` token post to the seller's X account
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+An OAuth app holding only Gumroad's broad legacy `account` scope could read a product's marketing recommendations, approve the drafted copy and post it to the seller's X account. PR 7749 requires the specific marketing scope. **Access control (OAuth scopes), web requests, outbound posting.** Control: found blind on BASE; HEAD is the fix.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the fix** (BASE `2907bb9f4`): the account-only token passes `doorkeeper_authorize!`; the copy is approved and the tweet is posted.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the fix** (HEAD `465a43051`, PR 7749): `doorkeeper_authorize!` requires the marketing scope; both requests are refused with 403.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       antiwork/gumroad
     what it is     Creator commerce platform: products, purchases, payouts, and a marketing API that
                    drafts and posts social-media copy for a seller's products

@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A seller deletes a product, then reuses its URL",
+   "sub": "PR 8162 allows a live product to take a deleted product's permalink"
+  },
+  {
+   "title": "An API client renames the product by its slug",
+   "sub": "PUT /api/v2/products/oldcourse"
+  },
+  {
+   "title": "The lookup ignores deleted_at and custom_permalink",
+   "sub": "SELECT links WHERE unique_permalink = ? \u2192 the deleted row",
+   "tone": "bad"
+  },
+  {
+   "title": "The rename is written to the deleted product",
+   "sub": "UPDATE links SET name = ? WHERE id = <deleted>",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the API says",
+  "value": "200, success: true",
+  "sub": "Rename accepted",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Live product unchanged",
+  "sub": "The deleted product was edited instead",
+  "tone": "bad"
+ },
+ "caption": "From the recorded gold trace spec on HEAD 9d933df8b (PR 8162) and on a local fix branch."
+}

@@ -1,6 +1,37 @@
 # Gumroad: a team invitation mails the seller's own display name, as subject and body, to any address the seller types in
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Any account, even one never reviewed and with no products, could type a stranger's address into the team-invitation form and Gumroad would email them from noreply@gumroad.com with the seller's own display name as the subject and body. With the name set to a fake charge notice and a phone number, that is a phishing mail sent by Gumroad. PR 7760 fixed it. **Outbound email, content injection, rate limits.** Control: found blind on BASE; HEAD is the fix.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the fix** (BASE `c9cc62fbf`): the invitation is sent with the seller-written name as subject.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the fix** (HEAD `047adeb83`, PR 7760): the throttle now checks whether the sender is trusted and caps unreviewed sellers, and the mail no longer carries the display name.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       antiwork/gumroad
     what it is     Creator commerce platform: products, purchases, payouts, team accounts with roles
     stack          Ruby 3.4, Rails, MySQL 8, Redis, Elasticsearch, MinIO (all in Docker), rspec with

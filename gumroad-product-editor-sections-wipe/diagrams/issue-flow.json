@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A seller reorders a product's profile sections",
+   "sub": "PUT /links/:id/sections with a list of section ids"
+  },
+  {
+   "title": "One id is stale or mangled",
+   "sub": "From a second tab, an agent or an API client: decrypt returns nil"
+  },
+  {
+   "title": "The list is saved without checking it",
+   "sub": "links.json_data = {\"sections\":[null]}",
+   "tone": "bad"
+  },
+  {
+   "title": "Every section not in the list is deleted",
+   "sub": "DELETE FROM seller_profile_sections (hard delete), one per real section",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the editor gets",
+  "value": "204 No Content",
+  "sub": "Save looks successful",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Sections destroyed",
+  "sub": "Not soft-deleted: unrecoverable",
+  "tone": "bad"
+ },
+ "caption": "From the recorded gold trace spec on HEAD 195a7a961 (PR 8192) and on a local fix branch. Identical on BASE."
+}

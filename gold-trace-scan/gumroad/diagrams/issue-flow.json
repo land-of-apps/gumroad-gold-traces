@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A buyer is refunded",
+   "sub": "purchase.stripe_refunded = true"
+  },
+  {
+   "title": "The download page checks it",
+   "sub": "GET /r/<token> \u2192 check_permissions \u2192 404",
+   "tone": "good"
+  },
+  {
+   "title": "The content page also calls /media_urls/<token>",
+   "sub": "No check_permissions on this route",
+   "tone": "bad"
+  },
+  {
+   "title": "A freshly signed file link is returned",
+   "sub": "signed_location_for_file \u2192 200 with a signed download URL",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "Download page",
+  "value": "404 Not found",
+  "sub": "Access looks revoked",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Files still downloadable",
+  "sub": "By the refunded buyer, or anyone with the old page open",
+  "tone": "bad"
+ },
+ "caption": "From the recorded scan probes at Gumroad e33840b (24 Sep 2026). Finding 2, the streaming manifest route, has the same shape."
+}

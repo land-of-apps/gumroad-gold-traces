@@ -1,0 +1,111 @@
+{
+ "summary": "A seller whose products section holds a sort value the current schema refuses cannot create any product: the API answers success: false and the UI bounces back to the form. PRs 7889 and 7892 fixed the delete side of this and left the create side. **Resiliency, SQL, web requests.** Novel, latent on both commits.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A seller's profile has an old products section",
+    "sub": "default_product_sort holds a value the current schema refuses"
+   },
+   {
+    "title": "They create a product",
+    "sub": "POST /api/v2/products, or the UI form"
+   },
+   {
+    "title": "The product row is inserted, then added to the profile section",
+    "sub": "Saving the section re-validates its stale sort value",
+    "tone": "bad"
+   },
+   {
+    "title": "Validation fails, everything rolls back",
+    "sub": "ActiveRecord::RecordInvalid; no links row survives",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the API says",
+   "value": "200 OK",
+   "sub": "With success: false",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "No product can be created",
+   "sub": "Until someone repairs the section by hand",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe (scenario C), identical on BASE 63561f5c4 and HEAD eb57d3de6."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/evidence/probe-appmap-base/Account_closure_and_owned_records_C_a_seller_who_has_not_closed_with_the_same_invalid_profile_section_creates_a_product.appmap.json",
+   "caption": "**Before** (BASE `63561f5c4`): the insert succeeds, the section save fails validation, and the create rolls back.",
+   "notes": {
+    "keep": [
+     "create",
+     "with_profile_sections_lock",
+     "add_new_products",
+     "add_to_profile_sections",
+     "shown_products=",
+     "sql:insert into `links`"
+    ],
+    "title": "Before (BASE 63561f5c4)",
+    "subtitle": "The product is inserted, the stale section fails validation, the create rolls back.",
+    "pageTitle": "Gumroad sections BASE",
+    "steps": [
+     {
+      "at": "create#1",
+      "heading": "Seller creates a product"
+     }
+    ],
+    "notes": [
+     {
+      "end": "with_profile_sections_lock#1",
+      "kind": "error",
+      "heading": "SellerProfileProductsSection#shown_products=",
+      "lines": [
+       "Stale default_product_sort fails validation",
+       "\u2192 rollback, success: false"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/probe-appmap-head/Account_closure_and_owned_records_C_a_seller_who_has_not_closed_with_the_same_invalid_profile_section_creates_a_product.appmap.json",
+   "caption": "**After** (HEAD `eb57d3de6`): identical. The PRs fixed deletion only.",
+   "notes": {
+    "keep": [
+     "create",
+     "with_profile_sections_lock",
+     "add_new_products",
+     "add_to_profile_sections",
+     "shown_products=",
+     "sql:insert into `links`"
+    ],
+    "title": "After (HEAD eb57d3de6)",
+    "subtitle": "Identical: the PRs fixed the delete side only.",
+    "pageTitle": "Gumroad sections HEAD",
+    "steps": [
+     {
+      "at": "create#1",
+      "heading": "Seller creates a product"
+     }
+    ],
+    "notes": [
+     {
+      "end": "with_profile_sections_lock#1",
+      "kind": "error",
+      "heading": "SellerProfileProductsSection#shown_products=",
+      "lines": [
+       "Stale default_product_sort fails validation",
+       "\u2192 rollback, success: false"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

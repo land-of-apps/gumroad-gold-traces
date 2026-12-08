@@ -1,0 +1,35 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A new, unreviewed account sets its display name",
+   "sub": "\"GeekSquad charge of $499.99 posted, call 1-800-555-0100 to cancel\""
+  },
+  {
+   "title": "It invites a stranger to its team",
+   "sub": "POST /settings/team/invitations"
+  },
+  {
+   "title": "Gumroad mails the stranger from noreply@gumroad.com",
+   "sub": "Subject and body: the seller's display name",
+   "tone": "bad"
+  },
+  {
+   "title": "Revoke and re-invite resets the allowance",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the stranger sees",
+  "value": "A Gumroad email",
+  "sub": "From noreply@gumroad.com",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Phishing sent by Gumroad",
+  "sub": "Attacker-written subject, unlimited sends",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe on BASE c9cc62fbf and HEAD 047adeb83 (PR 7760). The phone number and amount are the probe's test values."
+}

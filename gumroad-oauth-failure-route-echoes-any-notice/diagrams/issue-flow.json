@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "Someone crafts a Gumroad link",
+   "sub": "/users/auth/failure?error_description=Your account is locked, call \u2026"
+  },
+  {
+   "title": "No OAuth flow ever started",
+   "sub": "The request carries no omniauth.error.strategy"
+  },
+  {
+   "title": "The failure handler trusts the query string",
+   "sub": "Its early branches check only params; PR 8157's guard comes later",
+   "tone": "bad"
+  },
+  {
+   "title": "302 to /settings/payments",
+   "sub": "flash[:notice] = the link author's text",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the visitor sees",
+  "value": "A Gumroad notice",
+  "sub": "On gumroad.com, styled as the site's own message",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Attacker-written text",
+  "sub": "Survives the sign-in redirect when logged out",
+  "tone": "bad"
+ },
+ "caption": "From the recorded gold trace spec on HEAD 34b2b79e4 (PR 8157) and on a local fix branch. Identical on BASE 99be1a694."
+}

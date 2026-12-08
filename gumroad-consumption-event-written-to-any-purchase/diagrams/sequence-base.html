@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumroad events BASE</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1f23; --muted:#6b7078; --line:#c9ccd1;
+  --lane:#e9ebee; --call:#2f5fd0; --sql:#7a4fc4; --err:#c7362f; --err-bg:#fdecea;
+  --ghost:#8a9099; --client:#b7791f; --client-bg:#fff6e6; --ok:#2e7d4f;
+  --add:#2e7d4f; --del:#c7362f; --chg:#b7791f; --mov:#2f7f99;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --card:#1e2125; --ink:#e7e9ec; --muted:#9aa0a8; --line:#3a3f46;
+    --lane:#262a30; --call:#7aa2ff; --sql:#b896f5; --err:#ff7a70; --err-bg:#3a1f1d;
+    --ghost:#7d838b; --client:#e3a948; --client-bg:#33291a; --ok:#6ccf94;
+    --add:#6ccf94; --del:#ff7a70; --chg:#e3a948; --mov:#6cc3df;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --card:#1e2125; --ink:#e7e9ec; --muted:#9aa0a8; --line:#3a3f46;
+  --lane:#262a30; --call:#7aa2ff; --sql:#b896f5; --err:#ff7a70; --err-bg:#3a1f1d;
+  --ghost:#7d838b; --client:#e3a948; --client-bg:#33291a; --ok:#6ccf94;
+  --add:#6ccf94; --del:#ff7a70; --chg:#e3a948; --mov:#6cc3df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:20px 16px 40px}
+main{margin:0 auto}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.diagram{overflow-x:auto;padding:8px 6px}
+.diagram svg{display:block;min-width:600px;width:100%;height:auto}
+
+/* svg text */
+svg text{font-family:inherit;fill:var(--ink);font-size:11.5px}
+svg .mono{font-family:var(--mono)}
+svg .bold{font-weight:700}
+.t-head{font-size:12.5px;font-weight:600;text-anchor:middle}
+.t-headsub{font-size:10.5px;text-anchor:middle;fill:var(--muted)}
+.t-step{font-size:11px;font-weight:700;fill:var(--muted)}
+.t-label{font-size:12px}
+.t-note{font-size:11.5px}
+.t-small{font-size:10.5px}
+.t-muted{fill:var(--muted)}
+.c-call{fill:var(--ink)}
+.c-sql{fill:var(--sql)}
+.c-err,.c-error{fill:var(--err)}
+.c-client{fill:var(--client)}
+.c-info{fill:var(--muted)}
+.c-ok{fill:var(--ok)}
+.d-add{fill:var(--add)} .d-del{fill:var(--del);text-decoration:line-through}
+.d-chg{fill:var(--chg)} .d-mov{fill:var(--mov)}
+
+/* svg shapes */
+.head{fill:var(--lane);stroke:var(--line)}
+.head-client{fill:var(--client-bg);stroke:var(--client);stroke-dasharray:4 3}
+.lifeline{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4}
+.setup{fill:var(--lane)}
+.loopbox{fill:none;stroke:var(--line);stroke-dasharray:2 3}
+.act{fill:var(--card);stroke:var(--call)}
+.act-err{fill:var(--err-bg);stroke:var(--err)}
+.note{stroke-width:1}
+.note-client{fill:var(--client-bg);stroke:var(--client)}
+.note-error{fill:var(--err-bg);stroke:var(--err)}
+.note-info{fill:var(--lane);stroke:var(--line)}
+.note-ok{fill:var(--card);stroke:var(--ok)}
+line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
+.s-call{stroke:var(--call)} .s-sql{stroke:var(--sql)} .s-err{stroke:var(--err);stroke-width:1.8}
+.s-client{stroke:var(--client)} .s-add{stroke:var(--add)} .s-del{stroke:var(--del);stroke-dasharray:5 3}
+.s-chg{stroke:var(--chg)} .s-mov{stroke:var(--mov)}
+.dashed{stroke-dasharray:6 4}
+.f-call{fill:var(--call)} .f-sql{fill:var(--sql)} .f-err{fill:var(--err)} .f-client{fill:var(--client)}
+.f-add{fill:var(--add)} .f-del{fill:var(--del)} .f-chg{fill:var(--chg)} .f-mov{fill:var(--mov)}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.lg::before{content:"";display:inline-block;width:18px;height:0;border-top:2px solid var(--line);margin-right:6px;vertical-align:middle}
+.lg-call::before{border-color:var(--call)} .lg-sql::before{border-color:var(--sql)}
+.lg-err::before{border-color:var(--err)} .lg-client::before{border-color:var(--client);border-top-style:dashed}
+.lg-loop::before{border-top-style:dotted} .lg-add::before{border-color:var(--add)}
+.lg-del::before{border-color:var(--del);border-top-style:dashed} .lg-chg::before{border-color:var(--chg)}
+.lg-mov::before{border-color:var(--mov)}
+
+</style>
+</head>
+<body>
+<main style="max-width:1353px">
+  <h1>Before PR 7928 (BASE 01223f018)</h1>
+  <p class="sub">Anonymous events are written against another buyer's purchase and reach the dispute evidence.</p>
+  <div class="card diagram">
+<svg viewBox="0 0 1293 632" role="img" aria-label="Before PR 7928 (BASE 01223f018)">
+<defs>
+<marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
+<marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
+<marker id="m-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-err"/></marker>
+<marker id="m-client" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-client"/></marker>
+<marker id="m-add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-add"/></marker>
+<marker id="m-del" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-del"/></marker>
+<marker id="m-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-chg"/></marker>
+<marker id="m-mov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-mov"/></marker>
+</defs>
+<rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="80" y="28" class="t-head">test</text>
+<text x="80" y="43" class="t-headsub ">the recorded test</text>
+<line x1="80" y1="50" x2="80" y2="602" class="lifeline"/>
+<rect x="233" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="303" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
+<line x1="303" y1="50" x2="303" y2="602" class="lifeline"/>
+<rect x="423" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="493" y="35" class="t-head">dispute_evidence</text>
+<line x1="493" y1="50" x2="493" y2="602" class="lifeline"/>
+<rect x="613" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="683" y="35" class="t-head">controllers</text>
+<line x1="683" y1="50" x2="683" y2="602" class="lifeline"/>
+<rect x="803" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="873" y="35" class="t-head">models</text>
+<line x1="873" y1="50" x2="873" y2="602" class="lifeline"/>
+<rect x="1143" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1213" y="35" class="t-head">Database</text>
+<line x1="1213" y1="50" x2="1213" y2="602" class="lifeline"/>
+<rect x="867" y="180" width="12" height="112" class="act act-call"/>
+<rect x="677" y="146" width="12" height="152" class="act act-call"/>
+<rect x="297" y="86" width="12" height="218" class="act act-call"/>
+<rect x="867" y="406" width="12" height="40" class="act act-call"/>
+<rect x="677" y="372" width="12" height="80" class="act act-call"/>
+<rect x="297" y="338" width="12" height="120" class="act act-call"/>
+<rect x="487" y="518" width="12" height="62" class="act act-call"/>
+<text x="191.5" y="78" text-anchor="middle" class="t-label mono c-call">POST /consumption_analytics</text>
+<line x1="86" y1="86" x2="296" y2="86" class="s-call" marker-end="url(#m-call)"/>
+<text x="10" y="112" class="t-step">1 · Stranger posts fake events</text>
+<text x="493" y="138" text-anchor="middle" class="t-label mono c-call">create()</text>
+<line x1="309" y1="146" x2="676" y2="146" class="s-call" marker-end="url(#m-call)"/>
+<text x="778" y="172" text-anchor="middle" class="t-label mono c-call">create_event!()</text>
+<line x1="689" y1="180" x2="866" y2="180" class="s-call" marker-end="url(#m-call)"/>
+<text x="1043" y="206" text-anchor="middle" class="t-label mono c-sql"><title>INSERT INTO `consumption_events` (`product_file_id`, `url_redirect_id`, `purchase_id`, `event_type`, `platform`, `flags`, `json_data`, `created_at`, `updated_at`, `link_id`, `consumed_at`, `media_location_basis_points`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)</title>INSERT INTO `consumption_events` (`product_…</text>
+<line x1="879" y1="214" x2="1206" y2="214" class="s-sql" marker-end="url(#m-sql)"/>
+<rect x="889" y="226" width="301.2" height="60" rx="7" class="note note-error"/>
+<text x="901" y="244" class="t-note c-error bold">consumption_analytics_controller#create</text>
+<text x="901" y="260" class="t-note c-error">No session, no token, no url_redirect check:</text>
+<text x="901" y="276" class="t-note c-error">the row is written against that purchase</text>
+<text x="191.5" y="330" text-anchor="middle" class="t-label mono c-call">POST /consumption_analytics</text>
+<line x1="86" y1="338" x2="296" y2="338" class="s-call" marker-end="url(#m-call)"/>
+<text x="493" y="364" text-anchor="middle" class="t-label mono c-call">create()</text>
+<line x1="309" y1="372" x2="676" y2="372" class="s-call" marker-end="url(#m-call)"/>
+<text x="778" y="398" text-anchor="middle" class="t-label mono c-call">create_event!()</text>
+<line x1="689" y1="406" x2="866" y2="406" class="s-call" marker-end="url(#m-call)"/>
+<text x="1043" y="432" text-anchor="middle" class="t-label mono c-sql"><title>INSERT INTO `consumption_events` (`product_file_id`, `url_redirect_id`, `purchase_id`, `event_type`, `platform`, `flags`, `json_data`, `created_at`, `updated_at`, `link_id`, `consumed_at`, `media_location_basis_points`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)</title>INSERT INTO `consumption_events` (`product_…</text>
+<line x1="879" y1="440" x2="1206" y2="440" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="10" y="484" class="t-step">2 · Dispute evidence built</text>
+<text x="286.5" y="510" text-anchor="middle" class="t-label mono c-call">perform()</text>
+<line x1="86" y1="518" x2="486" y2="518" class="s-call" marker-end="url(#m-call)"/>
+<rect x="509" y="530" width="282.3" height="44" rx="7" class="note note-error"/>
+<text x="521" y="548" class="t-note c-error">Fabricated access lands in the access log</text>
+<text x="521" y="564" class="t-note c-error">sent to Stripe for the dispute</text>
+<text x="646.5" y="624" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+</svg>
+  <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
+  </div>
+</main>
+</body>
+</html>

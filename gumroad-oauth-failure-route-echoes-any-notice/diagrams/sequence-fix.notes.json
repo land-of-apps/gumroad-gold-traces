@@ -1,0 +1,55 @@
+{
+ "title": "With the fix (local branch on HEAD)",
+ "subtitle": "No strategy on the request: sent to login before any branch reads params.",
+ "pageTitle": "Gumroad notice fix",
+ "steps": [
+  {
+   "at": "failure",
+   "heading": "Crafted link opened"
+  }
+ ],
+ "notes": [
+  {
+   "end": "failure",
+   "kind": "ok",
+   "heading": "omniauth_callbacks_controller#failure (fixed)",
+   "lines": [
+    "302 \u2192 login; the caller's text is not shown",
+    "(the recorded test's assertion)"
+   ]
+  }
+ ],
+ "hide": [
+  "[]=",
+  "append_info_to_payload",
+  "auth_data=",
+  "current_api_user",
+  "current_seller",
+  "dashboard_path?",
+  "default_url_options",
+  "encrypt",
+  "encrypt_and_sign",
+  "final",
+  "generate",
+  "image_path",
+  "impersonated_user",
+  "impersonating?",
+  "inject_csrf_token",
+  "is_mobile?",
+  "iv=",
+  "key=",
+  "logged_in_user",
+  "matches?",
+  "pack",
+  "pbkdf2_hmac",
+  "random_bytes",
+  "random_iv",
+  "redirect_url_for",
+  "redirects",
+  "rewrite_csrf_token",
+  "set_is_mobile",
+  "token_for_request",
+  "update",
+  "valid?"
+ ]
+}

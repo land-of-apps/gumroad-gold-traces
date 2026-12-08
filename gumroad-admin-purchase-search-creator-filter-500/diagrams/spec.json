@@ -1,0 +1,108 @@
+{
+ "summary": "Gumroad's admin purchase search failed with a 500 whenever a creator filter was combined with an amount or a date: the query joins `links`, which also has `price_cents` and `created_at`, so the unqualified column names were ambiguous. PR 7880 qualified them. **SQL, web requests, resiliency.** Control: the review found it blind on BASE; HEAD is the fix.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "Support searches purchases for one creator",
+    "sub": "GET /internal/admin/purchases/search?creator=\u2026&amount=\u2026"
+   },
+   {
+    "title": "The creator filter joins the products table",
+    "sub": "links also has price_cents and created_at"
+   },
+   {
+    "title": "The amount filter says price_cents BETWEEN ? AND ?",
+    "sub": "Unqualified: MySQL can't tell which table",
+    "tone": "bad"
+   },
+   {
+    "title": "ActiveRecord::StatementInvalid",
+    "sub": "Column 'price_cents' in where clause is ambiguous",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "Each filter alone",
+   "value": "Works",
+   "sub": "Creator, amount or date on its own returns the purchase",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Filters combined",
+   "value": "500 error",
+   "sub": "Support can't find the purchase",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe on BASE f7da3e720 and HEAD 33d51bbde (PR 7880)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/gold_traces/evidence/probe/Admin_purchase_search_with_a_creator_filter_finds_the_creator_s_purchase_by_charge_amount.appmap.json",
+   "caption": "**Before the fix** (BASE `f7da3e720`): the search query raises `StatementInvalid` on the ambiguous column.",
+   "notes": {
+    "keep": [
+     "search",
+     "search_purchases",
+     "sql:select distinct `purchases`.`created_at`",
+     "sql:select `purchases`.`id` as t0_r0"
+    ],
+    "title": "Before the fix (BASE f7da3e720)",
+    "subtitle": "Creator + amount: the query fails on an ambiguous column.",
+    "pageTitle": "Gumroad search BASE",
+    "steps": [
+     {
+      "at": "search",
+      "heading": "Support searches a creator's purchases by amount"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:SELECT DISTINCT `purchases`.`created_at`",
+      "kind": "error",
+      "heading": "admin_search_service.rb",
+      "mono": true,
+      "lines": [
+       "\"price_cents between ? and ?\"",
+       "\u2192 ambiguous with links.price_cents"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/gold_traces/evidence/probe/Admin_purchase_search_with_a_creator_filter_finds_the_creator_s_purchase_by_charge_amount.appmap.json",
+   "caption": "**After the fix** (HEAD `33d51bbde`, PR 7880): the columns are qualified as `purchases.price_cents`, and the purchase is returned.",
+   "notes": {
+    "keep": [
+     "search",
+     "search_purchases",
+     "sql:select distinct `purchases`.`created_at`",
+     "sql:select `purchases`.`id` as t0_r0"
+    ],
+    "title": "After the fix (HEAD 33d51bbde, PR 7880)",
+    "subtitle": "Qualified columns: the query runs and the purchase is returned.",
+    "pageTitle": "Gumroad search HEAD",
+    "steps": [
+     {
+      "at": "search",
+      "heading": "Support searches a creator's purchases by amount"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:SELECT `purchases`.`id` AS t0_r0",
+      "kind": "ok",
+      "heading": "admin_search_service.rb",
+      "mono": true,
+      "lines": [
+       "\"purchases.price_cents between ? and ?\""
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

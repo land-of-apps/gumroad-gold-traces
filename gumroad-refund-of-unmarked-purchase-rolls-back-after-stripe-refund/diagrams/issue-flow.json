@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A purchase was charged but never marked successful",
+   "sub": "It has a stripe_transaction_id; succeeded_at is nil"
+  },
+  {
+   "title": "The seller refunds it",
+   "sub": "refund_and_save!"
+  },
+  {
+   "title": "Stripe refunds the buyer first",
+   "sub": "StripeChargeProcessor#refund!",
+   "tone": "good"
+  },
+  {
+   "title": "Debiting the seller's balance crashes",
+   "sub": "NoMethodError: undefined method 'to_date' for nil \u2192 ROLLBACK",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "Stripe",
+  "value": "Refund sent",
+  "sub": "The buyer gets their money back",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Gumroad's records",
+  "value": "Refund erased",
+  "sub": "No refunds row, no balance debit, stripe_refunded stays false",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe on BASE 7ec34b44b and HEAD b3a957a66 (PR 7861)."
+}

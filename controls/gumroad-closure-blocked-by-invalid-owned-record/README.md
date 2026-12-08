@@ -1,6 +1,37 @@
 # Gumroad: one invalid owned record blocks account closure forever
 
-    track          control, known defect, HEAD is the fix, found blind on BASE. The same probe made two
+<!-- cover:start -->
+## At a glance
+
+A seller whose profile section held a value the current schema refuses could never close their account: every attempt failed on the same row and nothing was deleted. PR 7889 lets closure skip validations on owned records. **Resiliency, data lifecycle, SQL, web requests.** Control: found blind on BASE; HEAD is the fix. The same probe found two novel neighbours (product creation and OAuth tokens).
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the fix** (BASE `63561f5c4`): a product delete inside closure raises `RecordInvalid` and the closure fails.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the fix** (HEAD `eb57d3de6`): closure completes, owned records are soft-deleted and the public pages answer 404.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix, found blind on BASE. The same probe made two
                    findings the PR did not fix, each its own novel case:
                    [`gumroad-oauth-token-outlives-closed-account`](../../gumroad-oauth-token-outlives-closed-account/)
                    [`gumroad-invalid-profile-section-blocks-product-create`](../../gumroad-invalid-profile-section-blocks-product-create/)

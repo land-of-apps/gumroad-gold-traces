@@ -1,6 +1,35 @@
 # Gumroad: a third-party OAuth token keeps working after the seller closes the account
 
-    track          novel (latent): the code is the same on BASE and HEAD, the defect was not reported or
+<!-- cover:start -->
+## At a glance
+
+After a seller closes their Gumroad account, access tokens they gave third-party apps keep working: the closed account's name, email, products and sales stay readable through the public API. Closure revokes only the mobile app's tokens. **Access control, credentials, web requests, SQL.** Novel, latent on both commits.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `63561f5c4`): after closure, the app's old token still authenticates.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `eb57d3de6`, PRs 7889 and 7892): unchanged. Closure now completes for more sellers, and their tokens still work afterwards.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+---
+<!-- cover:end -->
+
+track          novel (latent): the code is the same on BASE and HEAD, the defect was not reported or
                    fixed upstream when checked (see "Is it known upstream")
     upstream       antiwork/gumroad
     what it is     Creator commerce platform with a public API (`/api/v2/*`) authorized by Doorkeeper

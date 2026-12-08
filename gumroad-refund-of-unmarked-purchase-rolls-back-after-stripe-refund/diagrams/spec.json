@@ -1,0 +1,122 @@
+{
+ "summary": "Refunding a purchase that was charged but never marked successful sent the refund to Stripe, then crashed looking up the seller's balance (`to_date` on nil). The database rolled back the refund record and the balance debit, so the money left on Stripe while Gumroad recorded nothing. PR 7861 fixed it. **Payments, resiliency, SQL, outside service (Stripe).** Control: found blind on BASE; HEAD is the fix.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A purchase was charged but never marked successful",
+    "sub": "It has a stripe_transaction_id; succeeded_at is nil"
+   },
+   {
+    "title": "The seller refunds it",
+    "sub": "refund_and_save!"
+   },
+   {
+    "title": "Stripe refunds the buyer first",
+    "sub": "StripeChargeProcessor#refund!",
+    "tone": "good"
+   },
+   {
+    "title": "Debiting the seller's balance crashes",
+    "sub": "NoMethodError: undefined method 'to_date' for nil \u2192 ROLLBACK",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "Stripe",
+   "value": "Refund sent",
+   "sub": "The buyer gets their money back",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Gumroad's records",
+   "value": "Refund erased",
+   "sub": "No refunds row, no balance debit, stripe_refunded stays false",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe on BASE 7ec34b44b and HEAD b3a957a66 (PR 7861)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/gold_traces/evidence/probe/Probe_refund_of_a_purchase_never_marked_successful_refunds_and_debits_the_seller_s_unpaid_balance.appmap.json",
+   "caption": "**Before the fix** (BASE `7ec34b44b`): Stripe refunds, then the balance lookup raises and everything Gumroad wrote is rolled back.",
+   "notes": {
+    "keep": [
+     "refund_and_save!",
+     "refund!",
+     "refund_purchase!",
+     "decrement_balance_for_refund_or_chargeback!",
+     "process_refund_or_chargeback_for_purchase_balance",
+     "find_or_create_balance",
+     "sql:rollback to savepoint",
+     "sql:update `balances` set `balances`.`amount_cents`",
+     "create!",
+     "update_balance!"
+    ],
+    "hide": [
+     "refund!#2"
+    ],
+    "title": "Before the fix (BASE 7ec34b44b)",
+    "subtitle": "Stripe refunds; the balance debit raises; Gumroad rolls back its record of the refund.",
+    "pageTitle": "Gumroad refund BASE",
+    "steps": [
+     {
+      "at": "refund_and_save!",
+      "heading": "Seller refunds a charged but unmarked purchase"
+     }
+    ],
+    "notes": [
+     {
+      "end": "process_refund_or_chargeback_for_purchase_balance",
+      "kind": "error",
+      "lines": [
+       "purchase.succeeded_at.to_date \u2192 nil:",
+       "NoMethodError; the refund and debit roll back"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/gold_traces/evidence/probe/Probe_refund_of_a_purchase_never_marked_successful_refunds_and_debits_the_seller_s_unpaid_balance.appmap.json",
+   "caption": "**After the fix** (HEAD `b3a957a66`, PR 7861): the seller's balance is found and debited, and the refund is kept.",
+   "notes": {
+    "keep": [
+     "refund_and_save!",
+     "refund!",
+     "refund_purchase!",
+     "decrement_balance_for_refund_or_chargeback!",
+     "process_refund_or_chargeback_for_purchase_balance",
+     "find_or_create_balance",
+     "sql:rollback to savepoint",
+     "sql:update `balances` set `balances`.`amount_cents`",
+     "create!",
+     "update_balance!"
+    ],
+    "hide": [
+     "refund!#2"
+    ],
+    "title": "After the fix (HEAD b3a957a66, PR 7861)",
+    "subtitle": "The balance is found and debited; the refund record stays.",
+    "pageTitle": "Gumroad refund HEAD",
+    "steps": [
+     {
+      "at": "refund_and_save!",
+      "heading": "Seller refunds a charged but unmarked purchase"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:UPDATE `balances` SET `balances`.`amount_cents`",
+      "kind": "ok",
+      "lines": [
+       "Seller's unpaid balance debited; refund recorded"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

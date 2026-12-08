@@ -1,6 +1,37 @@
 # Gumroad: one bad section id in the product editor's request wipes the product's profile sections
 
-    track          novel (latent), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace): the code is
+<!-- cover:start -->
+## At a glance
+
+The product editor's section route never checks the section ids it is sent. One id that does not decode (or another seller's id) is stored in the product, and every section the product actually had is hard-deleted, with a 204. PR 8192 added these checks to the new API route only. **Data integrity, SQL, web requests.** Novel, latent on both commits; chain complete with a local fix.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**With the bug** (HEAD `195a7a961`, PR 8192): the bad id is stored as `null` and both of the product's sections are deleted. 204.
+
+![sequence-head](diagrams/sequence-head.png)
+
+**With the fix** (local branch): the id that does not decode is refused with 422 before anything is written.
+
+![sequence-fix](diagrams/sequence-fix.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce](#reproduce).
+
+---
+<!-- cover:end -->
+
+track          novel (latent), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace): the code is
                    the same on BASE and HEAD, the defect was not reported or fixed upstream when checked (see "Is it known upstream")
     upstream       antiwork/gumroad
     what it is     Creator commerce platform. A product's storefront is made of profile sections; the product editor

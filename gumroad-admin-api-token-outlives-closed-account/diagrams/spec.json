@@ -1,0 +1,125 @@
+{
+ "summary": "A staff member's internal admin API token keeps answering after they close their account, including looking up other users by email, until someone revokes it by hand. PR 7784 cleared the staff flag on closure but does not reach this token. **Access control, credentials, web requests, SQL.** Novel, low; latent on both commits.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A Gumroad staff member holds an admin API token",
+    "sub": "Issued through the real sign-in exchange; it can look up any user by email"
+   },
+   {
+    "title": "They close their own account",
+    "sub": "deactivate! marks the user deleted and invalidates their sessions",
+    "tone": "good"
+   },
+   {
+    "title": "Closure only revokes the mobile app's tokens",
+    "sub": "AdminApiToken.authenticate checks the token hash and expiry, never the holder",
+    "tone": "bad"
+   },
+   {
+    "title": "The token is used again",
+    "sub": "GET /internal/admin/whoami, GET /internal/admin/users/info?email=\u2026",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the account shows",
+   "value": "Account closed",
+   "sub": "Sessions invalidated",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Admin token still works",
+   "sub": "200 OK; each use extends its expiry",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe (scenario B) on BASE efc357177 and HEAD c8daccf9d (PR 7784). Not reported upstream when checked on 23 Sep 2026."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/evidence/probe-appmap-base/Account_closure_and_staff_state_B_a_staff_member_closes_their_own_account_while_holding_an_admin_API_token.appmap.json",
+   "caption": "**Before** (BASE `efc357177`): the account is closed, then the same admin token still authenticates for `whoami` and `users/info`.",
+   "notes": {
+    "keep": [
+     "deactivate",
+     "deactivate!",
+     "invalidate_active_sessions!",
+     "authenticate",
+     "sql:`deleted_at` = ?, `users`.`username`"
+    ],
+    "title": "Before PR 7784 (BASE efc357177)",
+    "subtitle": "Account closed; the admin token still authenticates. Only a manual revoke stops it.",
+    "pageTitle": "Gumroad token BASE",
+    "steps": [
+     {
+      "at": "deactivate!",
+      "heading": "1 \u00b7 Staff member closes their account"
+     },
+     {
+      "at": "authenticate#3",
+      "heading": "2 \u00b7 Same admin token used after closure"
+     }
+    ],
+    "notes": [
+     {
+      "end": "authenticate#3",
+      "kind": "error",
+      "heading": "admin_api_token.rb authenticate",
+      "lines": [
+       "Checks hash and active? only:",
+       "the holder's deleted account is never read."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/probe-appmap-head/Account_closure_and_staff_state_B_a_staff_member_closes_their_own_account_while_holding_an_admin_API_token.appmap.json",
+   "caption": "**After** (HEAD `c8daccf9d`, PR 7784): closure now also clears the staff flag, but the token still authenticates. Same result.",
+   "notes": {
+    "keep": [
+     "deactivate",
+     "deactivate!",
+     "invalidate_active_sessions!",
+     "authenticate",
+     "sql:`deleted_at` = ?, `users`.`username`"
+    ],
+    "title": "After PR 7784 (HEAD c8daccf9d)",
+    "subtitle": "Closure now clears the staff flag too. The admin token still authenticates.",
+    "pageTitle": "Gumroad token HEAD",
+    "steps": [
+     {
+      "at": "deactivate!",
+      "heading": "1 \u00b7 Staff member closes their account"
+     },
+     {
+      "at": "authenticate#3",
+      "heading": "2 \u00b7 Same admin token used after closure"
+     }
+    ],
+    "notes": [
+     {
+      "after": "deactivate!",
+      "kind": "ok",
+      "lane": "Database",
+      "lines": [
+       "New in PR 7784: staff flag cleared"
+      ]
+     },
+     {
+      "end": "authenticate#3",
+      "kind": "error",
+      "heading": "admin_api_token.rb authenticate",
+      "lines": [
+       "Still checks hash and active? only."
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

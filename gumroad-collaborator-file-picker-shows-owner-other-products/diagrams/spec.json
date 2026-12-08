@@ -1,0 +1,120 @@
+{
+ "summary": "A collaborator invited to one product, opening its editor, was sent the owner's files from every other product: names and download URLs of files they had no access to. PR 7780 scoped the list to the edited product. **Access control, data exposure, SQL, web requests.** Control: found blind on BASE; HEAD is the fix.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "An owner invites a collaborator to one product",
+    "sub": "\"Shared product\", with shared-chapter.pdf"
+   },
+   {
+    "title": "The collaborator opens that product's editor",
+    "sub": "GET /products/:id/edit, access check passes",
+    "tone": "good"
+   },
+   {
+    "title": "The file list is built from the owner's whole library",
+    "sub": "alive_product_files_preferred_for_product: no product filter",
+    "tone": "bad"
+   },
+   {
+    "title": "The page props include every product's files",
+    "sub": "[\"OWNER-PRIVATE-ledger.pdf\", \"shared-chapter.pdf\"]",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the collaborator sees",
+   "value": "A file picker",
+   "sub": "Looks like the product's files",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Owner's private files exposed",
+   "sub": "Names and download URLs from products they're not on",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe on BASE 7035b28e6 and HEAD 40b085c16 (PR 7780)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/gold_traces/evidence/probe/Probe_the_existing-files_picker_as_seen_by_a_collaborator_PR_7780_lists_only_the_edited_product_s_files_in_the_collaborator_s_edit_page_payload.appmap.json",
+   "caption": "**Before the fix** (BASE `7035b28e6`): the editor's file list is the owner's whole library.",
+   "notes": {
+    "keep": [
+     "edit",
+     "edit?",
+     "collaborator_for?",
+     "edit_props",
+     "existing_files",
+     "alive_product_files_preferred_for_product",
+     "collaborator_editing?",
+     "sql:select `product_files`.* from ( select"
+    ],
+    "hide": [
+     "edit?#2"
+    ],
+    "title": "Before the fix (BASE 7035b28e6)",
+    "subtitle": "The collaborator's editor is given the owner's files from every product.",
+    "pageTitle": "Gumroad picker BASE",
+    "steps": [
+     {
+      "at": "existing_files",
+      "heading": "Collaborator opens the product editor"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:SELECT `product_files`.* FROM ( SELECT",
+      "kind": "error",
+      "lines": [
+       "Owner's whole alive library (UNION, no link_id filter)",
+       "\u2192 OWNER-PRIVATE-ledger.pdf in the props"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/gold_traces/evidence/probe/Probe_the_existing-files_picker_as_seen_by_a_collaborator_PR_7780_lists_only_the_edited_product_s_files_in_the_collaborator_s_edit_page_payload.appmap.json",
+   "caption": "**After the fix** (HEAD `40b085c16`, PR 7780): `collaborator_editing?` adds `WHERE link_id = ?`, so only the edited product's file is listed.",
+   "notes": {
+    "keep": [
+     "edit",
+     "edit?",
+     "collaborator_for?",
+     "edit_props",
+     "existing_files",
+     "alive_product_files_preferred_for_product",
+     "collaborator_editing?",
+     "sql:select `product_files`.* from ( select"
+    ],
+    "hide": [
+     "edit?#2"
+    ],
+    "title": "After the fix (HEAD 40b085c16, PR 7780)",
+    "subtitle": "collaborator_editing? scopes the query to the edited product: one file.",
+    "pageTitle": "Gumroad picker HEAD",
+    "steps": [
+     {
+      "at": "existing_files",
+      "heading": "Collaborator opens the product editor"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:SELECT `product_files`.* FROM ( SELECT",
+      "kind": "ok",
+      "lines": [
+       "Same query + WHERE product_files.link_id = ?",
+       "\u2192 shared-chapter.pdf only"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

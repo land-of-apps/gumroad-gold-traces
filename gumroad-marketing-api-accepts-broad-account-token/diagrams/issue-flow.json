@@ -1,0 +1,32 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A seller once authorized an app with the broad \"account\" scope",
+   "sub": "Nothing about marketing or posting"
+  },
+  {
+   "title": "The app approves drafted marketing copy",
+   "sub": "POST /api/v2/marketing_actions/:id/approve \u2192 200",
+   "tone": "bad"
+  },
+  {
+   "title": "The app executes it",
+   "sub": "POST \u2026/execute \u2192 Marketing::XApi#post_tweet",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the seller expects",
+  "value": "No marketing access",
+  "sub": "They never granted a marketing scope",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Post on the seller's X account",
+  "sub": "Approved and published by the app",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe on BASE 2907bb9f4 and HEAD 465a43051 (PR 7749)."
+}

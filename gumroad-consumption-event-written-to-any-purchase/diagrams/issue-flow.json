@@ -1,0 +1,35 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A buyer's purchase id is visible in their receipt and download links"
+  },
+  {
+   "title": "Anyone posts to /consumption_analytics with that id",
+   "sub": "No sign-in, no download token, any url_redirect_id",
+   "tone": "bad"
+  },
+  {
+   "title": "Gumroad writes the event against that purchase",
+   "sub": "INSERT INTO consumption_events",
+   "tone": "bad"
+  },
+  {
+   "title": "The buyer disputes the charge",
+   "sub": "DisputeEvidence::GenerateAccessActivityLogsService reads the events"
+  }
+ ],
+ "looks": {
+  "title": "What Stripe receives",
+  "value": "Access history",
+  "sub": "\"The buyer downloaded the product\"",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Fabricated evidence",
+  "sub": "Written by a stranger, used against the buyer",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe (scenario B) on BASE 01223f018 and HEAD e10f290ca (PR 7928), with the agent on and off."
+}

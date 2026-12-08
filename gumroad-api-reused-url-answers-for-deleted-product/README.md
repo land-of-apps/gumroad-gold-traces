@@ -1,6 +1,37 @@
 # Gumroad: once a live product reuses a deleted product's URL, the public API answers for the deleted product
 
-    track          novel (introduced by HEAD), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace): the
+<!-- cover:start -->
+## At a glance
+
+PR 8162 let a live product reuse a deleted product's URL. The public API still looks the slug up among all products, deleted ones included, so `GET` and `PUT /api/v2/products/<slug>` act on the deleted product: a rename returns success and changes nothing the seller can see. **Web requests, SQL, data integrity.** Novel, introduced by HEAD; chain complete with a local fix.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**With the bug** (HEAD `9d933df8b`, PR 8162): the slug resolves to the deleted product and the rename is written to it.
+
+![sequence-head](diagrams/sequence-head.png)
+
+**With the fix** (local branch): the lookup excludes deleted products and matches the custom permalink, so the live product is renamed.
+
+![sequence-fix](diagrams/sequence-fix.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce](#reproduce).
+
+---
+<!-- cover:end -->
+
+track          novel (introduced by HEAD), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace): the
                    collision this needs is refused on BASE, legal on HEAD, and not reported or fixed upstream when checked
     upstream       antiwork/gumroad
     what it is     Creator commerce platform. Every product has a generated `unique_permalink` and may set a

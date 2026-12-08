@@ -1,0 +1,108 @@
+{
+ "summary": "The product editor's section route never checks the section ids it is sent. One id that does not decode (or another seller's id) is stored in the product, and every section the product actually had is hard-deleted, with a 204. PR 8192 added these checks to the new API route only. **Data integrity, SQL, web requests.** Novel, latent on both commits; chain complete with a local fix.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A seller reorders a product's profile sections",
+    "sub": "PUT /links/:id/sections with a list of section ids"
+   },
+   {
+    "title": "One id is stale or mangled",
+    "sub": "From a second tab, an agent or an API client: decrypt returns nil"
+   },
+   {
+    "title": "The list is saved without checking it",
+    "sub": "links.json_data = {\"sections\":[null]}",
+    "tone": "bad"
+   },
+   {
+    "title": "Every section not in the list is deleted",
+    "sub": "DELETE FROM seller_profile_sections (hard delete), one per real section",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the editor gets",
+   "value": "204 No Content",
+   "sub": "Save looks successful",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Sections destroyed",
+   "sub": "Not soft-deleted: unrecoverable",
+   "tone": "bad"
+  },
+  "caption": "From the recorded gold trace spec on HEAD 195a7a961 (PR 8192) and on a local fix branch. Identical on BASE."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/head-traces/Gold_trace_product_sections_from_the_product_editor_ignores_a_section_id_that_does_not_decode_instead_of_deleting_every_section.appmap.json",
+   "caption": "**With the bug** (HEAD `195a7a961`, PR 8192): the bad id is stored as `null` and both of the product's sections are deleted. 204.",
+   "notes": {
+    "keep": [
+     "update_sections",
+     "update_sections?",
+     "decrypt",
+     "sections=",
+     "sql:update `links` set `links`.`json_data`",
+     "sql:delete from `seller_profile_sections`"
+    ],
+    "title": "With the bug (HEAD 195a7a961, PR 8192)",
+    "subtitle": "An id that does not decode is saved as null; the product's real sections are deleted. 204.",
+    "pageTitle": "Gumroad sections wipe HEAD",
+    "steps": [
+     {
+      "at": "update_sections",
+      "heading": "Editor saves the section order"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:UPDATE `links` SET `links`.`json_data`",
+      "kind": "error",
+      "lines": [
+       "\"sections\":[null] saved; then every",
+       "section not in the list is hard-deleted"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-fix",
+   "trace": "files/fix/gold_traces/baseline/appmaps/rspec/Gold_trace_product_sections_from_the_product_editor_ignores_a_section_id_that_does_not_decode_instead_of_deleting_every_section.appmap.json",
+   "caption": "**With the fix** (local branch): the id that does not decode is refused with 422 before anything is written.",
+   "notes": {
+    "keep": [
+     "update_sections",
+     "update_sections?",
+     "decrypt",
+     "sections=",
+     "sql:update `links` set `links`.`json_data`",
+     "sql:delete from `seller_profile_sections`"
+    ],
+    "title": "With the fix (local branch on HEAD)",
+    "subtitle": "The bad id is refused before any write: 422, nothing deleted.",
+    "pageTitle": "Gumroad sections wipe fix",
+    "steps": [
+     {
+      "at": "update_sections",
+      "heading": "Editor saves the section order"
+     }
+    ],
+    "notes": [
+     {
+      "end": "update_sections",
+      "kind": "ok",
+      "lines": [
+       "decrypt \u2192 nil \u2192 422; no UPDATE, no DELETE"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

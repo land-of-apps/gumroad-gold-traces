@@ -1,0 +1,115 @@
+{
+ "summary": "PR 8162 let a live product reuse a deleted product's URL. The public API still looks the slug up among all products, deleted ones included, so `GET` and `PUT /api/v2/products/<slug>` act on the deleted product: a rename returns success and changes nothing the seller can see. **Web requests, SQL, data integrity.** Novel, introduced by HEAD; chain complete with a local fix.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A seller deletes a product, then reuses its URL",
+    "sub": "PR 8162 allows a live product to take a deleted product's permalink"
+   },
+   {
+    "title": "An API client renames the product by its slug",
+    "sub": "PUT /api/v2/products/oldcourse"
+   },
+   {
+    "title": "The lookup ignores deleted_at and custom_permalink",
+    "sub": "SELECT links WHERE unique_permalink = ? \u2192 the deleted row",
+    "tone": "bad"
+   },
+   {
+    "title": "The rename is written to the deleted product",
+    "sub": "UPDATE links SET name = ? WHERE id = <deleted>",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the API says",
+   "value": "200, success: true",
+   "sub": "Rename accepted",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Live product unchanged",
+   "sub": "The deleted product was edited instead",
+   "tone": "bad"
+  },
+  "caption": "From the recorded gold trace spec on HEAD 9d933df8b (PR 8162) and on a local fix branch."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/head-traces/Products_API_by_a_reused_slug_updates_the_live_product_not_the_deleted_one_by_that_permalink.appmap.json",
+   "caption": "**With the bug** (HEAD `9d933df8b`, PR 8162): the slug resolves to the deleted product and the rename is written to it.",
+   "notes": {
+    "keep": [
+     "update",
+     "sql:and `links`.`unique_permalink` = ? limit",
+     "sql:`deleted_at` is ? and (unique_permalink",
+     "sql:update `links` set `links`.`name`"
+    ],
+    "hide": [
+     "update#1",
+     "update#2",
+     "update#4"
+    ],
+    "title": "With the bug (HEAD 9d933df8b, PR 8162)",
+    "subtitle": "The lookup by slug has no deleted_at term: the deleted product is found and renamed.",
+    "pageTitle": "Gumroad slug HEAD",
+    "steps": [
+     {
+      "at": "update#3",
+      "heading": "Rename by URL slug"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:AND `links`.`unique_permalink` = ? LIMIT",
+      "kind": "error",
+      "lines": [
+       "No deleted_at IS NULL, no custom_permalink:",
+       "returns the deleted row"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-fix",
+   "trace": "files/fix/gold_traces/baseline/appmaps/rspec/Products_API_by_a_reused_slug_updates_the_live_product_not_the_deleted_one_by_that_permalink.appmap.json",
+   "caption": "**With the fix** (local branch): the lookup excludes deleted products and matches the custom permalink, so the live product is renamed.",
+   "notes": {
+    "keep": [
+     "update",
+     "sql:and `links`.`unique_permalink` = ? limit",
+     "sql:`deleted_at` is ? and (unique_permalink",
+     "sql:update `links` set `links`.`name`"
+    ],
+    "hide": [
+     "update#1",
+     "update#2",
+     "update#4"
+    ],
+    "title": "With the fix (local branch on HEAD)",
+    "subtitle": "The lookup excludes deleted rows and checks the custom permalink: the live product is renamed.",
+    "pageTitle": "Gumroad slug fix",
+    "steps": [
+     {
+      "at": "update#3",
+      "heading": "Rename by URL slug"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:(unique_permalink",
+      "kind": "ok",
+      "lines": [
+       "deleted_at IS NULL AND (unique_permalink",
+       "OR custom_permalink): the live product"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

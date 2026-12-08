@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumroad search HEAD</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1f23; --muted:#6b7078; --line:#c9ccd1;
+  --lane:#e9ebee; --call:#2f5fd0; --sql:#7a4fc4; --err:#c7362f; --err-bg:#fdecea;
+  --ghost:#8a9099; --client:#b7791f; --client-bg:#fff6e6; --ok:#2e7d4f;
+  --add:#2e7d4f; --del:#c7362f; --chg:#b7791f; --mov:#2f7f99;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --card:#1e2125; --ink:#e7e9ec; --muted:#9aa0a8; --line:#3a3f46;
+    --lane:#262a30; --call:#7aa2ff; --sql:#b896f5; --err:#ff7a70; --err-bg:#3a1f1d;
+    --ghost:#7d838b; --client:#e3a948; --client-bg:#33291a; --ok:#6ccf94;
+    --add:#6ccf94; --del:#ff7a70; --chg:#e3a948; --mov:#6cc3df;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --card:#1e2125; --ink:#e7e9ec; --muted:#9aa0a8; --line:#3a3f46;
+  --lane:#262a30; --call:#7aa2ff; --sql:#b896f5; --err:#ff7a70; --err-bg:#3a1f1d;
+  --ghost:#7d838b; --client:#e3a948; --client-bg:#33291a; --ok:#6ccf94;
+  --add:#6ccf94; --del:#ff7a70; --chg:#e3a948; --mov:#6cc3df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:20px 16px 40px}
+main{margin:0 auto}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.diagram{overflow-x:auto;padding:8px 6px}
+.diagram svg{display:block;min-width:600px;width:100%;height:auto}
+
+/* svg text */
+svg text{font-family:inherit;fill:var(--ink);font-size:11.5px}
+svg .mono{font-family:var(--mono)}
+svg .bold{font-weight:700}
+.t-head{font-size:12.5px;font-weight:600;text-anchor:middle}
+.t-headsub{font-size:10.5px;text-anchor:middle;fill:var(--muted)}
+.t-step{font-size:11px;font-weight:700;fill:var(--muted)}
+.t-label{font-size:12px}
+.t-note{font-size:11.5px}
+.t-small{font-size:10.5px}
+.t-muted{fill:var(--muted)}
+.c-call{fill:var(--ink)}
+.c-sql{fill:var(--sql)}
+.c-err,.c-error{fill:var(--err)}
+.c-client{fill:var(--client)}
+.c-info{fill:var(--muted)}
+.c-ok{fill:var(--ok)}
+.d-add{fill:var(--add)} .d-del{fill:var(--del);text-decoration:line-through}
+.d-chg{fill:var(--chg)} .d-mov{fill:var(--mov)}
+
+/* svg shapes */
+.head{fill:var(--lane);stroke:var(--line)}
+.head-client{fill:var(--client-bg);stroke:var(--client);stroke-dasharray:4 3}
+.lifeline{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4}
+.setup{fill:var(--lane)}
+.loopbox{fill:none;stroke:var(--line);stroke-dasharray:2 3}
+.act{fill:var(--card);stroke:var(--call)}
+.act-err{fill:var(--err-bg);stroke:var(--err)}
+.note{stroke-width:1}
+.note-client{fill:var(--client-bg);stroke:var(--client)}
+.note-error{fill:var(--err-bg);stroke:var(--err)}
+.note-info{fill:var(--lane);stroke:var(--line)}
+.note-ok{fill:var(--card);stroke:var(--ok)}
+line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
+.s-call{stroke:var(--call)} .s-sql{stroke:var(--sql)} .s-err{stroke:var(--err);stroke-width:1.8}
+.s-client{stroke:var(--client)} .s-add{stroke:var(--add)} .s-del{stroke:var(--del);stroke-dasharray:5 3}
+.s-chg{stroke:var(--chg)} .s-mov{stroke:var(--mov)}
+.dashed{stroke-dasharray:6 4}
+.f-call{fill:var(--call)} .f-sql{fill:var(--sql)} .f-err{fill:var(--err)} .f-client{fill:var(--client)}
+.f-add{fill:var(--add)} .f-del{fill:var(--del)} .f-chg{fill:var(--chg)} .f-mov{fill:var(--mov)}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.lg::before{content:"";display:inline-block;width:18px;height:0;border-top:2px solid var(--line);margin-right:6px;vertical-align:middle}
+.lg-call::before{border-color:var(--call)} .lg-sql::before{border-color:var(--sql)}
+.lg-err::before{border-color:var(--err)} .lg-client::before{border-color:var(--client);border-top-style:dashed}
+.lg-loop::before{border-top-style:dotted} .lg-add::before{border-color:var(--add)}
+.lg-del::before{border-color:var(--del);border-top-style:dashed} .lg-chg::before{border-color:var(--chg)}
+.lg-mov::before{border-color:var(--mov)}
+
+</style>
+</head>
+<body>
+<main style="max-width:1225px">
+  <h1>After the fix (HEAD 33d51bbde, PR 7880)</h1>
+  <p class="sub">Qualified columns: the query runs and the purchase is returned.</p>
+  <div class="card diagram">
+<svg viewBox="0 0 1165 374" role="img" aria-label="After the fix (HEAD 33d51bbde, PR 7880)">
+<defs>
+<marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
+<marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
+<marker id="m-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-err"/></marker>
+<marker id="m-client" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-client"/></marker>
+<marker id="m-add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-add"/></marker>
+<marker id="m-del" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-del"/></marker>
+<marker id="m-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-chg"/></marker>
+<marker id="m-mov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-mov"/></marker>
+</defs>
+<rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="80" y="28" class="t-head">test</text>
+<text x="80" y="43" class="t-headsub ">the recorded test</text>
+<line x1="80" y1="50" x2="80" y2="344" class="lifeline"/>
+<rect x="295" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="365" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
+<line x1="365" y1="50" x2="365" y2="344" class="lifeline"/>
+<rect x="485" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="555" y="35" class="t-head">services</text>
+<line x1="555" y1="50" x2="555" y2="344" class="lifeline"/>
+<rect x="675" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="745" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">api/internal/admin</text>
+<line x1="745" y1="50" x2="745" y2="344" class="lifeline"/>
+<rect x="1015" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1085" y="35" class="t-head">Database</text>
+<line x1="1085" y1="50" x2="1085" y2="344" class="lifeline"/>
+<rect x="549" y="180" width="12" height="14" class="act act-call"/>
+<rect x="739" y="146" width="12" height="170" class="act act-call"/>
+<rect x="359" y="86" width="12" height="236" class="act act-call"/>
+<text x="222.5" y="78" text-anchor="middle" class="t-label mono c-call">GET /internal/admin/purchases/search</text>
+<line x1="86" y1="86" x2="358" y2="86" class="s-call" marker-end="url(#m-call)"/>
+<text x="10" y="112" class="t-step">Support searches a creator's purchases by amount</text>
+<text x="555" y="138" text-anchor="middle" class="t-label mono c-call">search()</text>
+<line x1="371" y1="146" x2="738" y2="146" class="s-call" marker-end="url(#m-call)"/>
+<text x="650" y="172" text-anchor="middle" class="t-label mono c-call">search_purchases()</text>
+<line x1="745" y1="180" x2="562" y2="180" class="s-call" marker-end="url(#m-call)"/>
+<text x="915" y="212" text-anchor="middle" class="t-label mono c-sql"><title>SELECT DISTINCT `purchases`.`created_at` AS alias_0, `purchases`.`id` FROM `purchases` INNER JOIN `links` ON `links`.`id` = `purchases`.`link_id` LEFT OUTER JOIN `users` ON `users`.`id` = `purchases`.`seller_id` LEFT OUTER JOIN `refunds` ON `refunds`.`purchase_id` = `purchases`.`id` LEFT OUTER JOIN `affiliate_credits` ON `affiliate_credits`.`purchase_id` = `purchases`.`id` LEFT OUTER JOIN `users` `affiliate_users_affiliate_credits` ON `affiliate_users_affiliate_credits`.`id` = `affiliate_credits`.`affiliate_user_id` LEFT OUTER JOIN `purchase_early_fraud_warnings` ON `purchase_early_fraud_warnings`.`purchase_id` = `purchases`.`id` LEFT OUTER JOIN `disputes` ON `disputes`.`purchase_id` = `purchases`.`id` LEFT OUTER JOIN `merchant_accounts` ON `merchant_accounts`.`id` = `purchases`.`merchant_account_id` WHERE `links`.`user_id` = ? AND `purchases`.`stripe_fingerprint` IS NOT ? AND (purchases.price_cents between ? and ?) ORDER BY `purchases`.`created_at` DESC LIMIT ?</title>SELECT DISTINCT `purchases`.`created_at` AS…</text>
+<line x1="751" y1="220" x2="1078" y2="220" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="915" y="246" text-anchor="middle" class="t-label mono c-sql"><title>SELECT `purchases`.`id` AS t0_r0, `purchases`.`seller_id` AS t0_r1, `purchases`.`created_at` AS t0_r2, `purchases`.`updated_at` AS t0_r3, `purchases`.`fee_cents` AS t0_r4, `purchases`.`link_id` AS t0_r5, `purchases`.`email` AS t0_r6, `purchases`.`price_cents` AS t0_r7, `purchases`.`displayed_price_cents` AS t0_r8, `purchases`.`displayed_price_currency_type` AS t0_r9, `purchases`.`rate_converted_to_usd` AS t0_r10, `purchases`.`street_address` AS t0_r11, `purchases`.`city` AS t0_r12, `purchases`.`state` AS t0_r13, `purchases`.`zip_code` AS t0_r14, `purchases`.`country` AS t0_r15, `purchases`.`full_name` AS t0_r16, `purchases`.`credit_card_id` AS t0_r17, `purchases`.`purchaser_id` AS t0_r18, `purchases`.`purchaser_type` AS t0_r19, `purchases`.`session_id` AS t0_r20, `purchases`.`ip_address` AS t0_r21, `purchases`.`is_mobile` AS t0_r22, `purchases`.`stripe_refunded` AS t0_r23, `purchases`.`stripe_transaction_id` AS t0_r24, `purchases`.`stripe_fingerprint` AS t0_r25, `purchases`.`stripe_card_id` AS t0_r26, `purchases`.`can_contact` AS t0_r27, `purchases`.`referrer` AS t0_r28, `purchases`.`stripe_status` AS t0_r29, `purchases`.`variants` AS t0_r30, `purchases`.`chargeback_date` AS t0_r31, `purchases`.`webhook_failed` AS t0_r32, `purchases`.`failed` AS t0_r33, `purchases`.`card_type` AS t0_r34, `purchases`.`card_visual` AS t0_r35, `purchases`.`purchase_state` AS t0_r36, `purchases`.`processor_fee_cents` AS t0_r37, `purchases`.`succeeded_at` AS t0_r38, `purchases`.`card_country` AS t0_r39, `purchases`.`stripe_error_code` AS t0_r40, `purchases`.`browser_guid` AS t0_r41, `purchases`.`error_code` AS t0_r42, `purchases`.`card_bin` AS t0_r43, `purchases`.`custom_fields` AS t0_r44, `purchases`.`ip_country` AS t0_r45, `purchases`.`ip_state` AS t0_r46, `purchases`.`purchase_success_balance_id` AS t0_r47, `purchases`.`purchase_chargeback_balance_id` AS t0_r48, `purchases`.`purchase_refund_balance_id` AS t0_r49, `purchases`.`flags` AS t0_r50, `purchases`.`offer_code_id` AS t0_r51, `purchases`.`subscription_id` AS t0_r52, `purchases`.`preorder_id` AS t0_r53, `purchases`.`card_expiry_month` AS t0_r54, `purchases`.`card_expiry_year` AS t0_r55, `purchases`.`tax_cents` AS t0_r56, `purchases`.`affiliate_credit_cents` AS t0_r57, `purchases`.`credit_card_zipcode` AS t0_r58, `purchases`.`json_data` AS t0_r59, `purchases`.`card_data_handling_mode` AS t0_r60, `purchases`.`charge_processor_id` AS t0_r61, `purchases`.`total_transaction_cents` AS t0_r62, `purchases`.`gumroad_tax_cents` AS t0_r63, `purchases`.`zip_tax_rate_id` AS t0_r64, `purchases`.`quantity` AS t0_r65, `purchases`.`merchant_account_id` AS t0_r66, `purchases`.`shipping_cents` AS t0_r67, `purchases`.`affiliate_id` AS t0_r68, `purchases`.`processor_fee_cents_currency` AS t0_r69, `purchases`.`stripe_partially_refunded` AS t0_r70, `purchases`.`paypal_order_id` AS t0_r71, `purchases`.`rental_expired` AS t0_r72, `purchases`.`processor_payment_intent_id` AS t0_r73, `purchases`.`processor_setup_intent_id` AS t0_r74, `purchases`.`price_id` AS t0_r75, `purchases`.`recommended_by` AS t0_r76, `purchases`.`deleted_at` AS t0_r77, `links`.`id` AS t1_r0, `links`.`user_id` AS t1_r1, `links`.`name` AS t1_r2, `links`.`unique_permalink` AS t1_r3, `links`.`preview_url` AS t1_r4, `links`.`description` AS t1_r5, `links`.`purchase_type` AS t1_r6, `links`.`created_at` AS t1_r7, `links`.`updated_at` AS t1_r8, `links`.`purchase_disabled_at` AS t1_r9, `links`.`deleted_at` AS t1_r10, `links`.`price_cents` AS t1_r11, `links`.`price_currency_type` AS t1_r12, `links`.`customizable_price` AS t1_r13, `links`.`max_purchase_count` AS t1_r14, `links`.`bad_card_counter` AS t1_r15, `links`.`require_shipping` AS t1_r16, `links`.`last_partner_sync` AS t1_r17, `links`.`preview_oembed` AS t1_r18, `links`.`showcaseable` AS t1_r19, `links`.`custom_receipt` AS t1_r20, `links`.`custom_filetype` AS t1_r21, `links`.`filetype` AS t1_r22, `links`.`filegroup` AS t1_r23, `links`.`size` AS t1_r24, `links`.`bitrate` AS t1_r25, `links`.`framerate` AS t1_r26, `links`.`pagelength` AS t1_r27, `links`.`duration` AS t1_r28, `links`.`width` AS t1_r29, `links`.`height` AS t1_r30, `links`.`custom_permalink` AS t1_r31, `links`.`common_color` AS t1_r32, `links`.`suggested_price_cents` AS t1_r33, `links`.`banned_at` AS t1_r34, `links`.`risk_score` AS t1_r35, `links`.`risk_score_updated_at` AS t1_r36, `links`.`draft` AS t1_r37, `links`.`flags` AS t1_r38, `links`.`subscription_duration` AS t1_r39, `links`.`json_data` AS t1_r40, `links`.`external_mapping_id` AS t1_r41, `links`.`affiliate_application_id` AS t1_r42, `links`.`rental_price_cents` AS t1_r43, `links`.`duration_in_months` AS t1_r44, `links`.`migrated_to_tiered_pricing_at` AS t1_r45, `links`.`free_trial_duration_unit` AS t1_r46, `links`.`free_trial_duration_amount` AS t1_r47, `links`.`content_updated_at` AS t1_r48, `links`.`taxonomy_id` AS t1_r49, `links`.`native_type` AS t1_r50, `links`.`discover_fee_per_thousand` AS t1_r51, `links`.`support_email` AS t1_r52, `links`.`default_offer_code_id` AS t1_r53, `links`.`sales_count_for_inventory_cache` AS t1_r54, `users`.`id` AS t2_r0, `users`.`email` AS t2_r1, `users`.`encrypted_password` AS t2_r2, `users`.`reset_password_token` AS t2_r3, `users`.`reset_password_sent_at` AS t2_r4, `users`.`remember_created_at` AS t2_r5, `users`.`sign_in_count` AS t2_r6, `users`.`current_sign_in_at` AS t2_r7, `users`.`last_sign_in_at` AS t2_r8, `users`.`current_sign_in_ip` AS t2_r9, `users`.`last_sign_in_ip` AS t2_r10, `users`.`created_at` AS t2_r11, `users`.`updated_at` AS t2_r12, `users`.`name` AS t2_r13, `users`.`payment_address` AS t2_r14, `users`.`confirmed_at` AS t2_r15, `users`.`confirmation_token` AS t2_r16, `users`.`confirmation_sent_at` AS t2_r17, `users`.`unconfirmed_email` AS t2_r18, `users`.`provider` AS t2_r19, `users`.`twitter_user_id` AS t2_r20, `users`.`facebook_uid` AS t2_r21, `users`.`deleted_at` AS t2_r22, `users`.`payment_notification` AS t2_r23, `users`.`currency_type` AS t2_r24, `users`.`bio` AS t2_r25, `users`.`username` AS t2_r26, `users`.`credit_card_id` AS t2_r27, `users`.`profile_picture_url` AS t2_r28, `users`.`country` AS t2_r29, `users`.`state` AS t2_r30, `users`.`city` AS t2_r31, `users`.`zip_code` AS t2_r32, `users`.`street_address` AS t2_r33, `users`.`facebook_access_token` AS t2_r34, `users`.`verified` AS t2_r35, `users`.`manage_pages` AS t2_r36, `users`.`banned_at` AS t2_r37, `users`.`weekly_notification` AS t2_r38, `users`.`external_id` AS t2_r39, `users`.`account_created_ip` AS t2_r40, `users`.`twitter_oauth_token` AS t2_r41, `users`.`twitter_oauth_secret` AS t2_r42, `users`.`notification_endpoint` AS t2_r43, `users`.`locale` AS t2_r44, `users`.`flags` AS t2_r45, `users`.`google_analytics_id` AS t2_r46, `users`.`timezone` AS t2_r47, `users`.`user_risk_state` AS t2_r48, `users`.`tos_violation_reason` AS t2_r49, `users`.`kindle_email` AS t2_r50, `users`.`json_data` AS t2_r51, `users`.`support_email` AS t2_r52, `users`.`google_analytics_domains` AS t2_r53, `users`.`recommendation_type` AS t2_r54, `users`.`facebook_pixel_id` AS t2_r55, `users`.`split_payment_by_cents` AS t2_r56, `users`.`last_active_sessions_invalidated_at` AS t2_r57, `users`.`otp_secret_key` AS t2_r58, `users`.`facebook_meta_tag` AS t2_r59, `users`.`tier_state` AS t2_r60, `users`.`orientation_priority_tag` AS t2_r61, `users`.`notification_content_type` AS t2_r62, `users`.`google_uid` AS t2_r63, `users`.`purchasing_power_parity_limit` AS t2_r64, `users`.`tiktok_pixel_id` AS t2_r65, `users`.`twitter_handle` AS t2_r66, `refunds`.`id` AS t3_r0, `refunds`.`amount_cents` AS t3_r1, `refunds`.`purchase_id` AS t3_r2, `refunds`.`created_at` AS t3_r3, `refunds`.`updated_at` AS t3_r4, `refunds`.`refunding_user_id` AS t3_r5, `refunds`.`creator_tax_cents` AS t3_r6, `refunds`.`gumroad_tax_cents` AS t3_r7, `refunds`.`total_transaction_cents` AS t3_r8, `refunds`.`json_data` AS t3_r9, `refunds`.`link_id` AS t3_r10, `refunds`.`status` AS t3_r11, `refunds`.`processor_refund_id` AS t3_r12, `refunds`.`fee_cents` AS t3_r13, `refunds`.`flags` AS t3_r14, `refunds`.`seller_id` AS t3_r15, `refunds`.`fee_retention_recoverable` AS t3_r16, `affiliate_credits`.`id` AS t4_r0, `affiliate_credits`.`oauth_application_id` AS t4_r1, `affiliate_credits`.`basis_points` AS t4_r2, `affiliate_credits`.`amount_cents` AS t4_r3, `affiliate_credits`.`affiliate_user_id` AS t4_r4, `affiliate_credits`.`seller_id` AS t4_r5, `affiliate_credits`.`created_at` AS t4_r6, `affiliate_credits`.`updated_at` AS t4_r7, `affiliate_credits`.`purchase_id` AS t4_r8, `affiliate_credits`.`link_id` AS t4_r9, `affiliate_credits`.`affiliate_credit_success_balance_id` AS t4_r10, `affiliate_credits`.`affiliate_credit_chargeback_balance_id` AS t4_r11, `affiliate_credits`.`affiliate_credit_refund_balance_id` AS t4_r12, `affiliate_credits`.`affiliate_id` AS t4_r13, `affiliate_credits`.`fee_cents` AS t4_r14, `affiliate_users_affiliate_credits`.`id` AS t5_r0, `affiliate_users_affiliate_credits`.`email` AS t5_r1, `affiliate_users_affiliate_credits`.`encrypted_password` AS t5_r2, `affiliate_users_affiliate_credits`.`reset_password_token` AS t5_r3, `affiliate_users_affiliate_credits`.`reset_password_sent_at` AS t5_r4, `affiliate_users_affiliate_credits`.`remember_created_at` AS t5_r5, `affiliate_users_affiliate_credits`.`sign_in_count` AS t5_r6, `affiliate_users_affiliate_credits`.`current_sign_in_at` AS t5_r7, `affiliate_users_affiliate_credits`.`last_sign_in_at` AS t5_r8, `affiliate_users_affiliate_credits`.`current_sign_in_ip` AS t5_r9, `affiliate_users_affiliate_credits`.`last_sign_in_ip` AS t5_r10, `affiliate_users_affiliate_credits`.`created_at` AS t5_r11, `affiliate_users_affiliate_credits`.`updated_at` AS t5_r12, `affiliate_users_affiliate_credits`.`name` AS t5_r13, `affiliate_users_affiliate_credits`.`payment_address` AS t5_r14, `affiliate_users_affiliate_credits`.`confirmed_at` AS t5_r15, `affiliate_users_affiliate_credits`.`confirmation_token` AS t5_r16, `affiliate_users_affiliate_credits`.`confirmation_sent_at` AS t5_r17, `affiliate_users_affiliate_credits`.`unconfirmed_email` AS t5_r18, `affiliate_users_affiliate_credits`.`provider` AS t5_r19, `affiliate_users_affiliate_credits`.`twitter_user_id` AS t5_r20, `affiliate_users_affiliate_credits`.`facebook_uid` AS t5_r21, `affiliate_users_affiliate_credits`.`deleted_at` AS t5_r22, `affiliate_users_affiliate_credits`.`payment_notification` AS t5_r23, `affiliate_users_affiliate_credits`.`currency_type` AS t5_r24, `affiliate_users_affiliate_credits`.`bio` AS t5_r25, `affiliate_users_affiliate_credits`.`username` AS t5_r26, `affiliate_users_affiliate_credits`.`credit_card_id` AS t5_r27, `affiliate_users_affiliate_credits`.`profile_picture_url` AS t5_r28, `affiliate_users_affiliate_credits`.`country` AS t5_r29, `affiliate_users_affiliate_credits`.`state` AS t5_r30, `affiliate_users_affiliate_credits`.`city` AS t5_r31, `affiliate_users_affiliate_credits`.`zip_code` AS t5_r32, `affiliate_users_affiliate_credits`.`street_address` AS t5_r33, `affiliate_users_affiliate_credits`.`facebook_access_token` AS t5_r34, `affiliate_users_affiliate_credits`.`verified` AS t5_r35, `affiliate_users_affiliate_credits`.`manage_pages` AS t5_r36, `affiliate_users_affiliate_credits`.`banned_at` AS t5_r37, `affiliate_users_affiliate_credits`.`weekly_notification` AS t5_r38, `affiliate_users_affiliate_credits`.`external_id` AS t5_r39, `affiliate_users_affiliate_credits`.`account_created_ip` AS t5_r40, `affiliate_users_affiliate_credits`.`twitter_oauth_token` AS t5_r41, `affiliate_users_affiliate_credits`.`twitter_oauth_secret` AS t5_r42, `affiliate_users_affiliate_credits`.`notification_endpoint` AS t5_r43, `affiliate_users_affiliate_credits`.`locale` AS t5_r44, `affiliate_users_affiliate_credits`.`flags` AS t5_r45, `affiliate_users_affiliate_credits`.`google_analytics_id` AS t5_r46, `affiliate_users_affiliate_credits`.`timezone` AS t5_r47, `affiliate_users_affiliate_credits`.`user_risk_state` AS t5_r48, `affiliate_users_affiliate_credits`.`tos_violation_reason` AS t5_r49, `affiliate_users_affiliate_credits`.`kindle_email` AS t5_r50, `affiliate_users_affiliate_credits`.`json_data` AS t5_r51, `affiliate_users_affiliate_credits`.`support_email` AS t5_r52, `affiliate_users_affiliate_credits`.`google_analytics_domains` AS t5_r53, `affiliate_users_affiliate_credits`.`recommendation_type` AS t5_r54, `affiliate_users_affiliate_credits`.`facebook_pixel_id` AS t5_r55, `affiliate_users_affiliate_credits`.`split_payment_by_cents` AS t5_r56, `affiliate_users_affiliate_credits`.`last_active_sessions_invalidated_at` AS t5_r57, `affiliate_users_affiliate_credits`.`otp_secret_key` AS t5_r58, `affiliate_users_affiliate_credits`.`facebook_meta_tag` AS t5_r59, `affiliate_users_affiliate_credits`.`tier_state` AS t5_r60, `affiliate_users_affiliate_credits`.`orientation_priority_tag` AS t5_r61, `affiliate_users_affiliate_credits`.`notification_content_type` AS t5_r62, `affiliate_users_affiliate_credits`.`google_uid` AS t5_r63, `affiliate_users_affiliate_credits`.`purchasing_power_parity_limit` AS t5_r64, `affiliate_users_affiliate_credits`.`tiktok_pixel_id` AS t5_r65, `affiliate_users_affiliate_credits`.`twitter_handle` AS t5_r66, `purchase_early_fraud_warnings`.`id` AS t6_r0, `purchase_early_fraud_warnings`.`purchase_id` AS t6_r1, `purchase_early_fraud_warnings`.`processor_id` AS t6_r2, `purchase_early_fraud_warnings`.`dispute_id` AS t6_r3, `purchase_early_fraud_warnings`.`refund_id` AS t6_r4, `purchase_early_fraud_warnings`.`fraud_type` AS t6_r5, `purchase_early_fraud_warnings`.`actionable` AS t6_r6, `purchase_early_fraud_warnings`.`charge_risk_level` AS t6_r7, `purchase_early_fraud_warnings`.`processor_created_at` AS t6_r8, `purchase_early_fraud_warnings`.`resolution` AS t6_r9, `purchase_early_fraud_warnings`.`resolved_at` AS t6_r10, `purchase_early_fraud_warnings`.`created_at` AS t6_r11, `purchase_early_fraud_warnings`.`updated_at` AS t6_r12, `purchase_early_fraud_warnings`.`resolution_message` AS t6_r13, `purchase_early_fraud_warnings`.`charge_id` AS t6_r14, `disputes`.`id` AS t7_r0, `disputes`.`purchase_id` AS t7_r1, `disputes`.`charge_processor_id` AS t7_r2, `disputes`.`charge_processor_dispute_id` AS t7_r3, `disputes`.`reason` AS t7_r4, `disputes`.`state` AS t7_r5, `disputes`.`initiated_at` AS t7_r6, `disputes`.`closed_at` AS t7_r7, `disputes`.`formalized_at` AS t7_r8, `disputes`.`won_at` AS t7_r9, `disputes`.`lost_at` AS t7_r10, `disputes`.`created_at` AS t7_r11, `disputes`.`updated_at` AS t7_r12, `disputes`.`service_charge_id` AS t7_r13, `disputes`.`seller_id` AS t7_r14, `disputes`.`event_created_at` AS t7_r15, `disputes`.`charge_id` AS t7_r16, `disputes`.`formalized_side_effects_finished_at` AS t7_r17, `merchant_accounts`.`id` AS t8_r0, `merchant_accounts`.`user_id` AS t8_r1, `merchant_accounts`.`acquirer_id` AS t8_r2, `merchant_accounts`.`acquirer_merchant_id` AS t8_r3, `merchant_accounts`.`charge_processor_id` AS t8_r4, `merchant_accounts`.`charge_processor_merchant_id` AS t8_r5, `merchant_accounts`.`json_data` AS t8_r6, `merchant_accounts`.`created_at` AS t8_r7, `merchant_accounts`.`updated_at` AS t8_r8, `merchant_accounts`.`deleted_at` AS t8_r9, `merchant_accounts`.`charge_processor_verified_at` AS t8_r10, `merchant_accounts`.`country` AS t8_r11, `merchant_accounts`.`currency` AS t8_r12, `merchant_accounts`.`charge_processor_deleted_at` AS t8_r13, `merchant_accounts`.`charge_processor_alive_at` AS t8_r14 FROM `purchases` INNER JOIN `links` ON `links`.`id` = `purchases`.`link_id` LEFT OUTER JOIN `users` ON `users`.`id` = `purchases`.`seller_id` LEFT OUTER JOIN `refunds` ON `refunds`.`purchase_id` = `purchases`.`id` LEFT OUTER JOIN `affiliate_credits` ON `affiliate_credits`.`purchase_id` = `purchases`.`id` LEFT OUTER JOIN `users` `affiliate_users_affiliate_credits` ON `affiliate_users_affiliate_credits`.`id` = `affiliate_credits`.`affiliate_user_id` LEFT OUTER JOIN `purchase_early_fraud_warnings` ON `purchase_early_fraud_warnings`.`purchase_id` = `purchases`.`id` LEFT OUTER JOIN `disputes` ON `disputes`.`purchase_id` = `purchases`.`id` LEFT OUTER JOIN `merchant_accounts` ON `merchant_accounts`.`id` = `purchases`.`merchant_account_id` WHERE `links`.`user_id` = ? AND `purchases`.`stripe_fingerprint` IS NOT ? AND (purchases.price_cents between ? and ?) AND `purchases`.`id` = ? ORDER BY `purchases`.`created_at` DESC</title>SELECT `purchases`.`id` AS t0_r0, `purchase…</text>
+<line x1="751" y1="254" x2="1078" y2="254" class="s-sql" marker-end="url(#m-sql)"/>
+<rect x="761" y="266" width="293.1" height="44" rx="7" class="note note-ok"/>
+<text x="773" y="284" class="t-note c-ok bold">admin_search_service.rb</text>
+<text x="773" y="300" xml:space="preserve" class="t-note c-ok mono">&quot;purchases.price_cents between ? and ?&quot;</text>
+<text x="582.5" y="366" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+</svg>
+  <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
+  </div>
+</main>
+</body>
+</html>

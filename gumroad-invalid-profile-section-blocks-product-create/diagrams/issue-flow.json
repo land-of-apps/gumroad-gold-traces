@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A seller's profile has an old products section",
+   "sub": "default_product_sort holds a value the current schema refuses"
+  },
+  {
+   "title": "They create a product",
+   "sub": "POST /api/v2/products, or the UI form"
+  },
+  {
+   "title": "The product row is inserted, then added to the profile section",
+   "sub": "Saving the section re-validates its stale sort value",
+   "tone": "bad"
+  },
+  {
+   "title": "Validation fails, everything rolls back",
+   "sub": "ActiveRecord::RecordInvalid; no links row survives",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the API says",
+  "value": "200 OK",
+  "sub": "With success: false",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "No product can be created",
+  "sub": "Until someone repairs the section by hand",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe (scenario C), identical on BASE 63561f5c4 and HEAD eb57d3de6."
+}

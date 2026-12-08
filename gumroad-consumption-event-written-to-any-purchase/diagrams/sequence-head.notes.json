@@ -1,0 +1,92 @@
+{
+ "hide": [
+  "[]=",
+  "all",
+  "append_info_to_payload",
+  "cipher",
+  "create#3",
+  "create#4",
+  "create#5",
+  "current_api_user",
+  "current_seller",
+  "decrypt",
+  "encrypt",
+  "external_id",
+  "final",
+  "folder_id=",
+  "generate",
+  "image_path",
+  "impersonated_user",
+  "inject_csrf_token",
+  "ip_address",
+  "ip_address=",
+  "is_mobile?",
+  "json_data",
+  "json_data_for_attr",
+  "key=",
+  "logged_in_user",
+  "matches?",
+  "pack",
+  "parse",
+  "perform#1",
+  "receipt_email_infos",
+  "redirect_url_for",
+  "redirects",
+  "render_to_body",
+  "set_is_mobile",
+  "set_json_data_for_attr",
+  "sql:RELEASE SAVEPOINT active_record_1",
+  "sql:SAVEPOINT active_record_1",
+  "sql:SELECT ? AS one FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? LIMIT ?",
+  "sql:SELECT COUNT(*) FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ?",
+  "sql:SELECT `charges`.* FROM `charges` INNER JOIN `charge_purchases` ON `charges`.`id` = `charge_purchases`.`charge_id` WHERE `charge_purchases`.`purchase_id` = ? LIMIT ?",
+  "sql:SELECT `consumption_events`.* FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? ORDER BY `consumption_events`.`consumed_at` ASC",
+  "sql:SELECT `consumption_events`.* FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? ORDER BY `consumption_events`.`consumed_at` ASC, `consumption_events`.`id` ASC",
+  "sql:SELECT `consumption_events`.* FROM `consumption_events` WHERE `consumption_events`.`purchase_id` = ? ORDER BY `consumption_events`.`consumed_at` DESC, `consumption_events`.`id` DESC LIMIT ?",
+  "sql:SELECT `email_infos`.* FROM `email_infos` WHERE `email_infos`.`purchase_id` = ? AND `email_infos`.`type` = ? AND `email_infos`.`email_name` = ? ORDER BY `email_infos`.`id` ASC",
+  "sql:SELECT `purchases`.* FROM `purchases` WHERE `purchases`.`id` = ? LIMIT ?",
+  "sql:SELECT column_name\nFROM information_schema.statistics\nWHERE index_name = ?\n  AND table_schema = database()\n  AND table_name = ?\nORDER BY seq_in_index\n",
+  "sql:SHOW CREATE TABLE `dispute_evidences`",
+  "sql:SHOW FULL FIELDS FROM `charge_purchases`",
+  "sql:SHOW FULL FIELDS FROM `charges`",
+  "sql:SHOW FULL FIELDS FROM `consumption_events`",
+  "sql:SHOW FULL FIELDS FROM `dispute_evidences`",
+  "sql:SHOW FULL FIELDS FROM `email_infos`",
+  "token_for_request",
+  "update",
+  "uses_charge_receipt?",
+  "valid?"
+ ],
+ "title": "After PR 7928 (HEAD e10f290ca)",
+ "subtitle": "Unchanged: PR 7928 protected the neighbouring endpoint only.",
+ "pageTitle": "Gumroad events HEAD",
+ "steps": [
+  {
+   "at": "create#1",
+   "heading": "1 \u00b7 Stranger posts fake events"
+  },
+  {
+   "at": "perform#2",
+   "heading": "2 \u00b7 Dispute evidence built"
+  }
+ ],
+ "notes": [
+  {
+   "end": "create_event!#1",
+   "kind": "error",
+   "heading": "consumption_analytics_controller#create",
+   "lines": [
+    "No session, no token, no url_redirect check:",
+    "the row is written against that purchase"
+   ]
+  },
+  {
+   "end": "perform#2",
+   "kind": "error",
+   "lines": [
+    "Fabricated access lands in the access log",
+    "sent to Stripe for the dispute"
+   ]
+  }
+ ]
+}

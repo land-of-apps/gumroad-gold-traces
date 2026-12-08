@@ -1,5 +1,34 @@
 # antiwork/gumroad
 
+<!-- cover:start -->
+## At a glance
+
+A latent-defect scan of Gumroad at `e33840b` (one revision, no comparison): 2 high and 3 low findings, listed in [FINDINGS.md](FINDINGS.md). Both highs are one shape: after a refund, Gumroad closes the download page, but two sibling routes (`/media_urls` and the streaming manifest) never check the refund and keep handing out signed file links. **Access control, web requests, file I/O (signed S3 URLs).** Scan findings stay open until accepted or dismissed.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Where the check runs:** the download page for a refunded purchase goes through `check_permissions` and answers 404.
+
+![sequence-checked](diagrams/sequence-checked.png)
+
+**Where it doesn't:** `/media_urls/<token>` for the same refunded purchase skips the check and signs a download URL for each file.
+
+![sequence-unchecked](diagrams/sequence-unchecked.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+---
+<!-- cover:end -->
+
 Status: done (report written, findings open for accept or dismiss)
 Date: 2026-09-24 to 2026-09-25
 Scanned SHA: `e33840b5766aa2eb25857854436bb635ddc48d7a`

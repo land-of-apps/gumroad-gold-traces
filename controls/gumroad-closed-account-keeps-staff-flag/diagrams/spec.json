@@ -1,0 +1,115 @@
+{
+ "summary": "Closing an account left its staff flag set, and closing the Gumroad company account left the flag set on all its team members: they could still open the admin area and impersonate users. PR 7784 clears the flags on closure. **Access control (staff privileges), web requests, SQL.** Control: found blind on BASE; HEAD is the fix. The admin API token it missed is a separate novel case.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "Gumroad staff are team members of the Gumroad account",
+    "sub": "is_team_member opens /admin, including impersonation"
+   },
+   {
+    "title": "The account is closed",
+    "sub": "POST /users/deactivate \u2192 deactivate!",
+    "tone": "good"
+   },
+   {
+    "title": "Closure never clears is_team_member",
+    "sub": "Not on the closed row, not on its team members",
+    "tone": "bad"
+   },
+   {
+    "title": "A former team member opens /admin/impersonate",
+    "sub": "The staff gate still passes",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the account shows",
+   "value": "Closed",
+   "sub": "deleted_at set",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Staff access kept",
+   "sub": "Impersonation key still written to Redis",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe (scenario A) on BASE efc357177 and HEAD c8daccf9d (PR 7784)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/evidence/probe-appmap-base/Account_closure_and_staff_state_A_closing_the_Gumroad_account_and_the_staff_flag_of_its_team_members.appmap.json",
+   "caption": "**Before the fix** (BASE `efc357177`): after closure, the team member's impersonation request still runs the admin action.",
+   "notes": {
+    "keep": [
+     "deactivate",
+     "deactivate!",
+     "clear_team_member_flags!",
+     "impersonate",
+     "impersonate_user",
+     "sql:`deleted_at` = ?, `users`.`username`"
+    ],
+    "hide": [
+     "deactivate?"
+    ],
+    "title": "Before the fix (BASE efc357177)",
+    "subtitle": "After closure, a team member still reaches the admin impersonation action.",
+    "pageTitle": "Gumroad staff BASE",
+    "steps": [
+     {
+      "at": "deactivate!",
+      "heading": "1 \u00b7 The Gumroad account is closed"
+     }
+    ],
+    "notes": [
+     {
+      "end": "deactivate!",
+      "kind": "error",
+      "lines": [
+       "is_team_member left set on the closed account",
+       "and on every team member"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/probe-appmap-head/Account_closure_and_staff_state_A_closing_the_Gumroad_account_and_the_staff_flag_of_its_team_members.appmap.json",
+   "caption": "**After the fix** (HEAD `c8daccf9d`, PR 7784): `clear_team_member_flags!` runs inside closure, and the later impersonation request no longer reaches the admin action.",
+   "notes": {
+    "keep": [
+     "deactivate",
+     "deactivate!",
+     "clear_team_member_flags!",
+     "impersonate",
+     "impersonate_user",
+     "sql:`deleted_at` = ?, `users`.`username`"
+    ],
+    "hide": [
+     "deactivate?"
+    ],
+    "title": "After the fix (HEAD c8daccf9d, PR 7784)",
+    "subtitle": "Closure clears the staff flags; the later impersonation is refused.",
+    "pageTitle": "Gumroad staff HEAD",
+    "steps": [
+     {
+      "at": "deactivate!",
+      "heading": "1 \u00b7 The Gumroad account is closed"
+     }
+    ],
+    "notes": [
+     {
+      "end": "clear_team_member_flags!",
+      "kind": "ok",
+      "lines": [
+       "New: UPDATE users SET flags for each team member"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,6 +1,37 @@
 # Gumroad: a closed account, and the Gumroad account's team members, keep the staff flag
 
-    track          control, known defect, HEAD is the fix, found blind on BASE. The second finding the same
+<!-- cover:start -->
+## At a glance
+
+Closing an account left its staff flag set, and closing the Gumroad company account left the flag set on all its team members: they could still open the admin area and impersonate users. PR 7784 clears the flags on closure. **Access control (staff privileges), web requests, SQL.** Control: found blind on BASE; HEAD is the fix. The admin API token it missed is a separate novel case.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the fix** (BASE `efc357177`): after closure, the team member's impersonation request still runs the admin action.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the fix** (HEAD `c8daccf9d`, PR 7784): `clear_team_member_flags!` runs inside closure, and the later impersonation request no longer reaches the admin action.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix, found blind on BASE. The second finding the same
                    probe made, latent on both sides, is its own novel case:
                    [`gumroad-admin-api-token-outlives-closed-account`](../../gumroad-admin-api-token-outlives-closed-account/)
     upstream       antiwork/gumroad

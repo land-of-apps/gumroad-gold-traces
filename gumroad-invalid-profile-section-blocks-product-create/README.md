@@ -1,6 +1,35 @@
 # Gumroad: a stale profile section stops the seller creating any product
 
-    track          novel (latent): the probe fails on BASE and on HEAD, the defect was not reported or
+<!-- cover:start -->
+## At a glance
+
+A seller whose products section holds a sort value the current schema refuses cannot create any product: the API answers success: false and the UI bounces back to the form. PRs 7889 and 7892 fixed the delete side of this and left the create side. **Resiliency, SQL, web requests.** Novel, latent on both commits.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `63561f5c4`): the insert succeeds, the section save fails validation, and the create rolls back.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `eb57d3de6`): identical. The PRs fixed deletion only.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+---
+<!-- cover:end -->
+
+track          novel (latent): the probe fails on BASE and on HEAD, the defect was not reported or
                    fixed upstream when checked (see "Is it known upstream")
     upstream       antiwork/gumroad
     what it is     Creator commerce platform; a seller's profile is built from `seller_profile_sections`

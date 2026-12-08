@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A seller authorizes a third-party app",
+   "sub": "OAuth token with view_profile, view_sales, edit_products"
+  },
+  {
+   "title": "The seller closes their account",
+   "sub": "POST /users/deactivate \u2192 200",
+   "tone": "good"
+  },
+  {
+   "title": "Closure revokes only the Gumroad mobile app's tokens",
+   "sub": "Every other app's token keeps revoked_at = NULL",
+   "tone": "bad"
+  },
+  {
+   "title": "The app calls the API with its old token",
+   "sub": "GET /api/v2/user, /api/v2/products, /api/v2/sales",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the seller sees",
+  "value": "Account closed",
+  "sub": "Products soft-deleted",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "API still answers 200",
+  "sub": "Name, email and sales readable by every app they ever authorized",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe (scenario B) on BASE 63561f5c4 and HEAD eb57d3de6 (PRs 7889 and 7892), with the agent on and off."
+}

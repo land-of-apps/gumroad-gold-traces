@@ -1,6 +1,37 @@
 # Gumroad: the admin purchase search answers 500 for a creator filter combined with an amount or a date
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Gumroad's admin purchase search failed with a 500 whenever a creator filter was combined with an amount or a date: the query joins `links`, which also has `price_cents` and `created_at`, so the unqualified column names were ambiguous. PR 7880 qualified them. **SQL, web requests, resiliency.** Control: the review found it blind on BASE; HEAD is the fix.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the fix** (BASE `f7da3e720`): the search query raises `StatementInvalid` on the ambiguous column.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the fix** (HEAD `33d51bbde`, PR 7880): the columns are qualified as `purchases.price_cents`, and the purchase is returned.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       antiwork/gumroad
     what it is     Creator commerce platform: products, purchases, payouts, and an internal admin API
                    that staff use to find purchases by creator, buyer, card, amount and date

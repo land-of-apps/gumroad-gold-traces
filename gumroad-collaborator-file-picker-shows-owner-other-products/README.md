@@ -1,6 +1,37 @@
 # Gumroad: a collaborator's product editor lists the owner's files from every other product
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+A collaborator invited to one product, opening its editor, was sent the owner's files from every other product: names and download URLs of files they had no access to. PR 7780 scoped the list to the edited product. **Access control, data exposure, SQL, web requests.** Control: found blind on BASE; HEAD is the fix.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the fix** (BASE `7035b28e6`): the editor's file list is the owner's whole library.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the fix** (HEAD `40b085c16`, PR 7780): `collaborator_editing?` adds `WHERE link_id = ?`, so only the edited product's file is listed.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       antiwork/gumroad
     what it is     Creator commerce platform: products, purchases, payouts, collaborators who edit a
                    seller's product and share its revenue

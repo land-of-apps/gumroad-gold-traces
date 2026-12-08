@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "An owner invites a collaborator to one product",
+   "sub": "\"Shared product\", with shared-chapter.pdf"
+  },
+  {
+   "title": "The collaborator opens that product's editor",
+   "sub": "GET /products/:id/edit, access check passes",
+   "tone": "good"
+  },
+  {
+   "title": "The file list is built from the owner's whole library",
+   "sub": "alive_product_files_preferred_for_product: no product filter",
+   "tone": "bad"
+  },
+  {
+   "title": "The page props include every product's files",
+   "sub": "[\"OWNER-PRIVATE-ledger.pdf\", \"shared-chapter.pdf\"]",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the collaborator sees",
+  "value": "A file picker",
+  "sub": "Looks like the product's files",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Owner's private files exposed",
+  "sub": "Names and download URLs from products they're not on",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe on BASE 7035b28e6 and HEAD 40b085c16 (PR 7780)."
+}
